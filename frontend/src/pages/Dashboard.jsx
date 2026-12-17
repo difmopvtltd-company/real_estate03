@@ -191,7 +191,7 @@ function Dashboard() {
               <span>{isAdmin ? "ENTERPRISE PLATFORM OVERVIEW" : "AGENT PORTFOLIO"}</span>
 
               <h2 style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}>
-                Welcome back, {user?.name || "User"} <Sparkles size={22} strokeWidth={1.5} style={{ color: "#38BDF8" }} />
+                Welcome back, {user?.name || "User"} <Sparkles size={22} strokeWidth={1.5} style={{ color: "#2563EB" }} />
               </h2>
 
               <p>

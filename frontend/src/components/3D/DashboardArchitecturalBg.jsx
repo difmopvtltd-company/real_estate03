@@ -43,41 +43,41 @@ export default function DashboardArchitecturalBg({ height = 180 }) {
       return;
     }
 
-    // Grid Floor
-    const gridHelper = new THREE.GridHelper(24, 24, 0x38bdf8, 0x1e3a8a);
+    // Grid Floor (subtle blueprint lines tailored for glossy porcelain light banner)
+    const gridHelper = new THREE.GridHelper(24, 24, 0x2563eb, 0x93c5fd);
     gridHelper.position.y = -0.5;
-    gridHelper.material.opacity = 0.25;
+    gridHelper.material.opacity = 0.28;
     gridHelper.material.transparent = true;
     scene.add(gridHelper);
 
     // Architectural Building Group
     const buildingGroup = new THREE.Group();
 
-    // High-contrast, premium materials
+    // High-contrast, luminous architectural materials
     const concreteMat = new THREE.MeshStandardMaterial({
-      color: 0xf8fafc, // Crisp Soft White
-      roughness: 0.3,
-      metalness: 0.15,
+      color: 0xffffff, // Luminous Alabaster White
+      roughness: 0.22,
+      metalness: 0.12,
     });
 
     const darkAccentMat = new THREE.MeshStandardMaterial({
-      color: 0x0b2545, // Deep Navy architectural contrast
-      roughness: 0.5,
-      metalness: 0.2,
+      color: 0x1e3a8a, // Architectural Cobalt Contrast
+      roughness: 0.32,
+      metalness: 0.25,
     });
 
     const glassMat = new THREE.MeshStandardMaterial({
-      color: 0x38bdf8, // Sky Blue Glass
+      color: 0x0ea5e9, // Crystal Sky Glass
       transparent: true,
-      opacity: 0.7,
+      opacity: 0.72,
       roughness: 0.05,
-      metalness: 0.85,
+      metalness: 0.75,
     });
 
     const goldAccentMat = new THREE.MeshStandardMaterial({
-      color: 0xd4a72c, // Rich Gold Accent
+      color: 0xd4a72c, // Warm Champagne Gold Accent
       roughness: 0.2,
-      metalness: 0.9,
+      metalness: 0.88,
     });
 
     // Main Pavilion Volume (Crisp white modern facade)

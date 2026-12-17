@@ -12,7 +12,7 @@ import * as THREE from "three";
 export default function Property3DViewer({ property, fallbackImage }) {
   const containerRef = useRef(null);
   const [webGlError, setWebGlError] = useState(false);
-  const [lightingMode, setLightingMode] = useState("dusk"); // "day" | "dusk"
+  const [lightingMode, setLightingMode] = useState("day"); // "day" | "dusk"
   const [viewMode, setViewMode] = useState("exterior"); // "exterior" | "interior"
   const [activeFloor, setActiveFloor] = useState("all"); // "all" | "ground" | "upper" | "terrace"
   const [activeHotspot, setActiveHotspot] = useState(null);
@@ -389,14 +389,14 @@ export default function Property3DViewer({ property, fallbackImage }) {
   // If WebGL fails, render high-end photo fallback
   if (webGlError) {
     return (
-      <div className="property-3d-fallback-card" style={{ padding: "24px", textAlign: "center", background: "#071A33", color: "#FFFFFF", borderRadius: "14px" }}>
+      <div className="property-3d-fallback-card" style={{ padding: "24px", textAlign: "center", background: "linear-gradient(165deg, #FFFFFF 0%, #EFF6FF 100%)", color: "#0F172A", border: "1px solid #DBEAFE", borderRadius: "16px" }}>
         <img
           src={fallbackImage || property?.primary_image || property?.image_url || "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200"}
           alt={property?.title || "Property Architectural Photo"}
           style={{ width: "100%", height: "360px", objectFit: "cover", borderRadius: "10px", marginBottom: "16px" }}
         />
-        <h4 style={{ color: "#38BDF8", marginBottom: "6px" }}>3D Architecture Studio Preview</h4>
-        <p style={{ color: "#94A3B8", fontSize: "14px" }}>WebGL acceleration unavailable on your device. Displaying high-resolution architectural photography.</p>
+        <h4 style={{ color: "#2563EB", marginBottom: "6px" }}>3D Architecture Studio Preview</h4>
+        <p style={{ color: "#475569", fontSize: "14px" }}>WebGL acceleration unavailable on your device. Displaying high-resolution architectural photography.</p>
       </div>
     );
   }
@@ -444,11 +444,12 @@ export default function Property3DViewer({ property, fallbackImage }) {
               alignItems: "center",
               gap: "6px",
               padding: "7px 13px",
-              background: "rgba(7, 26, 51, 0.82)",
-              backdropFilter: "blur(12px)",
-              border: "1px solid rgba(56, 189, 248, 0.3)",
-              borderRadius: "8px",
-              color: "#FFFFFF",
+              background: "rgba(255, 255, 255, 0.9)",
+              backdropFilter: "blur(14px)",
+              border: "1px solid rgba(255, 255, 255, 0.96)",
+              borderRadius: "9px",
+              color: "#0F172A",
+              boxShadow: "0 4px 12px rgba(15, 23, 42, 0.12)",
               fontSize: "12px",
               fontWeight: 600,
               cursor: "pointer",
@@ -474,11 +475,12 @@ export default function Property3DViewer({ property, fallbackImage }) {
               alignItems: "center",
               gap: "6px",
               padding: "7px 13px",
-              background: "rgba(7, 26, 51, 0.82)",
-              backdropFilter: "blur(12px)",
-              border: "1px solid rgba(56, 189, 248, 0.3)",
-              borderRadius: "8px",
-              color: "#FFFFFF",
+              background: "rgba(255, 255, 255, 0.9)",
+              backdropFilter: "blur(14px)",
+              border: "1px solid rgba(255, 255, 255, 0.96)",
+              borderRadius: "9px",
+              color: "#0F172A",
+              boxShadow: "0 4px 12px rgba(15, 23, 42, 0.12)",
               fontSize: "12px",
               fontWeight: 600,
               cursor: "pointer",
@@ -504,11 +506,12 @@ export default function Property3DViewer({ property, fallbackImage }) {
               alignItems: "center",
               gap: "6px",
               padding: "7px 13px",
-              background: autoRotate ? "rgba(37, 99, 235, 0.9)" : "rgba(7, 26, 51, 0.82)",
-              backdropFilter: "blur(12px)",
-              border: "1px solid rgba(56, 189, 248, 0.3)",
-              borderRadius: "8px",
-              color: "#FFFFFF",
+              background: autoRotate ? "linear-gradient(180deg, #3B82F6 0%, #2563EB 100%)" : "rgba(255, 255, 255, 0.9)",
+              backdropFilter: "blur(14px)",
+              border: autoRotate ? "1px solid #1D4ED8" : "1px solid rgba(255, 255, 255, 0.96)",
+              borderRadius: "9px",
+              color: autoRotate ? "#FFFFFF" : "#0F172A",
+              boxShadow: "0 4px 12px rgba(15, 23, 42, 0.12)",
               fontSize: "12px",
               fontWeight: 600,
               cursor: "pointer",
@@ -538,11 +541,12 @@ export default function Property3DViewer({ property, fallbackImage }) {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              background: "rgba(7, 26, 51, 0.82)",
-              backdropFilter: "blur(12px)",
-              border: "1px solid rgba(56, 189, 248, 0.3)",
-              borderRadius: "8px",
-              color: "#FFFFFF",
+              background: "rgba(255, 255, 255, 0.9)",
+              backdropFilter: "blur(14px)",
+              border: "1px solid rgba(255, 255, 255, 0.96)",
+              borderRadius: "9px",
+              color: "#0F172A",
+              boxShadow: "0 4px 12px rgba(15, 23, 42, 0.12)",
               fontWeight: "bold",
               cursor: "pointer",
             }}
@@ -559,11 +563,12 @@ export default function Property3DViewer({ property, fallbackImage }) {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              background: "rgba(7, 26, 51, 0.82)",
-              backdropFilter: "blur(12px)",
-              border: "1px solid rgba(56, 189, 248, 0.3)",
-              borderRadius: "8px",
-              color: "#FFFFFF",
+              background: "rgba(255, 255, 255, 0.9)",
+              backdropFilter: "blur(14px)",
+              border: "1px solid rgba(255, 255, 255, 0.96)",
+              borderRadius: "9px",
+              color: "#0F172A",
+              boxShadow: "0 4px 12px rgba(15, 23, 42, 0.12)",
               fontWeight: "bold",
               cursor: "pointer",
             }}
@@ -579,11 +584,12 @@ export default function Property3DViewer({ property, fallbackImage }) {
               alignItems: "center",
               gap: "6px",
               padding: "7px 11px",
-              background: "rgba(7, 26, 51, 0.82)",
-              backdropFilter: "blur(12px)",
-              border: "1px solid rgba(56, 189, 248, 0.3)",
-              borderRadius: "8px",
-              color: "#FFFFFF",
+              background: "rgba(255, 255, 255, 0.9)",
+              backdropFilter: "blur(14px)",
+              border: "1px solid rgba(255, 255, 255, 0.96)",
+              borderRadius: "9px",
+              color: "#0F172A",
+              boxShadow: "0 4px 12px rgba(15, 23, 42, 0.12)",
               fontSize: "12px",
               fontWeight: 600,
               cursor: "pointer",
@@ -601,11 +607,12 @@ export default function Property3DViewer({ property, fallbackImage }) {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              background: "rgba(7, 26, 51, 0.82)",
-              backdropFilter: "blur(12px)",
-              border: "1px solid rgba(56, 189, 248, 0.3)",
-              borderRadius: "8px",
-              color: "#FFFFFF",
+              background: "rgba(255, 255, 255, 0.9)",
+              backdropFilter: "blur(14px)",
+              border: "1px solid rgba(255, 255, 255, 0.96)",
+              borderRadius: "9px",
+              color: "#0F172A",
+              boxShadow: "0 4px 12px rgba(15, 23, 42, 0.12)",
               cursor: "pointer",
             }}
           >
@@ -637,11 +644,12 @@ export default function Property3DViewer({ property, fallbackImage }) {
             onClick={() => setActiveFloor(f.key)}
             style={{
               padding: "6px 12px",
-              background: activeFloor === f.key ? "#2563EB" : "rgba(7, 26, 51, 0.82)",
-              backdropFilter: "blur(12px)",
-              border: activeFloor === f.key ? "1px solid #38BDF8" : "1px solid rgba(255, 255, 255, 0.15)",
-              borderRadius: "6px",
-              color: "#FFFFFF",
+              background: activeFloor === f.key ? "linear-gradient(180deg, #3B82F6 0%, #2563EB 100%)" : "rgba(255, 255, 255, 0.9)",
+              backdropFilter: "blur(14px)",
+              border: activeFloor === f.key ? "1px solid #1D4ED8" : "1px solid rgba(255, 255, 255, 0.96)",
+              borderRadius: "8px",
+              color: activeFloor === f.key ? "#FFFFFF" : "#0F172A",
+              boxShadow: "0 4px 12px rgba(15, 23, 42, 0.12)",
               fontSize: "11px",
               fontWeight: 600,
               cursor: "pointer",
@@ -677,11 +685,12 @@ export default function Property3DViewer({ property, fallbackImage }) {
               alignItems: "center",
               gap: "4px",
               padding: "5px 10px",
-              background: activeHotspot?.id === spot.id ? "rgba(212, 167, 44, 0.9)" : "rgba(7, 26, 51, 0.82)",
-              backdropFilter: "blur(10px)",
-              border: activeHotspot?.id === spot.id ? "1px solid #F4D58D" : "1px solid rgba(212, 167, 44, 0.35)",
-              borderRadius: "6px",
-              color: "#FFFFFF",
+              background: activeHotspot?.id === spot.id ? "linear-gradient(180deg, #F59E0B 0%, #D97706 100%)" : "rgba(255, 255, 255, 0.9)",
+              backdropFilter: "blur(12px)",
+              border: activeHotspot?.id === spot.id ? "1px solid #B45309" : "1px solid rgba(255, 255, 255, 0.96)",
+              borderRadius: "8px",
+              color: activeHotspot?.id === spot.id ? "#FFFFFF" : "#0F172A",
+              boxShadow: "0 4px 12px rgba(15, 23, 42, 0.12)",
               fontSize: "11px",
               fontWeight: 600,
               cursor: "pointer",
@@ -704,29 +713,29 @@ export default function Property3DViewer({ property, fallbackImage }) {
             left: "16px",
             maxWidth: "280px",
             padding: "12px 16px",
-            background: "rgba(7, 26, 51, 0.92)",
-            backdropFilter: "blur(14px)",
-            border: "1px solid #D4A72C",
-            borderRadius: "10px",
-            boxShadow: "0 10px 28px rgba(0, 0, 0, 0.5)",
+            background: "rgba(255, 255, 255, 0.96)",
+            backdropFilter: "blur(16px)",
+            border: "1px solid rgba(212, 167, 44, 0.65)",
+            borderRadius: "12px",
+            boxShadow: "0 12px 30px rgba(15, 23, 42, 0.16)",
             zIndex: 15,
-            color: "#FFFFFF",
+            color: "#0F172A",
             animation: "fadeIn 0.25s ease-out",
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "4px" }}>
-            <strong style={{ color: "#F4D58D", fontSize: "13px", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+            <strong style={{ color: "#B45309", fontSize: "13px", display: "inline-flex", alignItems: "center", gap: "6px" }}>
               <MapPin size={14} strokeWidth={1.5} /> {activeHotspot.label}
             </strong>
             <button
               type="button"
               onClick={() => setActiveHotspot(null)}
-              style={{ color: "#94A3B8", cursor: "pointer", fontSize: "16px", lineHeight: 1 }}
+              style={{ color: "#64748B", cursor: "pointer", fontSize: "16px", lineHeight: 1 }}
             >
               <X size={15} strokeWidth={1.5} />
             </button>
           </div>
-          <p style={{ margin: 0, fontSize: "12px", color: "#E2E8F0", lineHeight: 1.4 }}>
+          <p style={{ margin: 0, fontSize: "12px", color: "#475569", lineHeight: 1.4 }}>
             {activeHotspot.desc}
           </p>
         </div>
@@ -739,11 +748,13 @@ export default function Property3DViewer({ property, fallbackImage }) {
           bottom: "60px",
           left: "50%",
           transform: "translateX(-50%)",
-          padding: "4px 12px",
-          background: "rgba(7, 26, 51, 0.65)",
-          backdropFilter: "blur(6px)",
+          padding: "5px 14px",
+          background: "rgba(255, 255, 255, 0.88)",
+          backdropFilter: "blur(10px)",
+          border: "1px solid rgba(255, 255, 255, 0.95)",
           borderRadius: "999px",
-          color: "#94A3B8",
+          color: "#334155",
+          boxShadow: "0 4px 12px rgba(15, 23, 42, 0.1)",
           fontSize: "11px",
           pointerEvents: "none",
           letterSpacing: "0.03em",

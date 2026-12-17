@@ -56,38 +56,48 @@
   --brand-gold-border: var(--color-gold-border);
   --brand-gold-glow: var(--color-gold-glow);
 
-  /* Surfaces & Backgrounds */
-  --surface-page: #F8FAFC;
-  --surface-card: #FFFFFF;
-  --surface-card-subtle: #F1F5F9;
-  --surface-hover: #E2E8F0;
-  --surface-active: #CBD5E1;
-  --surface-muted: #F8FAFC;
-  --surface-overlay: rgba(7, 26, 51, 0.75);
+  /* Surfaces & Backgrounds (Luminous Glossy Porcelain & Frosted Crystal) */
+  --surface-page: #F3F7FC;
+  --surface-page-gradient:
+    radial-gradient(ellipse 85% 55% at 10% 0%, rgba(219, 238, 255, 0.78) 0%, transparent 58%),
+    radial-gradient(ellipse 65% 45% at 92% 4%, rgba(254, 243, 199, 0.34) 0%, transparent 52%),
+    linear-gradient(180deg, #F9FBFF 0%, #EEF4FC 55%, #E8F0FA 100%);
+  --surface-card: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 251, 255, 0.9) 100%);
+  --surface-card-solid: #FFFFFF;
+  --surface-glass: linear-gradient(160deg, rgba(255, 255, 255, 0.92) 0%, rgba(244, 249, 255, 0.82) 100%);
+  --surface-glass-strong: linear-gradient(165deg, rgba(255, 255, 255, 0.97) 0%, rgba(241, 247, 255, 0.92) 100%);
+  --surface-card-subtle: #F1F6FC;
+  --surface-hover: #E6EFFA;
+  --surface-active: #D6E4F7;
+  --surface-muted: #F6F9FE;
+  --surface-overlay: rgba(241, 245, 252, 0.72);
 
   /* Typography Colors */
-  --text-primary: #071A33;
+  --text-primary: #0F172A;
   --text-secondary: #475569;
   --text-muted: #64748B;
   --text-inverse: #FFFFFF;
-  --text-gold: var(--color-premium-gold);
+  --text-gold: #B8860B;
   --text-blue: var(--color-primary);
-  --text-sky: var(--color-secondary);
+  --text-sky: #0284C7;
 
-  /* Borders & Shadows */
-  --border-subtle: #E2E8F0;
-  --border-card: #E2E8F0;
+  /* Borders, Specular Highlights & Shadows */
+  --border-subtle: rgba(203, 213, 225, 0.7);
+  --border-card: rgba(255, 255, 255, 0.92);
+  --border-glass: rgba(226, 236, 248, 0.9);
   --border-focus: var(--color-primary);
-  --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
-  --radius-2xl: 26px;
-  
-  --shadow-sm: 0 1px 3px rgba(7, 26, 51, 0.05), 0 1px 2px rgba(7, 26, 51, 0.03);
-  --shadow-md: 0 4px 14px -1px rgba(7, 26, 51, 0.08), 0 2px 6px -1px rgba(7, 26, 51, 0.04);
-  --shadow-lg: 0 12px 30px -4px rgba(7, 26, 51, 0.12), 0 4px 10px -2px rgba(7, 26, 51, 0.06);
-  --shadow-xl: 0 20px 40px -6px rgba(7, 26, 51, 0.16), 0 8px 16px -4px rgba(7, 26, 51, 0.08);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-2xl: 28px;
+
+  --sheen-top: inset 0 1px 0 rgba(255, 255, 255, 0.98), inset 0 -1px 0 rgba(148, 163, 184, 0.14);
+  --shadow-sm: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 6px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(37, 99, 235, 0.03);
+  --shadow-md: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 8px 24px -4px rgba(15, 23, 42, 0.07), 0 2px 8px -2px rgba(37, 99, 235, 0.05);
+  --shadow-lg: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 16px 38px -8px rgba(15, 23, 42, 0.1), 0 6px 14px -4px rgba(37, 99, 235, 0.06);
+  --shadow-xl: inset 0 1px 0 rgba(255, 255, 255, 1), 0 26px 56px -12px rgba(15, 23, 42, 0.14), 0 10px 22px -6px rgba(37, 99, 235, 0.08);
+  --shadow-glossy-btn: inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(15, 23, 42, 0.15), 0 6px 18px -4px rgba(37, 99, 235, 0.36);
   --shadow-gold: 0 6px 20px rgba(212, 167, 44, 0.22);
   --shadow-blue: 0 6px 22px rgba(37, 99, 235, 0.24);
 
@@ -133,7 +143,8 @@ html, body {
 body {
   margin: 0;
   font-family: var(--font-body);
-  background: var(--surface-page);
+  background: var(--surface-page-gradient);
+  background-attachment: fixed;
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;

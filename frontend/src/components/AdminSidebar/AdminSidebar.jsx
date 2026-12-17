@@ -23,6 +23,8 @@ import {
   ChevronDown,
   ChevronRight,
   LogOut,
+  Menu,
+  X,
 } from "lucide-react";
 import "./AdminSidebar.css";
 
@@ -30,6 +32,7 @@ export default function AdminSidebar({ className = "" }) {
   const location = useLocation();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const getUser = () => {
     try {
@@ -295,84 +298,110 @@ export default function AdminSidebar({ className = "" }) {
     }
 
     navigate(url);
+    setMobileOpen(false);
+  };
+
+  const handlePrimaryNavigate = (path) => {
+    navigate(path);
+    setMobileOpen(false);
   };
 
   return (
-    <aside className={`admin-sidebar-root ${className}`}>
-      {/* Brand Header */}
-      <div className="admin-sidebar-brand" onClick={() => navigate("/dashboard")} role="button" tabIndex={0}>
-        <div className="admin-brand-icon">
-          <Building2 size={20} strokeWidth={1.5} />
+    <>
+      <button
+        type="button"
+        className="admin-sidebar-mobile-trigger"
+        onClick={() => setMobileOpen((prev) => !prev)}
+        aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+        aria-expanded={mobileOpen}
+      >
+        {mobileOpen ? <X size={18} strokeWidth={1.75} /> : <Menu size={18} strokeWidth={1.75} />}
+        <span>Menu</span>
+      </button>
+
+      {mobileOpen && (
+        <div
+          className="admin-sidebar-mobile-backdrop"
+          onClick={() => setMobileOpen(false)}
+          aria-hidden="true"
+        />
+      )}
+
+      <aside className={`admin-sidebar-root ${mobileOpen ? "mobile-open" : ""} ${className}`}>
+        {/* Brand Header */}
+        <div className="admin-sidebar-brand" onClick={() => handlePrimaryNavigate("/dashboard")} role="button" tabIndex={0}>
+          <div className="admin-brand-icon">
+            <Building2 size={20} strokeWidth={1.5} />
+          </div>
+          <div className="admin-brand-info">
+            <h2>RealEstate</h2>
+            <span>{isAdmin ? "Admin Studio" : "Agent Studio"}</span>
+          </div>
         </div>
-        <div className="admin-brand-info">
-          <h2>RealEstate</h2>
-          <span>{isAdmin ? "Admin Studio" : "Agent Studio"}</span>
-        </div>
-      </div>
 
-      {/* Main Navigation Scroll Area */}
-      <div className="admin-sidebar-scrollable">
-        {/* Primary Navigation Items */}
-        <div className="admin-nav-group primary-nav-group">
-          <button
-            type="button"
-            className={`admin-nav-item ${isPrimaryActive("/dashboard") ? "active" : ""}`}
-            onClick={() => navigate("/dashboard")}
-          >
-            <span className="nav-icon">
-              <LayoutDashboard size={16} strokeWidth={1.5} />
-            </span>
-            <span className="nav-label">Dashboard</span>
-          </button>
+        {/* Main Navigation Scroll Area */}
+        <div className="admin-sidebar-scrollable">
+          {/* Primary Navigation Items */}
+          <div className="admin-nav-group primary-nav-group">
+            <button
+              type="button"
+              className={`admin-nav-item ${isPrimaryActive("/dashboard") ? "active" : ""}`}
+              onClick={() => handlePrimaryNavigate("/dashboard")}
+            >
+              <span className="nav-icon">
+                <LayoutDashboard size={16} strokeWidth={1.5} />
+              </span>
+              <span className="nav-label">Dashboard</span>
+            </button>
 
-          {isAdmin && (
-            <>
-              <button
-                type="button"
-                className={`admin-nav-item ${isPrimaryActive("/users") ? "active" : ""}`}
-                onClick={() => navigate("/users")}
-              >
-                <span className="nav-icon">
-                  <Users size={16} strokeWidth={1.5} />
-                </span>
-                <span className="nav-label">Users</span>
-              </button>
+            {isAdmin && (
+              <>
+                <button
+                  type="button"
+                  className={`admin-nav-item ${isPrimaryActive("/users") ? "active" : ""}`}
+                  onClick={() => handlePrimaryNavigate("/users")}
+                >
+                  <span className="nav-icon">
+                    <Users size={16} strokeWidth={1.5} />
+                  </span>
+                  <span className="nav-label">Users</span>
+                </button>
 
-              <button
-                type="button"
-                className={`admin-nav-item ${isPrimaryActive("/agents") ? "active" : ""}`}
-                onClick={() => navigate("/agents")}
-              >
-                <span className="nav-icon">
-                  <Handshake size={16} strokeWidth={1.5} />
-                </span>
-                <span className="nav-label">Agents</span>
-              </button>
-            </>
-          )}
+                <button
+                  type="button"
+                  className={`admin-nav-item ${isPrimaryActive("/agents") ? "active" : ""}`}
+                  onClick={() => handlePrimaryNavigate("/agents")}
+                >
+                  <span className="nav-icon">
+                    <Handshake size={16} strokeWidth={1.5} />
+                  </span>
+                  <span className="nav-label">Agents</span>
+                </button>
+              </>
+            )}
 
-          <button
-            type="button"
-            className={`admin-nav-item ${isPrimaryActive("/properties") ? "active" : ""}`}
-            onClick={() => navigate("/properties")}
-          >
-            <span className="nav-icon">
-              <Home size={16} strokeWidth={1.5} />
-            </span>
-            <span className="nav-label">Properties</span>
-          </button>
+            <button
+              type="button"
+              className={`admin-nav-item ${isPrimaryActive("/properties") ? "active" : ""}`}
+              onClick={() => handlePrimaryNavigate("/properties")}
+            >
+              <span className="nav-icon">
+                <Home size={16} strokeWidth={1.5} />
+              </span>
+              <span className="nav-label">Properties</span>
+            </button>
 
-          <button
-            type="button"
-            className={`admin-nav-item ${isPrimaryActive("/subscription") ? "active" : ""}`}
-            onClick={() => navigate("/subscription")}
-          >
-            <span className="nav-icon">
-              <Gem size={16} strokeWidth={1.5} />
-            </span>
-            <span className="nav-label">Plans & Billing</span>
-          </button>
-        </div>
+            <button
+              type="button"
+              className={`admin-nav-item ${isPrimaryActive("/subscription") ? "active" : ""}`}
+              onClick={() => handlePrimaryNavigate("/subscription")}
+            >
+              <span className="nav-icon">
+                <Gem size={16} strokeWidth={1.5} />
+              </span>
+              <span className="nav-label">Plans & Billing</span>
+            </button>
+          </div>
 
         {/* Subtle Separator */}
         <div className="admin-nav-divider" />
@@ -455,6 +484,7 @@ export default function AdminSidebar({ className = "" }) {
           <span className="logout-label">Logout</span>
         </button>
       </div>
-    </aside>
+      </aside>
+    </>
   );
 }

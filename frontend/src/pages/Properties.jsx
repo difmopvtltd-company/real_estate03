@@ -23,12 +23,14 @@ import {
   ArrowRight,
 } from "lucide-react";
 import api from "../api/axios";
+import AdminSidebar from "../components/AdminSidebar/AdminSidebar";
 import DashboardBackLink from "../components/DashboardBackLink";
 import PropertyIntelligenceModal from "../components/PropertyIntelligence/PropertyIntelligenceModal";
 import PropertyDocumentVaultModal from "../components/PropertyDocumentVault/PropertyDocumentVaultModal";
 import PropertyOperationsModal from "../components/PropertyOperations/PropertyOperationsModal";
 import PropertyDetailsModal from "../components/PropertyDetailsModal";
 import Card3DTilt from "../components/3D/Card3DTilt";
+import "../App.css";
 import "./Properties.css";
 
 function Properties() {
@@ -84,6 +86,7 @@ function Properties() {
 
   const isAdmin = user?.role === "admin";
   const isAgent = user?.role === "agent";
+  const hasSession = Boolean(localStorage.getItem("token") && user);
 
   const canAccessVault = (property) => {
     if (!user) return false;
@@ -336,7 +339,7 @@ function Properties() {
     }
   };
 
-  return (
+  const pageContent = (
     <div className="page-container">
       {/* Header */}
       <div className="page-header">
@@ -1036,6 +1039,17 @@ function Properties() {
       )}
     </div>
   );
+
+  if (hasSession) {
+    return (
+      <div className="admin-layout">
+        <AdminSidebar />
+        <main className="main-content">{pageContent}</main>
+      </div>
+    );
+  }
+
+  return pageContent;
 }
 
 export default Properties;

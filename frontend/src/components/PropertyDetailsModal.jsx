@@ -63,8 +63,8 @@ export default function PropertyDetailsModal({
         position: "fixed",
         inset: 0,
         zIndex: 9999,
-        background: "rgba(7, 26, 51, 0.82)",
-        backdropFilter: "blur(10px)",
+        background: "rgba(15, 23, 42, 0.34)",
+        backdropFilter: "blur(12px)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
@@ -274,9 +274,11 @@ export default function PropertyDetailsModal({
           style={{
             margin: "0 28px 20px",
             padding: "18px 24px",
-            background: "#071A33",
-            color: "#FFFFFF",
-            borderRadius: "14px",
+            background: "linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(235, 244, 255, 0.96) 100%)",
+            border: "1px solid #BFDBFE",
+            boxShadow: "inset 0 1px 0 rgba(255, 255, 255, 1), 0 8px 22px -6px rgba(37, 99, 235, 0.12)",
+            color: "#0F172A",
+            borderRadius: "16px",
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
@@ -285,36 +287,37 @@ export default function PropertyDetailsModal({
           }}
         >
           <div>
-            <span style={{ color: "#94A3B8", fontSize: "12px", letterSpacing: "0.05em", textTransform: "uppercase" }}>
+            <span style={{ color: "#64748B", fontSize: "12px", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase" }}>
               Offered Price
             </span>
-            <div style={{ fontSize: "28px", fontWeight: 800, color: "#38BDF8" }}>
+            <div style={{ fontSize: "28px", fontWeight: 800, color: "#2563EB" }}>
               {formatPrice(property.price, property.listing_type)}
             </div>
           </div>
 
           <div style={{ display: "flex", gap: "24px" }}>
             <div style={{ textAlign: "center" }}>
-              <span style={{ color: "#94A3B8", fontSize: "11px", display: "block" }}>Bedrooms</span>
-              <strong style={{ fontSize: "18px", color: "#F8FAFC" }}>{property.bedrooms ?? "—"} BHK</strong>
+              <span style={{ color: "#64748B", fontSize: "11px", display: "block" }}>Bedrooms</span>
+              <strong style={{ fontSize: "18px", color: "#0F172A" }}>{property.bedrooms ?? "—"} BHK</strong>
             </div>
             <div style={{ textAlign: "center" }}>
-              <span style={{ color: "#94A3B8", fontSize: "11px", display: "block" }}>Bathrooms</span>
-              <strong style={{ fontSize: "18px", color: "#F8FAFC" }}>{property.bathrooms ?? "—"} Baths</strong>
+              <span style={{ color: "#64748B", fontSize: "11px", display: "block" }}>Bathrooms</span>
+              <strong style={{ fontSize: "18px", color: "#0F172A" }}>{property.bathrooms ?? "—"} Baths</strong>
             </div>
             <div style={{ textAlign: "center" }}>
-              <span style={{ color: "#94A3B8", fontSize: "11px", display: "block" }}>Carpet Area</span>
-              <strong style={{ fontSize: "18px", color: "#F8FAFC" }}>{property.area || property.area_sqft || "—"} sq.ft</strong>
+              <span style={{ color: "#64748B", fontSize: "11px", display: "block" }}>Carpet Area</span>
+              <strong style={{ fontSize: "18px", color: "#0F172A" }}>{property.area || property.area_sqft || "—"} sq.ft</strong>
             </div>
             <div style={{ textAlign: "center" }}>
-              <span style={{ color: "#94A3B8", fontSize: "11px", display: "block" }}>Status</span>
+              <span style={{ color: "#64748B", fontSize: "11px", display: "block" }}>Status</span>
               <span
                 style={{
                   display: "inline-block",
-                  padding: "2px 8px",
-                  borderRadius: "4px",
+                  padding: "2px 10px",
+                  borderRadius: "6px",
                   fontSize: "13px",
                   fontWeight: 700,
+                  color: "#FFFFFF",
                   background: property.status === "Available" ? "#10B981" : "#64748B",
                 }}
               >
@@ -428,8 +431,8 @@ export default function PropertyDetailsModal({
                   width: "46px",
                   height: "46px",
                   borderRadius: "50%",
-                  background: "#071A33",
-                  color: "#38BDF8",
+                  background: "linear-gradient(145deg, #38BDF8 0%, #2563EB 60%, #1D4ED8 100%)",
+                  color: "#FFFFFF",
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",

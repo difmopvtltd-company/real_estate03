@@ -4,35 +4,35 @@
    ========================================================================== */
 
 :root {
-  --estate-purple-primary: #7C3AED;
-  --estate-purple-dark: #6D28D9;
-  --estate-purple-deep: #4F46E5;
-  --estate-purple-vivid: #8B5CF6;
-  --estate-purple-light: #A78BFA;
-  --estate-purple-soft: #EDE9FE;
-  --estate-purple-ghost: rgba(124, 58, 237, 0.12);
-  --estate-purple-glow: rgba(124, 58, 237, 0.35);
+  --estate-purple-primary: #2563EB;
+  --estate-purple-dark: #1D4ED8;
+  --estate-purple-deep: #1E40AF;
+  --estate-purple-vivid: #3B82F6;
+  --estate-purple-light: #60A5FA;
+  --estate-purple-soft: #EFF6FF;
+  --estate-purple-ghost: rgba(37, 99, 235, 0.1);
+  --estate-purple-glow: rgba(37, 99, 235, 0.28);
 
-  --estate-navy-darkest: #040D1A;
-  --estate-navy-base: #071A33;
-  --estate-navy-mid: #0B2545;
-  --estate-navy-surface: rgba(11, 37, 69, 0.85);
+  --estate-navy-darkest: #E8F0FA;
+  --estate-navy-base: #0F172A;
+  --estate-navy-mid: #1E293B;
+  --estate-navy-surface: rgba(255, 255, 255, 0.86);
 
-  --estate-lavender: #C4B5FD;
-  --estate-lavender-soft: #F5F3FF;
-  --estate-text-primary: #071A33;
+  --estate-lavender: #2563EB;
+  --estate-lavender-soft: #F0F7FF;
+  --estate-text-primary: #0F172A;
   --estate-text-secondary: #475569;
   --estate-text-muted: #64748B;
-  --estate-text-light: #F8FAFC;
+  --estate-text-light: #0F172A;
 
-  --estate-gold-accent: #D4A72C;
+  --estate-gold-accent: #C59B27;
   --estate-danger: #EF4444;
   --estate-danger-soft: #FEF2F2;
 
-  --estate-card-bg: rgba(255, 255, 255, 0.94);
-  --estate-card-border: rgba(255, 255, 255, 0.45);
-  --estate-glass-blur: blur(24px) saturate(180%);
-  --estate-radius-lg: 20px;
+  --estate-card-bg: linear-gradient(165deg, rgba(255, 255, 255, 0.94) 0%, rgba(246, 250, 255, 0.88) 100%);
+  --estate-card-border: rgba(255, 255, 255, 0.95);
+  --estate-glass-blur: blur(24px) saturate(185%);
+  --estate-radius-lg: 22px;
   --estate-radius-md: 12px;
   --estate-radius-sm: 8px;
 }
@@ -45,10 +45,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--estate-navy-darkest);
+  background: linear-gradient(135deg, #F7FAFF 0%, #EAF2FC 55%, #E1ECF9 100%);
   overflow-x: hidden;
   font-family: var(--font-body, "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif);
-  color: #FFFFFF;
+  color: #0F172A;
 }
 
 /* Background Image Layer: Luxury Villa */
@@ -59,51 +59,52 @@
   height: 100%;
   background: url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=85")
               center center / cover no-repeat;
-  filter: brightness(0.65) contrast(1.1);
+  filter: brightness(1.06) contrast(1.02) saturate(1.05);
   transform: scale(1.02);
   z-index: 1;
   pointer-events: none;
 }
 
-/* Dark Cinematic Overlays for Readability */
+/* Luminous Daylight Porcelain Veil for Crisp Readability */
 .estate-bg-overlay {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   background:
-    radial-gradient(ellipse at 80% 20%, rgba(124, 58, 237, 0.28) 0%, transparent 50%),
-    radial-gradient(ellipse at 15% 85%, rgba(79, 70, 229, 0.24) 0%, transparent 60%),
-    linear-gradient(135deg, rgba(4, 13, 26, 0.88) 0%, rgba(7, 26, 51, 0.78) 50%, rgba(4, 13, 26, 0.92) 100%);
-  backdrop-filter: blur(4px);
+    radial-gradient(ellipse 70% 60% at 85% 15%, rgba(219, 238, 255, 0.72) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 55% at 12% 85%, rgba(254, 243, 199, 0.42) 0%, transparent 65%),
+    linear-gradient(125deg, rgba(248, 251, 255, 0.92) 0%, rgba(241, 247, 255, 0.84) 52%, rgba(247, 250, 255, 0.88) 100%);
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
   z-index: 2;
   pointer-events: none;
 }
 
-/* Ambient Glowing Orbs */
+/* Subtle Daylight Ambient Reflections (restrained, non-neon) */
 .estate-ambient-orb {
   position: fixed;
   border-radius: 50%;
-  filter: blur(100px);
+  filter: blur(110px);
   pointer-events: none;
   z-index: 2;
-  opacity: 0.6;
+  opacity: 0.45;
 }
 
 .estate-ambient-orb.orb-1 {
-  width: 520px;
-  height: 520px;
-  top: -150px;
-  right: -100px;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.4) 0%, rgba(99, 102, 241, 0.15) 60%, transparent 80%);
+  width: 480px;
+  height: 480px;
+  top: -140px;
+  right: -80px;
+  background: radial-gradient(circle, rgba(147, 197, 253, 0.45) 0%, rgba(191, 219, 254, 0.16) 60%, transparent 80%);
 }
 
 .estate-ambient-orb.orb-2 {
-  width: 480px;
-  height: 480px;
+  width: 440px;
+  height: 440px;
   bottom: -120px;
   left: -80px;
-  background: radial-gradient(circle, rgba(79, 70, 229, 0.35) 0%, rgba(139, 92, 246, 0.12) 60%, transparent 80%);
+  background: radial-gradient(circle, rgba(253, 230, 138, 0.35) 0%, rgba(224, 242, 254, 0.18) 60%, transparent 80%);
 }
 
 /* Split-Screen Main Container */
@@ -144,14 +145,14 @@
 .estate-brand-logo-icon {
   width: 48px;
   height: 48px;
-  background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%);
+  background: linear-gradient(145deg, #38BDF8 0%, #2563EB 60%, #1D4ED8 100%);
   color: #FFFFFF;
   border-radius: 14px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 8px 24px var(--estate-purple-glow), inset 0 1px 1px rgba(255, 255, 255, 0.35);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.65), 0 8px 22px -4px rgba(37, 99, 235, 0.38);
+  border: 1px solid rgba(255, 255, 255, 0.65);
 }
 
 .estate-brand-text-block {
@@ -164,14 +165,14 @@
   font-size: 26px;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #FFFFFF;
+  color: #0F172A;
   line-height: 1.1;
 }
 
 .estate-brand-tag {
   font-size: 11px;
   font-weight: 700;
-  color: var(--estate-lavender);
+  color: #2563EB;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   margin-top: 3px;
@@ -188,13 +189,14 @@
   gap: 8px;
   align-self: flex-start;
   padding: 6px 14px;
-  background: rgba(124, 58, 237, 0.2);
-  border: 1px solid rgba(167, 139, 250, 0.35);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(239, 246, 255, 0.88) 100%);
+  border: 1px solid rgba(191, 219, 254, 0.9);
   border-radius: 999px;
-  color: #DDD6FE;
+  color: #1E40AF;
   font-size: 13px;
   font-weight: 600;
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 4px 12px rgba(15, 23, 42, 0.05);
   margin-bottom: 20px;
 }
 
@@ -202,8 +204,8 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background-color: #34D399;
-  box-shadow: 0 0 10px #34D399;
+  background-color: #10B981;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.55);
   animation: pulse-dot 2s infinite ease-in-out;
 }
 
@@ -218,20 +220,20 @@
   font-weight: 800;
   line-height: 1.14;
   letter-spacing: -0.03em;
-  color: #FFFFFF;
+  color: #0F172A;
   margin: 0 0 18px;
 }
 
 .estate-gradient-text {
-  background: linear-gradient(135deg, #DDD6FE 0%, #C4B5FD 40%, #A78BFA 100%);
+  background: linear-gradient(135deg, #2563EB 0%, #0284C7 60%, #1D4ED8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .estate-hero-description {
   font-size: 16px;
-  line-height: 1.6;
-  color: #CBD5E1;
+  line-height: 1.65;
+  color: #334155;
   max-width: 540px;
   margin: 0 0 34px;
 }
@@ -245,35 +247,37 @@
 }
 
 .estate-metric-card {
-  background: rgba(11, 37, 69, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(12px);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(244, 249, 255, 0.84) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(16px) saturate(165%);
+  -webkit-backdrop-filter: blur(16px) saturate(165%);
   border-radius: var(--estate-radius-md);
   padding: 16px 14px;
   display: flex;
   flex-direction: column;
-  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 8px 22px -6px rgba(15, 23, 42, 0.08);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
 .estate-metric-card:hover {
   transform: translateY(-2px);
-  border-color: rgba(167, 139, 250, 0.35);
-  background: rgba(11, 37, 69, 0.75);
+  border-color: rgba(147, 197, 253, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 14px 30px -8px rgba(37, 99, 235, 0.14);
 }
 
 .estate-metric-value {
   font-family: var(--font-heading, "Outfit", sans-serif);
   font-size: 24px;
   font-weight: 800;
-  color: #FFFFFF;
+  color: #0F172A;
   letter-spacing: -0.02em;
   margin-bottom: 2px;
 }
 
 .estate-metric-label {
   font-size: 12px;
-  color: #94A3B8;
-  font-weight: 500;
+  color: #475569;
+  font-weight: 600;
 }
 
 /* Trust Pill */
@@ -282,19 +286,21 @@
   align-items: center;
   gap: 12px;
   padding: 12px 18px;
-  background: rgba(7, 26, 51, 0.7);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.92) 0%, rgba(244, 249, 255, 0.85) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.96);
   border-radius: var(--estate-radius-md);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.98), 0 6px 20px -6px rgba(15, 23, 42, 0.08);
   align-self: flex-start;
 }
 
 .estate-trust-icon {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: rgba(124, 58, 237, 0.2);
-  color: #DDD6FE;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #EFF6FF 0%, #DBEAFE 100%);
+  border: 1px solid rgba(147, 197, 253, 0.7);
+  color: #2563EB;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -309,12 +315,12 @@
 .estate-trust-info strong {
   font-size: 13px;
   font-weight: 700;
-  color: #FFFFFF;
+  color: #0F172A;
 }
 
 .estate-trust-info span {
   font-size: 11px;
-  color: #94A3B8;
+  color: #64748B;
 }
 
 /* ==========================================================================
@@ -333,12 +339,12 @@
   background: var(--estate-card-bg);
   backdrop-filter: var(--estate-glass-blur);
   -webkit-backdrop-filter: var(--estate-glass-blur);
-  border-radius: 24px;
+  border-radius: 26px;
   border: 1px solid var(--estate-card-border);
   box-shadow:
-    0 24px 60px -12px rgba(4, 13, 26, 0.65),
-    0 12px 24px -8px rgba(124, 58, 237, 0.15),
-    inset 0 1px 1px rgba(255, 255, 255, 0.8);
+    inset 0 1px 1px rgba(255, 255, 255, 1),
+    0 24px 60px -14px rgba(15, 23, 42, 0.16),
+    0 10px 26px -8px rgba(37, 99, 235, 0.1);
   padding: 38px 36px;
   position: relative;
   z-index: 10;
@@ -361,15 +367,15 @@
 .estate-mini-badge {
   width: 44px;
   height: 44px;
-  background: linear-gradient(135deg, #071A33 0%, #0B2545 100%);
-  color: #DDD6FE;
+  background: linear-gradient(145deg, #38BDF8 0%, #2563EB 60%, #1D4ED8 100%);
+  color: #FFFFFF;
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 20px;
-  border: 1px solid rgba(124, 58, 237, 0.3);
-  box-shadow: 0 4px 12px rgba(7, 26, 51, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 6px 16px -3px rgba(37, 99, 235, 0.34);
   flex-shrink: 0;
 }
 
@@ -514,7 +520,7 @@
 .estate-input:focus {
   border-color: var(--estate-purple-primary);
   background: #FFFFFF;
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.16);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
 }
 
 .estate-input:focus + .estate-input-icon,
@@ -618,18 +624,18 @@
   text-decoration: underline;
 }
 
-/* Primary CTA Button: Purple Gradient */
+/* Primary CTA Button: Glossy Royal Cobalt */
 .estate-submit-btn {
   width: 100%;
   height: 50px;
-  background: linear-gradient(135deg, #7C3AED 0%, #6366F1 50%, #4F46E5 100%);
+  background: linear-gradient(180deg, #3B82F6 0%, #2563EB 55%, #1D4ED8 100%);
   color: #FFFFFF;
-  border: none;
+  border: 1px solid rgba(29, 78, 216, 0.5);
   border-radius: var(--estate-radius-md);
   font-size: 15px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 8px 24px var(--estate-purple-glow), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 8px 22px -4px rgba(37, 99, 235, 0.38);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -639,8 +645,8 @@
 }
 
 .estate-submit-btn:hover:not(:disabled) {
-  background: linear-gradient(135deg, #6D28D9 0%, #4F46E5 50%, #4338CA 100%);
-  box-shadow: 0 10px 28px rgba(124, 58, 237, 0.45);
+  background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 60%, #1E40AF 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 12px 26px -4px rgba(37, 99, 235, 0.46);
   transform: translateY(-1px);
 }
 
@@ -750,8 +756,8 @@
   position: fixed;
   inset: 0;
   z-index: 1000;
-  background: rgba(4, 13, 26, 0.7);
-  backdrop-filter: blur(8px);
+  background: rgba(15, 23, 42, 0.35);
+  backdrop-filter: blur(10px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -767,11 +773,12 @@
 .estate-modal-card {
   width: 100%;
   max-width: 440px;
-  background: #FFFFFF;
-  border-radius: 20px;
-  box-shadow: 0 25px 50px -12px rgba(4, 13, 26, 0.5);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 249, 255, 0.94) 100%);
+  backdrop-filter: blur(22px);
+  border-radius: 22px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 28px 60px -12px rgba(15, 23, 42, 0.22);
   padding: 28px;
-  border: 1px solid rgba(255, 255, 255, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.96);
   color: var(--estate-text-primary);
   animation: modal-scale 0.25s ease-out;
 }
@@ -1065,33 +1072,41 @@
   justify-content: center;
   align-items: center;
   padding: 24px;
-  background: radial-gradient(circle at 50% 15%, #0B2545 0%, #071A33 100%);
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 10%, rgba(219, 238, 255, 0.85) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 88% 12%, rgba(254, 243, 199, 0.42) 0%, transparent 55%),
+    linear-gradient(145deg, #F8FBFF 0%, #EDF4FC 60%, #E3EEFA 100%);
   position: relative;
   overflow: hidden;
 }
 
 .login-ambient-bg {
   position: absolute;
-  top: -20%;
+  top: -18%;
   left: 50%;
   transform: translateX(-50%);
   width: 700px;
-  height: 500px;
-  background: radial-gradient(circle, rgba(124, 58, 237, 0.2) 0%, rgba(79, 70, 229, 0.1) 50%, transparent 75%);
-  filter: blur(60px);
+  height: 480px;
+  background: radial-gradient(circle, rgba(147, 197, 253, 0.35) 0%, rgba(191, 219, 254, 0.14) 55%, transparent 75%);
+  filter: blur(70px);
   pointer-events: none;
 }
 
 .login-card {
   width: 100%;
   max-width: 440px;
-  background: rgba(255, 255, 255, 0.98);
-  border-radius: 20px;
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 250, 255, 0.9) 100%);
+  border-radius: 24px;
   padding: 36px 32px;
-  box-shadow: 0 24px 50px -12px rgba(7, 26, 51, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.2);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 1),
+    0 24px 55px -12px rgba(15, 23, 42, 0.14),
+    0 8px 20px -6px rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.96);
   position: relative;
   z-index: 10;
-  backdrop-filter: blur(16px);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
 }
 
 .login-brand-header {
@@ -1104,21 +1119,21 @@
 .login-logo-badge {
   width: 44px;
   height: 44px;
-  background: #071A33;
-  color: #A78BFA;
+  background: linear-gradient(145deg, #38BDF8 0%, #2563EB 60%, #1D4ED8 100%);
+  color: #FFFFFF;
   border-radius: 12px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-size: 22px;
-  box-shadow: 0 4px 12px rgba(7, 26, 51, 0.25);
-  border: 1px solid rgba(124, 58, 237, 0.35);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.55), 0 6px 16px -3px rgba(37, 99, 235, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.65);
 }
 
 .login-card h1 {
   font-size: 24px;
   font-weight: 800;
-  color: #071A33;
+  color: #0F172A;
   line-height: 1.1;
   margin: 0;
   letter-spacing: -0.02em;
@@ -1176,29 +1191,29 @@
 .form-group input:focus {
   border-color: var(--estate-purple-primary);
   background: #FFFFFF;
-  box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
 }
 
 .login-submit-btn,
 .login-card button[type="submit"] {
   width: 100%;
   padding: 13px;
-  background: linear-gradient(135deg, #7C3AED 0%, #6366F1 50%, #4F46E5 100%);
+  background: linear-gradient(180deg, #3B82F6 0%, #2563EB 55%, #1D4ED8 100%);
   color: #FFFFFF;
-  border: none;
-  border-radius: 10px;
+  border: 1px solid rgba(29, 78, 216, 0.5);
+  border-radius: 11px;
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.3);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45), 0 8px 20px -4px rgba(37, 99, 235, 0.36);
   transition: all 0.2s ease;
   margin-top: 6px;
 }
 
 .login-submit-btn:hover:not(:disabled),
 .login-card button[type="submit"]:hover:not(:disabled) {
-  background: linear-gradient(135deg, #6D28D9 0%, #4F46E5 50%, #4338CA 100%);
-  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.4);
+  background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 60%, #1E40AF 100%);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.5), 0 10px 24px -4px rgba(37, 99, 235, 0.45);
   transform: translateY(-1px);
 }
 

@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
 import { Plus, RefreshCw, Check, AlertTriangle, X } from "lucide-react";
 import api from "../api/axios";
+import AdminSidebar from "../components/AdminSidebar/AdminSidebar";
 import DashboardBackLink from "../components/DashboardBackLink";
+import "../App.css";
 import "./Agents.css";
 
 function Agents() {
@@ -143,24 +145,32 @@ function Agents() {
 
   if (loading && agents.length === 0) {
     return (
-      <div className="page-container">
-        <div className="page-header">
-          <div>
-            <span className="agents-label">ADMIN MANAGEMENT</span>
-            <h1>Agents</h1>
-            <p>Loading agents...</p>
-          </div>
+      <div className="admin-layout">
+        <AdminSidebar />
+        <main className="main-content">
+          <div className="page-container">
+            <div className="page-header">
+              <div>
+                <span className="agents-label">ADMIN MANAGEMENT</span>
+                <h1>Agents</h1>
+                <p>Loading agents...</p>
+              </div>
 
-          <div className="agents-header-actions">
-            <DashboardBackLink />
+              <div className="agents-header-actions">
+                <DashboardBackLink />
+              </div>
+            </div>
           </div>
-        </div>
+        </main>
       </div>
     );
   }
 
   return (
-    <div className="page-container">
+    <div className="admin-layout">
+      <AdminSidebar />
+      <main className="main-content">
+        <div className="page-container">
       <div className="page-header">
         <div>
           <span className="agents-label">ADMIN MANAGEMENT</span>
@@ -406,6 +416,8 @@ function Agents() {
           </div>
         </div>
       )}
+        </div>
+      </main>
     </div>
   );
 }

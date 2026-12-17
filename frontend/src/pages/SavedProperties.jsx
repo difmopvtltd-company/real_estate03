@@ -24,7 +24,9 @@ import {
   ArrowRight,
 } from "lucide-react";
 import api from "../api/axios";
+import AdminSidebar from "../components/AdminSidebar/AdminSidebar";
 import Property3DViewer from "../components/3D/Property3DViewer";
+import "../App.css";
 import "./SavedProperties.css";
 
 function SavedProperties() {
@@ -260,7 +262,10 @@ function SavedProperties() {
   };
 
   return (
-    <div className="saved-page-container">
+    <div className="admin-layout">
+      <AdminSidebar />
+      <main className="main-content">
+        <div className="saved-page-container">
       <div className="saved-page-header">
         <h1 className="saved-page-title">Saved Workspace</h1>
         <p className="saved-page-subtitle">
@@ -998,6 +1003,8 @@ function SavedProperties() {
           </div>
         </div>
       )}
+        </div>
+      </main>
     </div>
   );
 }
