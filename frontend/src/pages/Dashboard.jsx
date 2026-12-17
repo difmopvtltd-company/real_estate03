@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Users, Handshake, Home, CheckCircle2, RefreshCw, Sparkles, ArrowRight } from "lucide-react";
+import { Users, Handshake, Home, CheckCircle2, RefreshCw, Sparkles, ArrowRight, X } from "lucide-react";
 import api from "../api/axios";
 import DashboardArchitecturalBg from "../components/3D/DashboardArchitecturalBg";
 import Card3DTilt from "../components/3D/Card3DTilt";
@@ -178,8 +178,8 @@ function Dashboard() {
           <div className="error-box">
             <span>{error}</span>
 
-            <button type="button" onClick={() => setError("")}>
-              ×
+            <button type="button" onClick={() => setError("")} aria-label="Dismiss error">
+              <X size={15} strokeWidth={1.5} />
             </button>
           </div>
         )}

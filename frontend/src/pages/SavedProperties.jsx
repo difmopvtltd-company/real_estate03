@@ -20,6 +20,8 @@ import {
   User,
   Phone,
   Mail,
+  ArrowLeft,
+  ArrowRight,
 } from "lucide-react";
 import api from "../api/axios";
 import Property3DViewer from "../components/3D/Property3DViewer";
@@ -474,10 +476,10 @@ function SavedProperties() {
                 <div>
                   <button
                     type="button"
-                    style={{ background: "none", border: "none", color: "#2563EB", cursor: "pointer", fontSize: "13px", fontWeight: 700, marginBottom: "6px" }}
+                    style={{ background: "none", border: "none", color: "#2563EB", cursor: "pointer", fontSize: "13px", fontWeight: 700, marginBottom: "6px", display: "inline-flex", alignItems: "center", gap: "5px" }}
                     onClick={() => setSelectedCol(null)}
                   >
-                    ← Back to All Collections
+                    <ArrowLeft size={14} strokeWidth={1.5} /> Back to All Collections
                   </button>
                   <h2 style={{ margin: 0, fontSize: "22px", fontWeight: 800 }}>{selectedCol.name}</h2>
                   <p style={{ margin: 0, color: "#64748b", fontSize: "13px" }}>{selectedCol.description || "Curated list"}</p>
@@ -616,7 +618,9 @@ function SavedProperties() {
                         <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
                           <Folder size={14} strokeWidth={1.5} /> {col.itemCount} properties
                         </span>
-                        <span style={{ color: "#2563EB", fontWeight: 700 }}>Open →</span>
+                        <span style={{ color: "#2563EB", fontWeight: 700, display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                          Open <ArrowRight size={14} strokeWidth={1.5} />
+                        </span>
                       </div>
                     </div>
                   ))}

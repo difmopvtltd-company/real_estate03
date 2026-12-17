@@ -19,6 +19,8 @@ import {
   BarChart3,
   Folder,
   Settings,
+  ArrowLeft,
+  ArrowRight,
 } from "lucide-react";
 import api from "../api/axios";
 import DashboardBackLink from "../components/DashboardBackLink";
@@ -933,8 +935,9 @@ function Properties() {
               className="pagination-nav-btn"
               disabled={page <= 1 || loading}
               onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
+              style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}
             >
-              ← Previous
+              <ArrowLeft size={14} strokeWidth={1.5} /> Previous
             </button>
 
             <span className="pagination-current-page">{page}</span>
@@ -944,8 +947,9 @@ function Properties() {
               className="pagination-nav-btn"
               disabled={page >= totalPages || loading}
               onClick={() => setPage((prev) => Math.min(prev + 1, totalPages))}
+              style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}
             >
-              Next →
+              Next <ArrowRight size={14} strokeWidth={1.5} />
             </button>
           </div>
         </div>

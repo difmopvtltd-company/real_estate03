@@ -1224,8 +1224,9 @@ export default function SubscriptionPlans() {
                           if (proPlan) handleOpenCheckout(proPlan);
                           else window.scrollTo({ top: 0, behavior: "smooth" });
                         }}
+                        style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
                       >
-                        Get Started with Pro Agency →
+                        Get Started with Pro Agency <ArrowRight size={16} strokeWidth={1.5} />
                       </button>
                       <Link to="/properties" className="final-cta-secondary" id="btn-final-cta-browse">
                         Browse Properties
