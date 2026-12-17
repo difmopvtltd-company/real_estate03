@@ -108,30 +108,34 @@ app.use((err, req, res, next) => {
   });
 });
 
-const server = app.listen(PORT, async () => {
-  console.log("");
-  console.log("REAL ESTATE BACKEND SERVER");
-  console.log("");
-  console.log(`Server running on port ${PORT}`);
-  console.log(`API: http://localhost:${PORT}`);
-  console.log(`Health: http://localhost:${PORT}/api/health`);
-  console.log("");
+if (!process.env.VERCEL && require.main === module) {
+  const server = app.listen(PORT, async () => {
+    console.log("");
+    console.log("REAL ESTATE BACKEND SERVER");
+    console.log("");
+    console.log(`Server running on port ${PORT}`);
+    console.log(`API: http://localhost:${PORT}`);
+    console.log(`Health: http://localhost:${PORT}/api/health`);
+    console.log("");
 
-  await testDatabaseConnection();
-});
+    await testDatabaseConnection();
+  });
 
-server.on("error", (error) => {
-  console.error("SERVER START ERROR:", error);
+  server.on("error", (error) => {
+    console.error("SERVER START ERROR:", error);
 
-  if (error.code === "EADDRINUSE") {
-    console.error(`Port ${PORT} is already in use.`);
-  }
-});
+    if (error.code === "EADDRINUSE") {
+      console.error(`Port ${PORT} is already in use.`);
+    }
+  });
 
-process.on("uncaughtException", (error) => {
-  console.error("UNCAUGHT EXCEPTION:", error);
-});
+  process.on("uncaughtException", (error) => {
+    console.error("UNCAUGHT EXCEPTION:", error);
+  });
 
-process.on("unhandledRejection", (error) => {
-  console.error("UNHANDLED REJECTION:", error);
-});
+  process.on("unhandledRejection", (error) => {
+    console.error("UNHANDLED REJECTION:", error);
+  });
+}
+
+module.exports = app;
