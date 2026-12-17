@@ -182,7 +182,7 @@ const getAIInvestmentInsights = async (req, res) => {
   try {
     const [properties] = await pool.execute(`
       SELECT p.*,
-        ROUND((p.price / NULLIF(p.area, 0)), 2) as price_per_sqft,
+        ROUND((p.price / NULLIF(p.area, 0))::numeric, 2) as price_per_sqft,
         (SELECT image_url FROM property_images WHERE property_id = p.id LIMIT 1) as primary_image
       FROM properties p
       WHERE p.status = 'Available'

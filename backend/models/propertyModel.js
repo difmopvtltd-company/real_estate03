@@ -17,7 +17,7 @@ const getAllProperties = async ({
 
   const [[dbInfo]] = await pool.execute(`
     SELECT
-      DATABASE() AS database_name,
+      current_database() AS database_name,
       COUNT(*) AS total_properties
     FROM properties
   `);
@@ -43,10 +43,10 @@ const getAllProperties = async ({
   if (search) {
     conditions.push(`
       (
-        p.title LIKE ?
-        OR p.description LIKE ?
-        OR p.address LIKE ?
-        OR p.city LIKE ?
+        p.title ILIKE ?
+        OR p.description ILIKE ?
+        OR p.address ILIKE ?
+        OR p.city ILIKE ?
       )
     `);
 
@@ -105,8 +105,8 @@ const getAllProperties = async ({
         featured === "true" ||
         featured === 1 ||
         featured === "1"
-        ? 1
-        : 0,
+        ? true
+        : false,
     );
   }
 
@@ -337,7 +337,7 @@ const createProperty = async ({
         ? Number(longitude)
         : null,
       status || "Available",
-      featured ? 1 : 0,
+      Boolean(featured),
     ],
   );
 

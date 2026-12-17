@@ -60,7 +60,7 @@ const getLeads = async (req, res) => {
       params.push(priority);
     }
     if (search) {
-      whereClauses.push('(l.name LIKE ? OR l.email LIKE ? OR l.phone LIKE ? OR l.preferred_city LIKE ?)');
+      whereClauses.push('(l.name ILIKE ? OR l.email ILIKE ? OR l.phone ILIKE ? OR l.preferred_city ILIKE ?)');
       const s = `%${search}%`;
       params.push(s, s, s, s);
     }

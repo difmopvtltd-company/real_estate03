@@ -26,7 +26,7 @@ const getSavedPropertiesByUser = async (userId) => {
       p.state,
       p.status,
       p.agent_id,
-      (SELECT image_url FROM property_images WHERE property_id = p.id AND is_primary = 1 LIMIT 1) AS featured_image,
+      (SELECT image_url FROM property_images WHERE property_id = p.id AND is_primary = TRUE LIMIT 1) AS featured_image,
       (SELECT image_url FROM property_images WHERE property_id = p.id LIMIT 1) AS fallback_image
     FROM saved_properties sp
     INNER JOIN properties p ON sp.property_id = p.id
@@ -75,9 +75,9 @@ const saveProperty = async (userId, propertyId, { personal_notes, tags } = {}) =
     `
     INSERT INTO saved_properties (user_id, property_id, personal_notes, tags)
     VALUES (?, ?, ?, ?)
-    ON DUPLICATE KEY UPDATE
-      personal_notes = COALESCE(VALUES(personal_notes), personal_notes),
-      tags = COALESCE(VALUES(tags), tags),
+    ON CONFLICT (user_id, property_id) DO UPDATE SET
+      personal_notes = COALESCE(EXCLUDED.personal_notes, saved_properties.personal_notes),
+      tags = COALESCE(EXCLUDED.tags, saved_properties.tags),
       updated_at = NOW()
     `,
     [userId, propertyId, personal_notes || null, serializedTags]
@@ -216,7 +216,7 @@ const getCollectionDetails = async (userId, collectionId) => {
       p.price,
       p.city,
       p.status,
-      (SELECT image_url FROM property_images WHERE property_id = p.id AND is_primary = 1 LIMIT 1) AS featured_image,
+      (SELECT image_url FROM property_images WHERE property_id = p.id AND is_primary = TRUE LIMIT 1) AS featured_image,
       (SELECT image_url FROM property_images WHERE property_id = p.id LIMIT 1) AS fallback_image
     FROM property_collection_items ci
     INNER JOIN properties p ON ci.property_id = p.id
@@ -284,7 +284,7 @@ const addPropertyToCollection = async (userId, collectionId, propertyId, notes =
     `
     INSERT INTO property_collection_items (collection_id, property_id, notes)
     VALUES (?, ?, ?)
-    ON DUPLICATE KEY UPDATE notes = COALESCE(VALUES(notes), notes)
+    ON CONFLICT (collection_id, property_id) DO UPDATE SET notes = COALESCE(EXCLUDED.notes, property_collection_items.notes)
     `,
     [collectionId, propertyId, notes || null]
   );

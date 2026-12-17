@@ -10,31 +10,31 @@ const {
 const getDashboardStats = async (req, res) => {
   try {
     const [[usersResult]] = await pool.execute(
-      "SELECT COUNT(*) AS totalUsers FROM users",
+      'SELECT COUNT(*) AS "totalUsers" FROM users',
     );
 
     const [[agentsResult]] = await pool.execute(
-      "SELECT COUNT(*) AS totalAgents FROM users WHERE role = 'agent'",
+      `SELECT COUNT(*) AS "totalAgents" FROM users WHERE role = 'agent'`,
     );
 
     const [[propertiesResult]] = await pool.execute(
-      "SELECT COUNT(*) AS totalProperties FROM properties",
+      'SELECT COUNT(*) AS "totalProperties" FROM properties',
     );
 
     const [[availableResult]] = await pool.execute(
-      "SELECT COUNT(*) AS availableProperties FROM properties WHERE status = 'Available'",
+      `SELECT COUNT(*) AS "availableProperties" FROM properties WHERE status = 'Available'`,
     );
 
     const [[soldResult]] = await pool.execute(
-      "SELECT COUNT(*) AS soldProperties FROM properties WHERE status = 'Sold'",
+      `SELECT COUNT(*) AS "soldProperties" FROM properties WHERE status = 'Sold'`,
     );
 
     const [[rentedResult]] = await pool.execute(
-      "SELECT COUNT(*) AS rentedProperties FROM properties WHERE status = 'Rented'",
+      `SELECT COUNT(*) AS "rentedProperties" FROM properties WHERE status = 'Rented'`,
     );
 
     const [[inactiveResult]] = await pool.execute(
-      "SELECT COUNT(*) AS inactiveProperties FROM properties WHERE status = 'Inactive'",
+      `SELECT COUNT(*) AS "inactiveProperties" FROM properties WHERE status = 'Inactive'`,
     );
 
     return res.status(200).json({

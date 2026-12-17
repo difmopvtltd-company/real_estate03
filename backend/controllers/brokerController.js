@@ -26,19 +26,19 @@ const getAgentPerformance = async (req, res) => {
         u.email as agent_email,
         u.phone as agent_phone,
         COALESCE(p_sub.total_listings, 0) as total_listings,
-        COALESCE(p_sub.total_listings, 0) as totalListings,
-        COALESCE(p_sub.total_listings, 0) as activeListings,
+        COALESCE(p_sub.total_listings, 0) as "totalListings",
+        COALESCE(p_sub.total_listings, 0) as "activeListings",
         COALESCE(l_sub.assigned_leads, 0) as assigned_leads,
-        COALESCE(l_sub.assigned_leads, 0) as assignedLeads,
+        COALESCE(l_sub.assigned_leads, 0) as "assignedLeads",
         COALESCE(d_sub.closed_deals, 0) as closed_deals,
-        COALESCE(d_sub.closed_deals, 0) as closedDeals,
-        COALESCE(d_sub.closed_deals, 0) as dealsClosed,
+        COALESCE(d_sub.closed_deals, 0) as "closedDeals",
+        COALESCE(d_sub.closed_deals, 0) as "dealsClosed",
         COALESCE(d_sub.total_sales_volume, 0) as total_sales_volume,
-        COALESCE(d_sub.total_sales_volume, 0) as totalSalesVolume,
+        COALESCE(d_sub.total_sales_volume, 0) as "totalSalesVolume",
         COALESCE(c_sub.total_commission_earned, 0) as total_commission_earned,
-        COALESCE(c_sub.total_commission_earned, 0) as totalCommissionEarned,
+        COALESCE(c_sub.total_commission_earned, 0) as "totalCommissionEarned",
         COALESCE(c_sub.commission_payable, 0) as commission_payable,
-        COALESCE(c_sub.commission_payable, 0) as commissionPayable
+        COALESCE(c_sub.commission_payable, 0) as "commissionPayable"
       FROM agents a
       JOIN users u ON a.user_id = u.id
       LEFT JOIN (
@@ -193,7 +193,7 @@ const getAgentQuotas = async (req, res) => {
   try {
     const [quotas] = await pool.execute(`
       SELECT q.*, a.agency_name, u.name as agent_name,
-        ROUND((q.achieved_amount / q.target_amount) * 100, 1) as achievement_pct
+        ROUND(((q.achieved_amount / NULLIF(q.target_amount, 0)) * 100)::numeric, 1) as achievement_pct
       FROM agent_quotas q
       JOIN agents a ON q.agent_id = a.id
       JOIN users u ON a.user_id = u.id
@@ -214,7 +214,11 @@ const setAgentQuota = async (req, res) => {
     await pool.execute(
       `INSERT INTO agent_quotas (agent_id, period_type, period_label, target_amount, target_deals)
        VALUES (?, ?, ?, ?, ?)
-       ON DUPLICATE KEY UPDATE target_amount = VALUES(target_amount), target_deals = VALUES(target_deals)`,
+       ON CONFLICT (agent_id, period_label) DO UPDATE SET
+         period_type = EXCLUDED.period_type,
+         target_amount = EXCLUDED.target_amount,
+         target_deals = EXCLUDED.target_deals,
+         updated_at = NOW()`,
       [Number(agent_id), period_type || 'Monthly', period_label, Number(target_amount), Number(target_deals)]
     );
 

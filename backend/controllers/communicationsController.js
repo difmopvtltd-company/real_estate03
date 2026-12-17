@@ -9,7 +9,9 @@ const { pool } = require('../config/db');
 const getThreads = async (req, res) => {
   try {
     const { type } = req.query;
-    let where = type ? `WHERE thread_type = '${type}'` : '';
+    const params = [];
+    const where = type ? 'WHERE thread_type = ?' : '';
+    if (type) params.push(type);
     const [threads] = await pool.execute(`
       SELECT t.*, u.name as creator_name, p.title as property_title,
         (SELECT message_text FROM comm_messages WHERE thread_id = t.id ORDER BY created_at DESC LIMIT 1) as last_message,
@@ -19,7 +21,7 @@ const getThreads = async (req, res) => {
       LEFT JOIN properties p ON t.property_id = p.id
       ${where}
       ORDER BY last_message_time DESC, t.created_at DESC
-    `);
+    `, params);
     return res.status(200).json({ success: true, threads });
   } catch (error) {
     console.error('Get Threads Error:', error);
@@ -106,7 +108,7 @@ const getNotifications = async (req, res) => {
     `, [req.user.id]);
 
     const [[{ unreadCount }]] = await pool.execute(`
-      SELECT COUNT(*) as unreadCount FROM notifications WHERE user_id = ? AND is_read = FALSE
+      SELECT COUNT(*) as "unreadCount" FROM notifications WHERE user_id = ? AND is_read = FALSE
     `, [req.user.id]);
 
     return res.status(200).json({ success: true, notifications, unreadCount });

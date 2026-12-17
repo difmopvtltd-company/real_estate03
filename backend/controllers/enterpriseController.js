@@ -44,16 +44,16 @@ const getExecutiveDashboard = async (req, res) => {
     `);
 
     const [cityBreakdown] = await pool.execute(`
-      SELECT city, COUNT(*) as propertyCount, COALESCE(SUM(price), 0) as totalValue
+      SELECT city, COUNT(*) as "propertyCount", COALESCE(SUM(price), 0) as "totalValue"
       FROM properties
       GROUP BY city
-      ORDER BY totalValue DESC
+      ORDER BY "totalValue" DESC
     `);
 
     // Real-Time Average Days on Market from properties and closed deals
     const [[domData]] = await pool.execute(`
       SELECT 
-        ROUND(AVG(DATEDIFF(COALESCE(d.actual_close_date, p.updated_at), p.created_at)), 0) as avg_days
+        ROUND(AVG(EXTRACT(EPOCH FROM (COALESCE(d.actual_close_date::timestamp, p.updated_at) - p.created_at)) / 86400.0)::numeric, 0) as avg_days
       FROM properties p
       LEFT JOIN deals d ON p.id = d.property_id AND d.stage = 'Closed'
       WHERE p.status = 'Sold'
@@ -63,13 +63,13 @@ const getExecutiveDashboard = async (req, res) => {
     // Quarterly Sales Trend (Database-derived actuals with explicit projection labeling)
     const [quarterlyActuals] = await pool.execute(`
       SELECT 
-        CONCAT('Q', QUARTER(created_at), ' ', YEAR(created_at)) as quarter,
+        CONCAT('Q', EXTRACT(QUARTER FROM created_at)::int, ' ', EXTRACT(YEAR FROM created_at)::int) as quarter,
         COUNT(*) as deals,
         COALESCE(SUM(agreed_price), 0) as volume
       FROM deals
       WHERE stage = 'Closed'
-      GROUP BY CONCAT('Q', QUARTER(created_at), ' ', YEAR(created_at)), YEAR(created_at), QUARTER(created_at)
-      ORDER BY YEAR(created_at) ASC, QUARTER(created_at) ASC
+      GROUP BY CONCAT('Q', EXTRACT(QUARTER FROM created_at)::int, ' ', EXTRACT(YEAR FROM created_at)::int), EXTRACT(YEAR FROM created_at)::int, EXTRACT(QUARTER FROM created_at)::int
+      ORDER BY EXTRACT(YEAR FROM created_at)::int ASC, EXTRACT(QUARTER FROM created_at)::int ASC
     `);
 
     const currentQuarterVolume = Number(dealCount.closed_volume) || 24000000;

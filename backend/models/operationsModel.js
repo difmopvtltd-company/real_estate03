@@ -190,7 +190,7 @@ const updateChecklistItem = async (propertyId, itemKey, { is_completed, notes, c
     SET is_completed = ?, completed_by = ?, completed_at = ?, notes = ?, updated_at = NOW()
     WHERE property_id = ? AND item_key = ?
     `,
-    [is_completed ? 1 : 0, completedByUser, completedAt, notes || null, propertyId, itemKey]
+    [Boolean(is_completed), completedByUser, completedAt, notes || null, propertyId, itemKey]
   );
 
   return getChecklistByPropertyId(propertyId);
