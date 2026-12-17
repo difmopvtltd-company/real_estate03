@@ -1,5 +1,20 @@
 import { useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
+import {
+  Brain,
+  Search,
+  Target,
+  Map,
+  Zap,
+  Check,
+  MapPin,
+  Building2,
+  TrainFront,
+  Hospital,
+  GraduationCap,
+  ShoppingBag,
+  Plane,
+} from "lucide-react";
 import api from "../../../api/axios";
 
 const formatPinPrice = (price) => {
@@ -164,7 +179,9 @@ export default function AIMapsModule() {
     <div className="enterprise-module-container">
       <div className="module-header-row">
         <div>
-          <h2>🧠 AI Intelligence, Predictive Matching & Geospatial Explorer</h2>
+          <h2 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+            <Brain size={22} strokeWidth={1.5} /> AI Intelligence, Predictive Matching & Geospatial Explorer
+          </h2>
           <p className="subtitle">Rule-Based Natural Language semantic query engine, AI buyer-property compatibility scorer, proximity index & geospatial location foundation.</p>
         </div>
       </div>
@@ -177,7 +194,7 @@ export default function AIMapsModule() {
           className={`ent-subtab ${activeTab === "nl_search" ? "active" : ""}`}
           onClick={() => handleTabChange("nl_search")}
         >
-          🔍 Rule-Based Natural Language Search
+          <span className="inline-icon" style={{ marginRight: "6px" }}><Search size={15} strokeWidth={1.5} /></span> Rule-Based Natural Language Search
         </button>
         <button
           type="button"
@@ -189,14 +206,14 @@ export default function AIMapsModule() {
             }
           }}
         >
-          🎯 AI Buyer-Property Match
+          <span className="inline-icon" style={{ marginRight: "6px" }}><Target size={15} strokeWidth={1.5} /></span> AI Buyer-Property Match
         </button>
         <button
           type="button"
           className={`ent-subtab ${activeTab === "geo_map" ? "active" : ""}`}
           onClick={() => handleTabChange("geo_map")}
         >
-          🗺️ Geospatial Location Foundation & Proximity Index
+          <span className="inline-icon" style={{ marginRight: "6px" }}><Map size={15} strokeWidth={1.5} /></span> Geospatial Location Foundation & Proximity Index
         </button>
       </div>
 
@@ -204,7 +221,9 @@ export default function AIMapsModule() {
       {activeTab === "nl_search" && (
         <div className="tab-content-area">
           <div className="ent-card">
-            <h3>🔍 Rule-Based Natural Language Semantic Search</h3>
+            <h3 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+              <Search size={18} strokeWidth={1.5} /> Rule-Based Natural Language Semantic Search
+            </h3>
             <p className="sub-text">Type queries naturally in everyday language. The semantic parser extracts bedrooms, budgets, property types, and target locations using deterministic pattern matching.</p>
             <form onSubmit={handleNlSearch} className="nl-search-bar">
               <input
@@ -213,8 +232,8 @@ export default function AIMapsModule() {
                 onChange={(e) => setNlQuery(e.target.value)}
                 placeholder="e.g. 3 BHK luxury apartment in Surat under 80 Lakhs"
               />
-              <button type="submit" className="btn-primary" disabled={loading}>
-                {loading ? "Parsing..." : "Parse & Search ⚡"}
+              <button type="submit" className="btn-primary" disabled={loading} style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                {loading ? "Parsing..." : <>Parse & Search <Zap size={14} strokeWidth={1.5} /></>}
               </button>
             </form>
           </div>
@@ -271,7 +290,9 @@ export default function AIMapsModule() {
       {activeTab === "buyer_match" && (
         <div className="tab-content-area">
           <div className="ent-card">
-            <h3>🎯 AI Compatibility & Recommendation Engine</h3>
+            <h3 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+              <Target size={18} strokeWidth={1.5} /> AI Compatibility & Recommendation Engine
+            </h3>
             <p className="sub-text">
               Calculates multidimensional affinity score comparing buyer budget, bedroom count, location preference, and property amenities.
             </p>
@@ -322,8 +343,9 @@ export default function AIMapsModule() {
                   type="submit"
                   className="btn-primary match-submit-btn"
                   disabled={matchLoading || !selectedLeadId || !selectedPropertyId}
+                  style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
                 >
-                  {matchLoading ? "Calculating..." : "Compute Compatibility ⚡"}
+                  {matchLoading ? "Calculating..." : <>Compute Compatibility <Zap size={14} strokeWidth={1.5} /></>}
                 </button>
               </div>
             </form>
@@ -349,8 +371,8 @@ export default function AIMapsModule() {
                   <strong style={{ fontSize: "0.85rem", color: "var(--ent-text-secondary)" }}>Key Alignment Signals:</strong>
                   <div style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem", marginTop: "0.5rem" }}>
                     {matchResult.reasons.map((reason, idx) => (
-                      <span key={idx} className="badge-pill" style={{ background: "#E0F2FE", color: "#2563EB", border: "1px solid #BAE6FD" }}>
-                        ✓ {reason}
+                      <span key={idx} className="badge-pill" style={{ background: "#E0F2FE", color: "#2563EB", border: "1px solid #BAE6FD", display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                        <Check size={12} strokeWidth={1.5} /> {reason}
                       </span>
                     ))}
                   </div>
@@ -411,7 +433,7 @@ export default function AIMapsModule() {
                       style={{ top: `${top}%`, left: `${left}%` }}
                       onClick={() => handleSelectMapProperty(p)}
                     >
-                      <span className="pin-icon">📍</span>
+                      <span className="pin-icon"><MapPin size={14} strokeWidth={1.5} /></span>
                       <span className="pin-label">{formatPinPrice(p.price)}</span>
                     </div>
                   );
@@ -430,7 +452,9 @@ export default function AIMapsModule() {
                   </div>
 
                   <div className="proximity-scores-box">
-                    <h5>🏫 Neighborhood Proximity & Livability</h5>
+                    <h5 style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                      <Building2 size={15} strokeWidth={1.5} /> Neighborhood Proximity & Livability
+                    </h5>
                     <div className="proximity-meter-container">
                       <div className="proximity-meter-header">
                         <span>Proximity Livability Index:</span>
@@ -446,23 +470,23 @@ export default function AIMapsModule() {
 
                     <div className="amenity-list">
                       <div className="amenity-item">
-                        <span>🚇 Metro / Transit Station</span>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}><TrainFront size={14} strokeWidth={1.5} /> Metro / Transit Station</span>
                         <strong>{amenitiesData?.metroDistance || "1.2 km"}</strong>
                       </div>
                       <div className="amenity-item">
-                        <span>🏥 Multispecialty Hospital</span>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}><Hospital size={14} strokeWidth={1.5} /> Multispecialty Hospital</span>
                         <strong>{amenitiesData?.hospitalDistance || "2.0 km"}</strong>
                       </div>
                       <div className="amenity-item">
-                        <span>🎓 International School</span>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}><GraduationCap size={14} strokeWidth={1.5} /> International School</span>
                         <strong>{amenitiesData?.schoolDistance || "0.8 km"}</strong>
                       </div>
                       <div className="amenity-item">
-                        <span>🛍️ Shopping Mall & Entertainment</span>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}><ShoppingBag size={14} strokeWidth={1.5} /> Shopping Mall & Entertainment</span>
                         <strong>{amenitiesData?.mallDistance || "1.5 km"}</strong>
                       </div>
                       <div className="amenity-item">
-                        <span>✈️ International Airport</span>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}><Plane size={14} strokeWidth={1.5} /> International Airport</span>
                         <strong>{amenitiesData?.airportDistance || "12.4 km"}</strong>
                       </div>
                     </div>

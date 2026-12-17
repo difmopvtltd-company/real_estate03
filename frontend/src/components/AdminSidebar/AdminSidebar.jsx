@@ -1,5 +1,29 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import {
+  Building2,
+  LayoutDashboard,
+  Users,
+  Handshake,
+  Home,
+  Gem,
+  Sparkles,
+  ClipboardList,
+  BriefcaseBusiness,
+  Wallet,
+  Megaphone,
+  MessageSquare,
+  Zap,
+  Map,
+  BarChart3,
+  ShieldCheck,
+  Scale,
+  Plug,
+  Landmark,
+  ChevronDown,
+  ChevronRight,
+  LogOut,
+} from "lucide-react";
 import "./AdminSidebar.css";
 
 export default function AdminSidebar({ className = "" }) {
@@ -32,7 +56,7 @@ export default function AdminSidebar({ className = "" }) {
       {
         id: "leads_crm",
         label: "Leads & CRM",
-        icon: "📋",
+        icon: ClipboardList,
         children: [
           { id: "crm_kanban", label: "Lead Pipeline", path: "/enterprise", tab: "crm", query: { view: "kanban" }, isDefaultSub: true },
           { id: "crm_table", label: "Lead Management", path: "/enterprise", tab: "crm", query: { view: "table" } },
@@ -41,7 +65,7 @@ export default function AdminSidebar({ className = "" }) {
       {
         id: "agent_mgmt",
         label: "Agent Management",
-        icon: "👔",
+        icon: BriefcaseBusiness,
         children: [
           { id: "broker_kpi", label: "KPIs & Performance", path: "/enterprise", tab: "broker", sub: "overview", isDefaultSub: true },
           { id: "broker_commissions", label: "Commission Ledger", path: "/enterprise", tab: "broker", sub: "commissions" },
@@ -54,7 +78,7 @@ export default function AdminSidebar({ className = "" }) {
       {
         id: "sales_deals",
         label: "Sales & Deals",
-        icon: "🤝",
+        icon: Handshake,
         children: [
           { id: "deals_pipeline", label: "Deal Pipeline & Escrow", path: "/enterprise", tab: "deals", isDefaultSub: true },
         ],
@@ -62,7 +86,7 @@ export default function AdminSidebar({ className = "" }) {
       {
         id: "finance_acct",
         label: "Finance & Accounting",
-        icon: "💰",
+        icon: Wallet,
         children: [
           { id: "fin_pnl", label: "Profit & Loss Statement", path: "/enterprise", tab: "finance", sub: "pnl", isDefaultSub: true },
           { id: "fin_accounts", label: "Chart of Accounts", path: "/enterprise", tab: "finance", sub: "accounts" },
@@ -74,7 +98,7 @@ export default function AdminSidebar({ className = "" }) {
       {
         id: "marketing_hub",
         label: "Marketing",
-        icon: "📢",
+        icon: Megaphone,
         children: [
           { id: "mkt_campaigns", label: "Campaign Hub", path: "/enterprise", tab: "marketing", sub: "campaigns", isDefaultSub: true },
           { id: "mkt_landing", label: "Dynamic Landing Pages", path: "/enterprise", tab: "marketing", sub: "landing_pages" },
@@ -84,7 +108,7 @@ export default function AdminSidebar({ className = "" }) {
       {
         id: "communications_hub",
         label: "Communications",
-        icon: "💬",
+        icon: MessageSquare,
         children: [
           { id: "comm_threads", label: "Live Messaging & Threads", path: "/enterprise", tab: "communications", sub: "threads", isDefaultSub: true },
           { id: "comm_appts", label: "Virtual Tour Appointments", path: "/enterprise", tab: "communications", sub: "appointments" },
@@ -94,7 +118,7 @@ export default function AdminSidebar({ className = "" }) {
       {
         id: "ai_smart_search",
         label: "AI & Smart Search",
-        icon: "⚡",
+        icon: Zap,
         children: [
           { id: "ai_nl_search", label: "Natural Language Query", path: "/enterprise", tab: "aimaps", sub: "nl_search", isDefaultSub: true },
           { id: "ai_buyer_match", label: "AI Buyer-Property Match", path: "/enterprise", tab: "aimaps", sub: "buyer_match" },
@@ -103,7 +127,7 @@ export default function AdminSidebar({ className = "" }) {
       {
         id: "maps_geo",
         label: "Maps & Geo",
-        icon: "🗺️",
+        icon: Map,
         children: [
           { id: "geo_property_map", label: "Geospatial Property Map", path: "/enterprise", tab: "aimaps", sub: "geo_map", isDefaultSub: true },
         ],
@@ -111,7 +135,7 @@ export default function AdminSidebar({ className = "" }) {
       {
         id: "analytics_bi",
         label: "Analytics & BI",
-        icon: "📊",
+        icon: BarChart3,
         children: [
           { id: "bi_overview", label: "Executive BI Dashboard", path: "/enterprise", tab: "executive", sub: "bi", isDefaultSub: true },
         ],
@@ -119,7 +143,7 @@ export default function AdminSidebar({ className = "" }) {
       {
         id: "security_rbac",
         label: "Security & RBAC",
-        icon: "🛡️",
+        icon: ShieldCheck,
         children: [
           { id: "sec_roles", label: "Roles & Permissions", path: "/enterprise", tab: "executive", sub: "rbac", isDefaultSub: true },
           { id: "sec_audit", label: "Security Audit Logs", path: "/enterprise", tab: "executive", sub: "audit" },
@@ -128,7 +152,7 @@ export default function AdminSidebar({ className = "" }) {
       {
         id: "legal_compliance",
         label: "Legal & Compliance",
-        icon: "⚖️",
+        icon: Scale,
         children: [
           { id: "legal_contracts", label: "Legal Contracts & E-Signs", path: "/enterprise", tab: "governance", sub: "agreements", isDefaultSub: true },
         ],
@@ -136,7 +160,7 @@ export default function AdminSidebar({ className = "" }) {
       {
         id: "integrations_api",
         label: "Integrations & API",
-        icon: "🔌",
+        icon: Plug,
         children: [
           { id: "api_keys", label: "Developer API Keys", path: "/enterprise", tab: "governance", sub: "apikeys", isDefaultSub: true },
         ],
@@ -144,7 +168,7 @@ export default function AdminSidebar({ className = "" }) {
       {
         id: "organization_suite",
         label: "Organization",
-        icon: "🏛️",
+        icon: Landmark,
         children: [
           { id: "org_profile", label: "Organization Profile", path: "/enterprise", tab: "governance", sub: "organization", isDefaultSub: true },
         ],
@@ -277,7 +301,9 @@ export default function AdminSidebar({ className = "" }) {
     <aside className={`admin-sidebar-root ${className}`}>
       {/* Brand Header */}
       <div className="admin-sidebar-brand" onClick={() => navigate("/dashboard")} role="button" tabIndex={0}>
-        <div className="admin-brand-icon">🏢</div>
+        <div className="admin-brand-icon">
+          <Building2 size={20} strokeWidth={1.5} />
+        </div>
         <div className="admin-brand-info">
           <h2>RealEstate</h2>
           <span>{isAdmin ? "Admin Studio" : "Agent Studio"}</span>
@@ -293,7 +319,9 @@ export default function AdminSidebar({ className = "" }) {
             className={`admin-nav-item ${isPrimaryActive("/dashboard") ? "active" : ""}`}
             onClick={() => navigate("/dashboard")}
           >
-            <span className="nav-icon">📊</span>
+            <span className="nav-icon">
+              <LayoutDashboard size={16} strokeWidth={1.5} />
+            </span>
             <span className="nav-label">Dashboard</span>
           </button>
 
@@ -304,7 +332,9 @@ export default function AdminSidebar({ className = "" }) {
                 className={`admin-nav-item ${isPrimaryActive("/users") ? "active" : ""}`}
                 onClick={() => navigate("/users")}
               >
-                <span className="nav-icon">👥</span>
+                <span className="nav-icon">
+                  <Users size={16} strokeWidth={1.5} />
+                </span>
                 <span className="nav-label">Users</span>
               </button>
 
@@ -313,7 +343,9 @@ export default function AdminSidebar({ className = "" }) {
                 className={`admin-nav-item ${isPrimaryActive("/agents") ? "active" : ""}`}
                 onClick={() => navigate("/agents")}
               >
-                <span className="nav-icon">🤝</span>
+                <span className="nav-icon">
+                  <Handshake size={16} strokeWidth={1.5} />
+                </span>
                 <span className="nav-label">Agents</span>
               </button>
             </>
@@ -324,7 +356,9 @@ export default function AdminSidebar({ className = "" }) {
             className={`admin-nav-item ${isPrimaryActive("/properties") ? "active" : ""}`}
             onClick={() => navigate("/properties")}
           >
-            <span className="nav-icon">🏠</span>
+            <span className="nav-icon">
+              <Home size={16} strokeWidth={1.5} />
+            </span>
             <span className="nav-label">Properties</span>
           </button>
 
@@ -333,7 +367,9 @@ export default function AdminSidebar({ className = "" }) {
             className={`admin-nav-item ${isPrimaryActive("/subscription") ? "active" : ""}`}
             onClick={() => navigate("/subscription")}
           >
-            <span className="nav-icon">💎</span>
+            <span className="nav-icon">
+              <Gem size={16} strokeWidth={1.5} />
+            </span>
             <span className="nav-label">Plans & Billing</span>
           </button>
         </div>
@@ -344,7 +380,9 @@ export default function AdminSidebar({ className = "" }) {
         {/* Enterprise Suite Section (Neutral header, NEVER permanently highlighted) */}
         <div className="enterprise-suite-section">
           <div className="enterprise-section-header">
-            <span className="enterprise-section-icon">🚀</span>
+            <span className="enterprise-section-icon">
+              <Sparkles size={14} strokeWidth={1.5} />
+            </span>
             <span className="enterprise-section-title">Enterprise Suite</span>
           </div>
 
@@ -353,6 +391,7 @@ export default function AdminSidebar({ className = "" }) {
             {enterpriseCategories.map((category) => {
               const isExpanded = !!expandedCategories[category.id];
               const containsActive = isCategoryActive(category);
+              const CategoryIcon = category.icon;
 
               return (
                 <div
@@ -368,10 +407,16 @@ export default function AdminSidebar({ className = "" }) {
                     onClick={() => toggleCategory(category.id)}
                     aria-expanded={isExpanded}
                   >
-                    <span className="cat-icon">{category.icon}</span>
+                    <span className="cat-icon">
+                      <CategoryIcon size={15} strokeWidth={1.5} />
+                    </span>
                     <span className="cat-label">{category.label}</span>
                     <span className="cat-chevron" aria-hidden="true">
-                      {isExpanded ? "˅" : "›"}
+                      {isExpanded ? (
+                        <ChevronDown size={14} strokeWidth={1.5} />
+                      ) : (
+                        <ChevronRight size={14} strokeWidth={1.5} />
+                      )}
                     </span>
                   </button>
 
@@ -404,7 +449,9 @@ export default function AdminSidebar({ className = "" }) {
       {/* Sidebar Footer / Logout */}
       <div className="admin-sidebar-footer">
         <button type="button" className="admin-logout-btn" onClick={handleLogout} title="Sign Out">
-          <span className="logout-icon">🚪</span>
+          <span className="logout-icon">
+            <LogOut size={16} strokeWidth={1.5} />
+          </span>
           <span className="logout-label">Logout</span>
         </button>
       </div>

@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
+import { MessageSquare, Calendar, Bell, Video, X } from "lucide-react";
 import api from "../../../api/axios";
 
 export default function CommunicationsModule() {
@@ -183,7 +184,9 @@ export default function CommunicationsModule() {
     <div className="enterprise-module-container">
       <div className="module-header-row">
         <div>
-          <h2>💬 Communication & Virtual Collaboration Hub</h2>
+          <h2 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+            <MessageSquare size={22} strokeWidth={1.5} /> Communication & Virtual Collaboration Hub
+          </h2>
           <p className="subtitle">Real-time internal & client messaging threads, notification alerts & automated virtual tour appointments.</p>
         </div>
         <div className="module-header-actions">
@@ -205,21 +208,21 @@ export default function CommunicationsModule() {
           className={`ent-subtab ${commTab === "threads" ? "active" : ""}`}
           onClick={() => handleTabChange("threads")}
         >
-          💬 Messaging Threads ({threads.length})
+          <span className="inline-icon" style={{ marginRight: "6px" }}><MessageSquare size={15} strokeWidth={1.5} /></span> Messaging Threads ({threads.length})
         </button>
         <button
           type="button"
           className={`ent-subtab ${commTab === "appointments" ? "active" : ""}`}
           onClick={() => handleTabChange("appointments")}
         >
-          📅 Appointments & Virtual Tours ({appointments.length})
+          <span className="inline-icon" style={{ marginRight: "6px" }}><Calendar size={15} strokeWidth={1.5} /></span> Appointments & Virtual Tours ({appointments.length})
         </button>
         <button
           type="button"
           className={`ent-subtab ${commTab === "notifications" ? "active" : ""}`}
           onClick={() => handleTabChange("notifications")}
         >
-          🔔 Centralized Notifications ({notifications.length})
+          <span className="inline-icon" style={{ marginRight: "6px" }}><Bell size={15} strokeWidth={1.5} /></span> Centralized Notifications ({notifications.length})
         </button>
       </div>
 
@@ -316,8 +319,8 @@ export default function CommunicationsModule() {
                         <td><span className="badge-pill">{apt.appointment_type}</span></td>
                         <td>
                           {apt.meeting_link ? (
-                            <a href={apt.meeting_link} target="_blank" rel="noopener noreferrer" className="btn-sm btn-primary-sm">
-                              📹 Join Virtual Tour
+                            <a href={apt.meeting_link} target="_blank" rel="noopener noreferrer" className="btn-sm btn-primary-sm" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                              <Video size={14} strokeWidth={1.5} /> Join Virtual Tour
                             </a>
                           ) : (
                             <span className="text-muted">In-Person Site Visit</span>
@@ -347,7 +350,7 @@ export default function CommunicationsModule() {
               <div className="notification-list-box">
                 {notifications.map((notif) => (
                   <div key={notif.id} className={`notification-item ${notif.is_read ? 'read' : 'unread'}`}>
-                    <div className="notif-icon">🔔</div>
+                    <div className="notif-icon"><Bell size={18} strokeWidth={1.5} /></div>
                     <div className="notif-content">
                       <strong>{notif.title}</strong>
                       <p>{notif.message}</p>
@@ -369,8 +372,10 @@ export default function CommunicationsModule() {
         <div className="ent-modal-backdrop" onClick={() => setShowApptModal(false)}>
           <div className="ent-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h3>📹 Schedule Property Walkthrough / Virtual Tour</h3>
-              <button type="button" className="drawer-close" onClick={() => setShowApptModal(false)}>✕</button>
+              <h3 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                <Video size={18} strokeWidth={1.5} /> Schedule Property Walkthrough / Virtual Tour
+              </h3>
+              <button type="button" className="drawer-close" onClick={() => setShowApptModal(false)}><X size={16} strokeWidth={1.5} /></button>
             </div>
             <form onSubmit={handleCreateAppointment} className="modal-body-form">
               <div className="form-grid-2">
@@ -447,8 +452,10 @@ export default function CommunicationsModule() {
         <div className="ent-modal-backdrop" onClick={() => setShowThreadModal(false)}>
           <div className="ent-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h3>💬 Create Conversation Thread</h3>
-              <button type="button" className="drawer-close" onClick={() => setShowThreadModal(false)}>✕</button>
+              <h3 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                <MessageSquare size={18} strokeWidth={1.5} /> Create Conversation Thread
+              </h3>
+              <button type="button" className="drawer-close" onClick={() => setShowThreadModal(false)}><X size={16} strokeWidth={1.5} /></button>
             </div>
             <form onSubmit={handleCreateThread} className="modal-body-form">
               <div>

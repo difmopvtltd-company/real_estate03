@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { Handshake, ArrowRight, X, CreditCard, ScrollText } from "lucide-react";
 import api from "../../../api/axios";
 
 export default function DealsModule() {
@@ -187,7 +188,9 @@ export default function DealsModule() {
     <div className="enterprise-module-container">
       <div className="module-header-row">
         <div>
-          <h2>🤝 Sales & Deal Management Hub</h2>
+          <h2 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+            <Handshake size={22} strokeWidth={1.5} /> Sales & Deal Management Hub
+          </h2>
           <p className="subtitle">Lifecycle deal tracker, offer & counter-offer negotiations, 3-stage milestone escrow schedules & closing checklists.</p>
         </div>
         <div className="module-header-actions">
@@ -248,8 +251,8 @@ export default function DealsModule() {
                   </td>
                   <td>{deal.actual_closing_date ? new Date(deal.actual_closing_date).toLocaleDateString("en-IN") : "In Progress"}</td>
                   <td>
-                    <button type="button" className="btn-sm btn-primary-sm" onClick={() => openDealDrawer(deal)}>
-                      Offers & Milestones ➔
+                    <button type="button" className="btn-sm btn-primary-sm" onClick={() => openDealDrawer(deal)} style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                      Offers & Milestones <ArrowRight size={13} strokeWidth={1.5} />
                     </button>
                   </td>
                 </tr>
@@ -275,13 +278,15 @@ export default function DealsModule() {
                   Property #{selectedDeal.property_id} • Buyer: {selectedDeal.buyer_name} • Agreed: ₹{Number(selectedDeal.agreed_price || 0).toLocaleString("en-IN")}
                 </p>
               </div>
-              <button type="button" className="drawer-close" onClick={() => setSelectedDeal(null)}>✕</button>
+              <button type="button" className="drawer-close" onClick={() => setSelectedDeal(null)}><X size={16} strokeWidth={1.5} /></button>
             </div>
 
             <div className="drawer-body">
               {/* 3-Stage Milestone Payment Schedule */}
               <div className="drawer-section">
-                <h4>💳 3-Stage Milestone Payment Schedule</h4>
+                <h4 style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                  <CreditCard size={16} strokeWidth={1.5} /> 3-Stage Milestone Payment Schedule
+                </h4>
                 <div className="milestone-grid">
                   {milestones.map((ms, idx) => (
                     <div key={ms.id} className="milestone-card">
@@ -295,10 +300,10 @@ export default function DealsModule() {
                           value={ms.payment_status || "Pending"}
                           onChange={(e) => handleUpdateMilestoneStatus(ms.id, e.target.value)}
                         >
-                          <option value="Pending">⏳ Pending</option>
-                          <option value="Invoiced">📄 Invoiced</option>
-                          <option value="Paid">✔ Paid</option>
-                          <option value="Overdue">⚠️ Overdue</option>
+                          <option value="Pending">Pending</option>
+                          <option value="Invoiced">Invoiced</option>
+                          <option value="Paid">Paid</option>
+                          <option value="Overdue">Overdue</option>
                         </select>
                       </div>
                     </div>
@@ -309,7 +314,9 @@ export default function DealsModule() {
 
               {/* Offer & Counter-Offer Negotiation Ledger */}
               <div className="drawer-section">
-                <h4>📜 Negotiation Ledger & Formal Offers</h4>
+                <h4 style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                  <ScrollText size={16} strokeWidth={1.5} /> Negotiation Ledger & Formal Offers
+                </h4>
                 <form onSubmit={handleAddOffer} className="drawer-form">
                   <div className="form-grid-3">
                     <input
@@ -383,8 +390,10 @@ export default function DealsModule() {
         <div className="ent-modal-backdrop" onClick={() => setShowCreateModal(false)}>
           <div className="ent-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h3>🤝 Initiate New Sales Deal</h3>
-              <button type="button" className="drawer-close" onClick={() => setShowCreateModal(false)}>✕</button>
+              <h3 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                <Handshake size={18} strokeWidth={1.5} /> Initiate New Sales Deal
+              </h3>
+              <button type="button" className="drawer-close" onClick={() => setShowCreateModal(false)}><X size={16} strokeWidth={1.5} /></button>
             </div>
             <form onSubmit={handleCreateDeal} className="modal-body-form">
               <div className="form-grid-2">

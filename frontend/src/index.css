@@ -177,6 +177,23 @@ img {
 }
 
 /* ==========================================================================
+   GLOSSY LUCIDE ICON SYSTEM (Stroke 1.5)
+   ========================================================================== */
+svg.lucide {
+  flex-shrink: 0;
+  shape-rendering: geometricPrecision;
+  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.14));
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), filter 0.2s ease, color 0.2s ease;
+}
+
+.inline-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+}
+
+/* ==========================================================================
    ACCESSIBILITY & REDUCED MOTION SUPPORT
    ========================================================================== */
 @media (prefers-reduced-motion: reduce) {

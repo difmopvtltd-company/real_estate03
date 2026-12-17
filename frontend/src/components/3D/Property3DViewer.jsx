@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
+import { Moon, Sun, Building2, Ruler, Pause, Play, RotateCcw, Maximize2, MapPin, Mouse, Plus, Minus, X } from "lucide-react";
 import * as THREE from "three";
 
 /**
@@ -453,7 +454,15 @@ export default function Property3DViewer({ property, fallbackImage }) {
               cursor: "pointer",
             }}
           >
-            {lightingMode === "dusk" ? "🌙 Dusk Lights" : "☀️ Day Sunlight"}
+            {lightingMode === "dusk" ? (
+              <>
+                <Moon size={14} strokeWidth={1.5} /> Dusk Lights
+              </>
+            ) : (
+              <>
+                <Sun size={14} strokeWidth={1.5} /> Day Sunlight
+              </>
+            )}
           </button>
 
           {/* Exterior vs Cutaway Toggle */}
@@ -475,7 +484,15 @@ export default function Property3DViewer({ property, fallbackImage }) {
               cursor: "pointer",
             }}
           >
-            {viewMode === "exterior" ? "🏢 Exterior View" : "📐 Interior Cutaway"}
+            {viewMode === "exterior" ? (
+              <>
+                <Building2 size={14} strokeWidth={1.5} /> Exterior View
+              </>
+            ) : (
+              <>
+                <Ruler size={14} strokeWidth={1.5} /> Interior Cutaway
+              </>
+            )}
           </button>
 
           {/* Auto Rotate Toggle */}
@@ -483,6 +500,9 @@ export default function Property3DViewer({ property, fallbackImage }) {
             type="button"
             onClick={() => setAutoRotate((r) => !r)}
             style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
               padding: "7px 13px",
               background: autoRotate ? "rgba(37, 99, 235, 0.9)" : "rgba(7, 26, 51, 0.82)",
               backdropFilter: "blur(12px)",
@@ -494,7 +514,15 @@ export default function Property3DViewer({ property, fallbackImage }) {
               cursor: "pointer",
             }}
           >
-            {autoRotate ? "⏸ Pause 360°" : "▶ Rotate 360°"}
+            {autoRotate ? (
+              <>
+                <Pause size={14} strokeWidth={1.5} /> Pause 360°
+              </>
+            ) : (
+              <>
+                <Play size={14} strokeWidth={1.5} /> Rotate 360°
+              </>
+            )}
           </button>
         </div>
 
@@ -519,7 +547,7 @@ export default function Property3DViewer({ property, fallbackImage }) {
               cursor: "pointer",
             }}
           >
-            +
+            <Plus size={16} strokeWidth={1.5} />
           </button>
           <button
             type="button"
@@ -540,13 +568,16 @@ export default function Property3DViewer({ property, fallbackImage }) {
               cursor: "pointer",
             }}
           >
-            −
+            <Minus size={16} strokeWidth={1.5} />
           </button>
           <button
             type="button"
             onClick={handleResetView}
             title="Reset View"
             style={{
+              display: "inline-flex",
+              alignItems: "center",
+              gap: "6px",
               padding: "7px 11px",
               background: "rgba(7, 26, 51, 0.82)",
               backdropFilter: "blur(12px)",
@@ -558,7 +589,7 @@ export default function Property3DViewer({ property, fallbackImage }) {
               cursor: "pointer",
             }}
           >
-            ↺ Reset
+            <RotateCcw size={14} strokeWidth={1.5} /> Reset
           </button>
           <button
             type="button"
@@ -578,7 +609,7 @@ export default function Property3DViewer({ property, fallbackImage }) {
               cursor: "pointer",
             }}
           >
-            ⛶
+            <Maximize2 size={15} strokeWidth={1.5} />
           </button>
         </div>
       </div>
@@ -656,7 +687,10 @@ export default function Property3DViewer({ property, fallbackImage }) {
               cursor: "pointer",
             }}
           >
-            <span>📍</span> {spot.label}
+            <span>
+              <MapPin size={12} strokeWidth={1.5} />
+            </span>{" "}
+            {spot.label}
           </button>
         ))}
       </div>
@@ -681,13 +715,15 @@ export default function Property3DViewer({ property, fallbackImage }) {
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "4px" }}>
-            <strong style={{ color: "#F4D58D", fontSize: "13px" }}>📍 {activeHotspot.label}</strong>
+            <strong style={{ color: "#F4D58D", fontSize: "13px", display: "inline-flex", alignItems: "center", gap: "6px" }}>
+              <MapPin size={14} strokeWidth={1.5} /> {activeHotspot.label}
+            </strong>
             <button
               type="button"
               onClick={() => setActiveHotspot(null)}
               style={{ color: "#94A3B8", cursor: "pointer", fontSize: "16px", lineHeight: 1 }}
             >
-              ×
+              <X size={15} strokeWidth={1.5} />
             </button>
           </div>
           <p style={{ margin: 0, fontSize: "12px", color: "#E2E8F0", lineHeight: 1.4 }}>
@@ -711,9 +747,12 @@ export default function Property3DViewer({ property, fallbackImage }) {
           fontSize: "11px",
           pointerEvents: "none",
           letterSpacing: "0.03em",
+          display: "inline-flex",
+          alignItems: "center",
+          gap: "6px",
         }}
       >
-        🖱️ Drag to rotate • Scroll to zoom
+        <Mouse size={13} strokeWidth={1.5} /> Drag to rotate • Scroll to zoom
       </div>
     </div>
   );

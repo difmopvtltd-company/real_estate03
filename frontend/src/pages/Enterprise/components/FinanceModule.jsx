@@ -1,5 +1,16 @@
 import { useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
+import {
+  Wallet,
+  TrendingUp,
+  BookOpen,
+  FileText,
+  Scale,
+  Receipt,
+  BarChart3,
+  Check,
+  X,
+} from "lucide-react";
 import api from "../../../api/axios";
 
 export default function FinanceModule() {
@@ -213,7 +224,9 @@ export default function FinanceModule() {
     <div className="enterprise-module-container">
       <div className="module-header-row">
         <div>
-          <h2>💰 Enterprise Finance & Accounting Hub</h2>
+          <h2 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+            <Wallet size={22} strokeWidth={1.5} /> Enterprise Finance & Accounting Hub
+          </h2>
           <p className="subtitle">Real-time double-entry general ledger, standard chart of accounts, milestone invoices & deterministic P&L statements.</p>
         </div>
         <div className="module-header-actions">
@@ -238,35 +251,35 @@ export default function FinanceModule() {
           className={`ent-subtab ${financeTab === "pnl" ? "active" : ""}`}
           onClick={() => handleTabChange("pnl")}
         >
-          📈 Profit & Loss Statement
+          <span className="inline-icon" style={{ marginRight: "6px" }}><TrendingUp size={15} strokeWidth={1.5} /></span> Profit & Loss Statement
         </button>
         <button
           type="button"
           className={`ent-subtab ${financeTab === "accounts" ? "active" : ""}`}
           onClick={() => handleTabChange("accounts")}
         >
-          📑 Chart of Accounts ({accounts.length})
+          <span className="inline-icon" style={{ marginRight: "6px" }}><BookOpen size={15} strokeWidth={1.5} /></span> Chart of Accounts ({accounts.length})
         </button>
         <button
           type="button"
           className={`ent-subtab ${financeTab === "invoices" ? "active" : ""}`}
           onClick={() => handleTabChange("invoices")}
         >
-          📄 Invoices ({invoices.length})
+          <span className="inline-icon" style={{ marginRight: "6px" }}><FileText size={15} strokeWidth={1.5} /></span> Invoices ({invoices.length})
         </button>
         <button
           type="button"
           className={`ent-subtab ${financeTab === "ledger" ? "active" : ""}`}
           onClick={() => handleTabChange("ledger")}
         >
-          ⚖️ General Ledger ({ledgerEntries.length})
+          <span className="inline-icon" style={{ marginRight: "6px" }}><Scale size={15} strokeWidth={1.5} /></span> General Ledger ({ledgerEntries.length})
         </button>
         <button
           type="button"
           className={`ent-subtab ${financeTab === "expenses" ? "active" : ""}`}
           onClick={() => handleTabChange("expenses")}
         >
-          💸 Operating Expenses ({expenses.length})
+          <span className="inline-icon" style={{ marginRight: "6px" }}><Receipt size={15} strokeWidth={1.5} /></span> Operating Expenses ({expenses.length})
         </button>
       </div>
 
@@ -309,7 +322,9 @@ export default function FinanceModule() {
               </div>
 
               <div className="ent-card" style={{ marginTop: "1.5rem" }}>
-                <h3>📊 Deterministic Statement Breakdown</h3>
+                <h3 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                  <BarChart3 size={18} strokeWidth={1.5} /> Deterministic Statement Breakdown
+                </h3>
                 <div className="pnl-breakdown-list">
                   <div className="pnl-item">
                     <span>Brokerage & Deal Success Fees</span>
@@ -412,8 +427,9 @@ export default function FinanceModule() {
                               type="button"
                               className="btn-sm btn-primary-sm"
                               onClick={() => handleInvoiceStatusUpdate(inv.id, "Paid")}
+                              style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}
                             >
-                              Mark Paid ✔
+                              Mark Paid <Check size={13} strokeWidth={1.5} />
                             </button>
                           )}
                           {inv.status === "Paid" && <span className="text-muted">Cleared</span>}
@@ -529,8 +545,10 @@ export default function FinanceModule() {
         <div className="ent-modal-backdrop" onClick={() => setShowJournalModal(false)}>
           <div className="ent-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h3>⚖️ Post Double-Entry Journal Entry</h3>
-              <button type="button" className="drawer-close" onClick={() => setShowJournalModal(false)}>✕</button>
+              <h3 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                <Scale size={18} strokeWidth={1.5} /> Post Double-Entry Journal Entry
+              </h3>
+              <button type="button" className="drawer-close" onClick={() => setShowJournalModal(false)}><X size={16} strokeWidth={1.5} /></button>
             </div>
             <form onSubmit={handleCreateJournal} className="modal-body-form">
               <div className="form-grid-2">
@@ -600,8 +618,10 @@ export default function FinanceModule() {
         <div className="ent-modal-backdrop" onClick={() => setShowInvoiceModal(false)}>
           <div className="ent-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h3>📄 Issue Client Milestone Invoice</h3>
-              <button type="button" className="drawer-close" onClick={() => setShowInvoiceModal(false)}>✕</button>
+              <h3 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                <FileText size={18} strokeWidth={1.5} /> Issue Client Milestone Invoice
+              </h3>
+              <button type="button" className="drawer-close" onClick={() => setShowInvoiceModal(false)}><X size={16} strokeWidth={1.5} /></button>
             </div>
             <form onSubmit={handleCreateInvoice} className="modal-body-form">
               <div className="form-grid-2">
@@ -668,8 +688,10 @@ export default function FinanceModule() {
         <div className="ent-modal-backdrop" onClick={() => setShowExpenseModal(false)}>
           <div className="ent-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h3>💸 Record Operating Expense</h3>
-              <button type="button" className="drawer-close" onClick={() => setShowExpenseModal(false)}>✕</button>
+              <h3 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                <Receipt size={18} strokeWidth={1.5} /> Record Operating Expense
+              </h3>
+              <button type="button" className="drawer-close" onClick={() => setShowExpenseModal(false)}><X size={16} strokeWidth={1.5} /></button>
             </div>
             <form onSubmit={handleRecordExpense} className="modal-body-form">
               <div className="form-grid-2">

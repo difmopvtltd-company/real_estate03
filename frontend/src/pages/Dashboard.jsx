@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { Users, Handshake, Home, CheckCircle2, RefreshCw, Sparkles, ArrowRight } from "lucide-react";
 import api from "../api/axios";
 import DashboardArchitecturalBg from "../components/3D/DashboardArchitecturalBg";
 import Card3DTilt from "../components/3D/Card3DTilt";
@@ -189,7 +190,9 @@ function Dashboard() {
             <div className="welcome-card-content">
               <span>{isAdmin ? "ENTERPRISE PLATFORM OVERVIEW" : "AGENT PORTFOLIO"}</span>
 
-              <h2>Welcome back, {user?.name || "User"} 👋</h2>
+              <h2 style={{ display: "inline-flex", alignItems: "center", gap: "10px" }}>
+                Welcome back, {user?.name || "User"} <Sparkles size={22} strokeWidth={1.5} style={{ color: "#38BDF8" }} />
+              </h2>
 
               <p>
                 {isAdmin
@@ -209,7 +212,9 @@ function Dashboard() {
                 <Card3DTilt>
                   <div className="stat-card">
                     <div className="stat-card-top">
-                      <div className="stat-icon">👥</div>
+                      <div className="stat-icon">
+                        <Users size={22} strokeWidth={1.5} />
+                      </div>
                     </div>
 
                     <div>
@@ -225,7 +230,9 @@ function Dashboard() {
                 <Card3DTilt>
                   <div className="stat-card">
                     <div className="stat-card-top">
-                      <div className="stat-icon" style={{ background: "#F0FDF4", color: "#16A34A" }}>🤝</div>
+                      <div className="stat-icon" style={{ background: "linear-gradient(145deg, #FFFFFF 0%, #DCFCE7 100%)", borderColor: "rgba(22, 163, 74, 0.25)", color: "#16A34A" }}>
+                        <Handshake size={22} strokeWidth={1.5} />
+                      </div>
                     </div>
 
                     <div>
@@ -241,7 +248,9 @@ function Dashboard() {
                 <Card3DTilt>
                   <div className="stat-card">
                     <div className="stat-card-top">
-                      <div className="stat-icon" style={{ background: "#EFF6FF", color: "#2563EB" }}>🏠</div>
+                      <div className="stat-icon" style={{ background: "linear-gradient(145deg, #FFFFFF 0%, #DBEAFE 100%)", borderColor: "rgba(37, 99, 235, 0.25)", color: "#2563EB" }}>
+                        <Home size={22} strokeWidth={1.5} />
+                      </div>
                     </div>
 
                     <div>
@@ -257,7 +266,9 @@ function Dashboard() {
                 <Card3DTilt>
                   <div className="stat-card">
                     <div className="stat-card-top">
-                      <div className="stat-icon" style={{ background: "#ECFDF5", color: "#059669" }}>✅</div>
+                      <div className="stat-icon" style={{ background: "linear-gradient(145deg, #FFFFFF 0%, #D1FAE5 100%)", borderColor: "rgba(5, 150, 105, 0.25)", color: "#059669" }}>
+                        <CheckCircle2 size={22} strokeWidth={1.5} />
+                      </div>
                     </div>
 
                     <div>
@@ -284,8 +295,10 @@ function Dashboard() {
                     className="refresh-btn"
                     onClick={fetchDashboardStats}
                     disabled={loading}
+                    style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
                   >
-                    {loading ? "Refreshing..." : "↻ Refresh Data"}
+                    <RefreshCw size={15} strokeWidth={1.5} />
+                    {loading ? "Refreshing..." : "Refresh Data"}
                   </button>
                 </div>
 
@@ -358,8 +371,10 @@ function Dashboard() {
                   className="refresh-btn"
                   onClick={fetchDashboardStats}
                   disabled={loading}
+                  style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
                 >
-                  {loading ? "Refreshing..." : "↻ Refresh Data"}
+                  <RefreshCw size={15} strokeWidth={1.5} />
+                  {loading ? "Refreshing..." : "Refresh Data"}
                 </button>
               </div>
 
@@ -377,7 +392,9 @@ function Dashboard() {
                   style={{ cursor: "pointer", borderLeft: "4px solid #2563EB" }}
                 >
                   <span>Explore Listings</span>
-                  <strong>Browse 3D Studio →</strong>
+                  <strong style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                    Browse 3D Studio <ArrowRight size={18} strokeWidth={1.5} />
+                  </strong>
                 </div>
               </div>
             </div>

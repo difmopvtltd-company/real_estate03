@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { RefreshCw, Users as UsersIcon, X } from "lucide-react";
 import api from "../api/axios";
 import DashboardBackLink from "../components/DashboardBackLink";
 import "./Users.css";
@@ -122,8 +123,9 @@ function Users() {
             className="users-refresh-btn"
             onClick={fetchUsers}
             disabled={loading}
+            style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
           >
-            ↻ Refresh
+            <RefreshCw size={15} strokeWidth={1.5} /> Refresh
           </button>
         </div>
       </div>
@@ -133,14 +135,16 @@ function Users() {
           <span>{error}</span>
 
           <button type="button" onClick={() => setError("")}>
-            ×
+            <X size={15} strokeWidth={1.5} />
           </button>
         </div>
       )}
 
       {!error && users.length === 0 && (
         <div className="users-empty">
-          <div className="users-empty-icon">👥</div>
+          <div className="users-empty-icon">
+            <UsersIcon size={32} strokeWidth={1.5} />
+          </div>
           <h3>No Users Found</h3>
           <p>Currently there are no registered users.</p>
         </div>

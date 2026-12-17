@@ -1,5 +1,25 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import {
+  Rocket,
+  Heart,
+  KeyRound,
+  RefreshCw,
+  X,
+  Search,
+  Bookmark,
+  Landmark,
+  ClipboardList,
+  Home,
+  Building2,
+  MapPin,
+  BedDouble,
+  Bath,
+  Ruler,
+  BarChart3,
+  Folder,
+  Settings,
+} from "lucide-react";
 import api from "../api/axios";
 import DashboardBackLink from "../components/DashboardBackLink";
 import PropertyIntelligenceModal from "../components/PropertyIntelligence/PropertyIntelligenceModal";
@@ -335,18 +355,18 @@ function Properties() {
 
           {user && (
             <>
-              <Link to="/enterprise" className="enterprise-suite-btn">
-                🚀 Enterprise Suite
+              <Link to="/enterprise" className="enterprise-suite-btn" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <Rocket size={15} strokeWidth={1.5} /> Enterprise Suite
               </Link>
-              <Link to="/saved-properties" className="saved-nav-btn">
-                ❤️ Saved Workspace ({savedIds.length})
+              <Link to="/saved-properties" className="saved-nav-btn" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                <Heart size={15} strokeWidth={1.5} fill="#EF4444" color="#EF4444" /> Saved Workspace ({savedIds.length})
               </Link>
             </>
           )}
 
           {!user && (
-            <Link to="/" className="login-nav-btn">
-              🔑 Sign In
+            <Link to="/" className="login-nav-btn" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+              <KeyRound size={15} strokeWidth={1.5} /> Sign In
             </Link>
           )}
 
@@ -355,8 +375,9 @@ function Properties() {
             className="refresh-btn"
             onClick={fetchProperties}
             disabled={loading}
+            style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
           >
-            ↻ Refresh
+            <RefreshCw size={15} strokeWidth={1.5} /> Refresh
           </button>
         </div>
       </div>
@@ -370,7 +391,7 @@ function Properties() {
             onClick={() => setError("")}
             className="error-close"
           >
-            ×
+            <X size={15} strokeWidth={1.5} />
           </button>
         </div>
       )}
@@ -379,7 +400,7 @@ function Properties() {
       <div className="filter-panel-card">
         <div className="search-filter-row">
           <div className="search-input-wrap">
-            <span className="search-icon">🔍</span>
+            <span className="search-icon"><Search size={16} strokeWidth={1.5} /></span>
             <input
               type="text"
               placeholder="Search by title, location or city..."
@@ -468,8 +489,9 @@ function Properties() {
                 className="save-search-btn"
                 onClick={() => setShowSaveSearchModal(true)}
                 title="Save current search criteria"
+                style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
               >
-                💾 Save Search
+                <Bookmark size={15} strokeWidth={1.5} /> Save Search
               </button>
             )}
 
@@ -493,14 +515,14 @@ function Properties() {
               className={`view-mode-btn ${viewMode === "grid" ? "active" : ""}`}
               onClick={() => setViewMode("grid")}
             >
-              🏛️ 3D Architectural Cards
+              <Landmark size={15} strokeWidth={1.5} /> 3D Architectural Cards
             </button>
             <button
               type="button"
               className={`view-mode-btn ${viewMode === "table" ? "active" : ""}`}
               onClick={() => setViewMode("table")}
             >
-              📋 Executive Table View
+              <ClipboardList size={15} strokeWidth={1.5} /> Executive Table View
             </button>
           </div>
 
@@ -521,7 +543,7 @@ function Properties() {
       {/* Empty State */}
       {!loading && properties.length === 0 && (
         <div className="empty-state">
-          <div className="empty-icon">🏠</div>
+          <div className="empty-icon"><Home size={36} strokeWidth={1.5} /></div>
           <h3>No Properties Found</h3>
           <p>No listings matched your criteria. Try adjusting or clearing your filters.</p>
           <button type="button" onClick={resetFilters} className="reset-filters-btn-empty">
@@ -559,8 +581,8 @@ function Properties() {
                   </div>
 
                   {/* 3D Model Floating Indicator */}
-                  <div className="prop-card-3d-tag">
-                    <span>🏢</span> 3D Studio
+                  <div className="prop-card-3d-tag" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                    <Building2 size={13} strokeWidth={1.5} /> 3D Studio
                   </div>
 
                   {/* Save Heart Button */}
@@ -573,7 +595,11 @@ function Properties() {
                     }}
                     title="Save property"
                   >
-                    {savedIds.includes(property.id) ? "❤️" : "🤍"}
+                    {savedIds.includes(property.id) ? (
+                      <Heart size={16} strokeWidth={1.5} fill="#EF4444" color="#EF4444" />
+                    ) : (
+                      <Heart size={16} strokeWidth={1.5} color="#64748B" />
+                    )}
                   </button>
                 </div>
 
@@ -587,15 +613,15 @@ function Properties() {
                     {property.title}
                   </h3>
 
-                  <div className="prop-card-location">
-                    📍 {property.city ? `${property.city}, ` : ""}{property.state || "India"}
+                  <div className="prop-card-location" style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+                    <MapPin size={14} strokeWidth={1.5} /> {property.city ? `${property.city}, ` : ""}{property.state || "India"}
                   </div>
 
                   {/* Specs Row */}
                   <div className="prop-card-specs-row">
-                    <span>🛏️ {property.bedrooms ?? "—"} BHK</span>
-                    <span>🚿 {property.bathrooms ?? "—"} Baths</span>
-                    <span>📐 {property.area || property.area_sqft || "—"} sq.ft</span>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><BedDouble size={14} strokeWidth={1.5} /> {property.bedrooms ?? "—"} BHK</span>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><Bath size={14} strokeWidth={1.5} /> {property.bathrooms ?? "—"} Baths</span>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><Ruler size={14} strokeWidth={1.5} /> {property.area || property.area_sqft || "—"} sq.ft</span>
                   </div>
 
                   {/* Agent Tag */}
@@ -611,7 +637,7 @@ function Properties() {
                       className="prop-card-btn-3d"
                       onClick={() => handleOpen3DDetails(property)}
                     >
-                      <span>🏢</span> View 3D
+                      <Building2 size={14} strokeWidth={1.5} /> View 3D
                     </button>
 
                     <button
@@ -622,7 +648,7 @@ function Properties() {
                         setIsIntelOpen(true);
                       }}
                     >
-                      📊 Intel
+                      <BarChart3 size={14} strokeWidth={1.5} /> Intel
                     </button>
 
                     {canAccessVault(property) && (
@@ -631,7 +657,7 @@ function Properties() {
                         className="prop-card-btn-vault"
                         onClick={() => handleOpenVault(property)}
                       >
-                        📁 Vault
+                        <Folder size={14} strokeWidth={1.5} /> Vault
                       </button>
                     )}
 
@@ -641,7 +667,7 @@ function Properties() {
                         className="prop-card-btn-ops"
                         onClick={() => handleOpenOps(property)}
                       >
-                        ⚙️ Ops
+                        <Settings size={14} strokeWidth={1.5} /> Ops
                       </button>
                     )}
                   </div>
@@ -722,10 +748,16 @@ function Properties() {
                         onClick={() => handleToggleSave(property.id)}
                         title={savedIds.includes(property.id) ? "Remove from saved" : "Save property"}
                       >
-                        {savedIds.includes(property.id) ? "❤️" : "🤍"}
+                        {savedIds.includes(property.id) ? (
+                          <Heart size={16} strokeWidth={1.5} fill="#EF4444" color="#EF4444" />
+                        ) : (
+                          <Heart size={16} strokeWidth={1.5} color="#94A3B8" />
+                        )}
                       </button>
                     ) : (
-                      <span title="Sign in to save" style={{ opacity: 0.35, cursor: "not-allowed" }}>🤍</span>
+                      <span title="Sign in to save" style={{ opacity: 0.35, cursor: "not-allowed", display: "inline-flex" }}>
+                        <Heart size={16} strokeWidth={1.5} color="#94A3B8" />
+                      </span>
                     )}
                   </td>
 
@@ -746,7 +778,7 @@ function Properties() {
                           }}
                         />
                       ) : (
-                        <div className="property-row-thumb-placeholder">🏠</div>
+                        <div className="property-row-thumb-placeholder"><Home size={20} strokeWidth={1.5} /></div>
                       )}
 
                       <div className="property-info">
@@ -755,8 +787,8 @@ function Properties() {
                         </span>
 
                         {property.city && (
-                          <span className="property-location">
-                            📍 {property.city}
+                          <span className="property-location" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                            <MapPin size={12} strokeWidth={1.5} /> {property.city}
                             {property.state ? `, ${property.state}` : ""}
                           </span>
                         )}
@@ -800,7 +832,7 @@ function Properties() {
                         onClick={() => handleOpen3DDetails(property)}
                         title="Open 3D Architectural Viewer"
                       >
-                        🏢 3D
+                        <Building2 size={14} strokeWidth={1.5} /> 3D
                       </button>
                       <button
                         type="button"
@@ -810,7 +842,7 @@ function Properties() {
                           setIsIntelOpen(true);
                         }}
                       >
-                        📊 Intel
+                        <BarChart3 size={14} strokeWidth={1.5} /> Intel
                       </button>
                       {canAccessVault(property) && (
                         <button
@@ -819,7 +851,7 @@ function Properties() {
                           title="Open Property Document Vault"
                           onClick={() => handleOpenVault(property)}
                         >
-                          📁 Vault
+                          <Folder size={14} strokeWidth={1.5} /> Vault
                         </button>
                       )}
                       {canAccessVault(property) && (
@@ -829,7 +861,7 @@ function Properties() {
                           title="Open Property Operations Hub"
                           onClick={() => handleOpenOps(property)}
                         >
-                          ⚙️ Ops
+                          <Settings size={14} strokeWidth={1.5} /> Ops
                         </button>
                       )}
                     </div>
@@ -975,7 +1007,7 @@ function Properties() {
           <div className="ops-modal-card" style={{ maxWidth: "420px" }} onClick={(e) => e.stopPropagation()}>
             <div className="ops-modal-header">
               <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700 }}>Save Search Filters</h3>
-              <button type="button" className="ops-close-btn" onClick={() => setShowSaveSearchModal(false)}>×</button>
+              <button type="button" className="ops-close-btn" onClick={() => setShowSaveSearchModal(false)}><X size={16} strokeWidth={1.5} /></button>
             </div>
             <div className="ops-modal-body">
               <form onSubmit={handleSaveSearchSubmit}>

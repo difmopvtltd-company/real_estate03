@@ -1,5 +1,26 @@
 import React, { useState, useEffect, useCallback } from "react";
 import { useNavigate, Link } from "react-router-dom";
+import {
+  AlertTriangle,
+  Check,
+  Building2,
+  Landmark,
+  Home,
+  BriefcaseBusiness,
+  ShieldCheck,
+  Gem,
+  ScrollText,
+  Users,
+  BarChart3,
+  Sparkles,
+  Star,
+  CreditCard,
+  Smartphone,
+  Info,
+  Printer,
+  X,
+  ArrowRight,
+} from "lucide-react";
 import api from "../../api/axios";
 import AdminSidebar from "../../components/AdminSidebar/AdminSidebar";
 import "../../App.css";
@@ -516,15 +537,15 @@ export default function SubscriptionPlans() {
         {/* Global Notifications */}
         {error && (
           <div className="saas-notification error" role="alert">
-            <span>⚠️ {error}</span>
-            <button type="button" onClick={() => setError("")} aria-label="Dismiss error">×</button>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}><AlertTriangle size={16} strokeWidth={1.5} /> {error}</span>
+            <button type="button" onClick={() => setError("")} aria-label="Dismiss error"><X size={15} strokeWidth={1.5} /></button>
           </div>
         )}
 
         {successMsg && (
           <div className="saas-notification success" role="status">
-            <span>✓ {successMsg}</span>
-            <button type="button" onClick={() => setSuccessMsg("")} aria-label="Dismiss message">×</button>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}><Check size={16} strokeWidth={1.5} /> {successMsg}</span>
+            <button type="button" onClick={() => setSuccessMsg("")} aria-label="Dismiss message"><X size={15} strokeWidth={1.5} /></button>
           </div>
         )}
 
@@ -537,7 +558,7 @@ export default function SubscriptionPlans() {
           /* ONBOARDING VIEW (When User Has No Organization Membership) */
           <div className="onboarding-wrap">
             <div className="onboarding-card">
-              <div className="onboarding-icon">🏢</div>
+              <div className="onboarding-icon"><Building2 size={28} strokeWidth={1.5} /></div>
               <h2>Create Your Agency Workspace</h2>
               <p>
                 To activate property listings, CRM deal pipelines, collaborative agent seats, and billing, please establish your Organization Workspace.
@@ -624,7 +645,7 @@ export default function SubscriptionPlans() {
             {/* Top Tenant Context Card & Subscription State */}
             <div className="tenant-context-card">
               <div className="tenant-identity-wrap">
-                <div className="tenant-badge-icon">🏛️</div>
+                <div className="tenant-badge-icon"><Landmark size={24} strokeWidth={1.5} /></div>
                 <div className="tenant-info-block">
                   <h2>
                     {tenant?.name}
@@ -669,7 +690,9 @@ export default function SubscriptionPlans() {
               {/* Property Listing Quota */}
               <div className="usage-meter-card">
                 <div className="meter-header">
-                  <span className="meter-title">🏠 Property Listings Quota</span>
+                  <span className="meter-title" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                    <Home size={15} strokeWidth={1.5} /> Property Listings Quota
+                  </span>
                   <span className="meter-stat">
                     {propertiesCount} / {maxProperties === -1 ? "∞ Unlimited" : maxProperties}
                   </span>
@@ -697,7 +720,9 @@ export default function SubscriptionPlans() {
               {/* Agent Seats Quota */}
               <div className="usage-meter-card">
                 <div className="meter-header">
-                  <span className="meter-title">👔 Licensed Agent Seats</span>
+                  <span className="meter-title" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                    <BriefcaseBusiness size={15} strokeWidth={1.5} /> Licensed Agent Seats
+                  </span>
                   <span className="meter-stat">
                     {agentsCount} / {maxAgents === -1 ? "∞ Unlimited" : maxAgents}
                   </span>
@@ -745,7 +770,7 @@ export default function SubscriptionPlans() {
                 <div className={`active-entitlements-card tier-${activeTierKey}`} id="active-subscription-entitlements">
                   <div className="active-entitlements-header">
                     <div className="entitlements-title-wrap">
-                      <div className="entitlements-icon-box">🛡️</div>
+                      <div className="entitlements-icon-box"><ShieldCheck size={22} strokeWidth={1.5} /></div>
                       <div>
                         <div className="entitlements-kicker">CURRENT SUBSCRIPTION ENTITLEMENTS</div>
                         <h3 className="entitlements-heading">{canonicalActiveName}</h3>
@@ -775,7 +800,7 @@ export default function SubscriptionPlans() {
                     <div className="active-features-grid">
                       {activeFeatures.map((feat, idx) => (
                         <div key={idx} className="active-feature-badge-item">
-                          <span className="active-feat-check">✓</span>
+                          <span className="active-feat-check"><Check size={14} strokeWidth={1.5} /></span>
                           <span className="active-feat-name">{cleanFeatureText(feat)}</span>
                         </div>
                       ))}
@@ -795,7 +820,7 @@ export default function SubscriptionPlans() {
                 id="tab-pricing-plans"
                 onClick={() => setActiveTab("plans")}
               >
-                💎 Subscription Plans
+                <span className="inline-icon" style={{ marginRight: "6px" }}><Gem size={15} strokeWidth={1.5} /></span> Subscription Plans
               </button>
               <button
                 type="button"
@@ -805,7 +830,7 @@ export default function SubscriptionPlans() {
                 id="tab-billing-invoices"
                 onClick={() => setActiveTab("invoices")}
               >
-                📜 Billing & Invoices
+                <span className="inline-icon" style={{ marginRight: "6px" }}><ScrollText size={15} strokeWidth={1.5} /></span> Billing & Invoices
               </button>
               <button
                 type="button"
@@ -815,7 +840,7 @@ export default function SubscriptionPlans() {
                 id="tab-team-seats"
                 onClick={() => setActiveTab("team")}
               >
-                👥 Team & Agent Seats
+                <span className="inline-icon" style={{ marginRight: "6px" }}><Users size={15} strokeWidth={1.5} /></span> Team & Agent Seats
               </button>
 
               {isAdmin && (
@@ -827,7 +852,7 @@ export default function SubscriptionPlans() {
                   id="tab-super-admin"
                   onClick={() => setActiveTab("admin")}
                 >
-                  📊 SaaS Super Admin
+                  <span className="inline-icon" style={{ marginRight: "6px" }}><BarChart3 size={15} strokeWidth={1.5} /></span> SaaS Super Admin
                 </button>
               )}
             </div>
@@ -841,7 +866,9 @@ export default function SubscriptionPlans() {
                 <section className="pricing-hero-section">
                   <div className="pricing-hero-badge">
                     <span className="hero-badge-dot" />
-                    <span>✨ Enterprise Architectural SaaS</span>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                      <Sparkles size={14} strokeWidth={1.5} /> Enterprise Architectural SaaS
+                    </span>
                   </div>
 
                   <h2 className="pricing-hero-title">
@@ -903,7 +930,9 @@ export default function SubscriptionPlans() {
                         >
                           {isPopular && (
                             <div className="card-popular-pill">
-                              <span>⭐ Recommended for Agencies</span>
+                              <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                                <Star size={13} strokeWidth={1.5} /> Recommended for Agencies
+                              </span>
                             </div>
                           )}
 
@@ -944,12 +973,7 @@ export default function SubscriptionPlans() {
                           {/* Task 3: Prominent Agent / Seat Allowance Badge */}
                           <div className={`plan-seat-allowance-bar tier-${tierKey}`}>
                             <div className="seat-allowance-icon" aria-hidden="true">
-                              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
-                                <circle cx="9" cy="7" r="4" />
-                                <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
-                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-                              </svg>
+                              <Users size={16} strokeWidth={1.5} />
                             </div>
                             <div className="seat-allowance-content">
                               <span className="seat-allowance-label">Agent Capacity</span>
@@ -968,9 +992,7 @@ export default function SubscriptionPlans() {
                               ).map((feat, idx) => (
                                 <li key={idx} className="plan-feature-row">
                                   <span className="feature-check-icon">
-                                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
-                                      <polyline points="20 6 9 17 4 12" />
-                                    </svg>
+                                    <Check size={14} strokeWidth={1.5} />
                                   </span>
                                   <span className="feature-text">{cleanFeatureText(feat)}</span>
                                 </li>
@@ -987,7 +1009,9 @@ export default function SubscriptionPlans() {
                                 disabled
                                 id={`cta-current-${plan.id}`}
                               >
-                                ✓ Current Active Plan
+                                <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                                  <Check size={15} strokeWidth={1.5} /> Current Active Plan
+                                </span>
                               </button>
                             ) : isCurrentPlan && !isCurrentCycle ? (
                               <button
@@ -1067,7 +1091,7 @@ export default function SubscriptionPlans() {
                                 <td className="td-val">
                                   {typeof feat.starter === "boolean" ? (
                                     feat.starter ? (
-                                      <span className="check-icon-yes" title="Included">✓</span>
+                                      <span className="check-icon-yes" title="Included"><Check size={15} strokeWidth={1.5} /></span>
                                     ) : (
                                       <span className="check-icon-no" title="Not Included">—</span>
                                     )
@@ -1078,7 +1102,7 @@ export default function SubscriptionPlans() {
                                 <td className="td-val td-popular-col">
                                   {typeof feat.pro === "boolean" ? (
                                     feat.pro ? (
-                                      <span className="check-icon-yes" title="Included">✓</span>
+                                      <span className="check-icon-yes" title="Included"><Check size={15} strokeWidth={1.5} /></span>
                                     ) : (
                                       <span className="check-icon-no" title="Not Included">—</span>
                                     )
@@ -1089,7 +1113,7 @@ export default function SubscriptionPlans() {
                                 <td className="td-val">
                                   {typeof feat.enterprise === "boolean" ? (
                                     feat.enterprise ? (
-                                      <span className="check-icon-yes" title="Included">✓</span>
+                                      <span className="check-icon-yes" title="Included"><Check size={15} strokeWidth={1.5} /></span>
                                     ) : (
                                       <span className="check-icon-no" title="Not Included">—</span>
                                     )
@@ -1111,7 +1135,9 @@ export default function SubscriptionPlans() {
                   <div className="enterprise-banner-card">
                     <div className="enterprise-content-column">
                       <div className="enterprise-pill">
-                        <span>🏛️ MULTI-BRANCH CONGLOMERATES</span>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                          <Landmark size={14} strokeWidth={1.5} /> MULTI-BRANCH CONGLOMERATES
+                        </span>
                       </div>
                       <h3 className="enterprise-banner-title">
                         Built for Ambitious Real-Estate Organizations
@@ -1120,9 +1146,9 @@ export default function SubscriptionPlans() {
                         Need tailored listing boundaries, dedicated multi-region DB clustering, customized legal escrow pipelines, or white-label mobile applications? Our enterprise engineering team crafts bespoke deployments.
                       </p>
                       <div className="enterprise-features-inline">
-                        <span>✓ Custom API Webhooks</span>
-                        <span>✓ Dedicated Account SLA</span>
-                        <span>✓ 99.99% Uptime Guarantee</span>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}><Check size={14} strokeWidth={1.5} /> Custom API Webhooks</span>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}><Check size={14} strokeWidth={1.5} /> Dedicated Account SLA</span>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}><Check size={14} strokeWidth={1.5} /> 99.99% Uptime Guarantee</span>
                       </div>
                     </div>
 
@@ -1132,8 +1158,9 @@ export default function SubscriptionPlans() {
                         className="enterprise-action-btn"
                         id="btn-explore-enterprise"
                         onClick={() => navigate("/enterprise")}
+                        style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}
                       >
-                        Explore Enterprise Portal →
+                        Explore Enterprise Portal <ArrowRight size={16} strokeWidth={1.5} />
                       </button>
                     </div>
                   </div>
@@ -1459,7 +1486,7 @@ export default function SubscriptionPlans() {
             <div className="saas-modal-dialog" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header">
                 <div className="modal-title-wrap">
-                  <span className="modal-badge-icon">💳</span>
+                  <span className="modal-badge-icon"><CreditCard size={20} strokeWidth={1.5} /></span>
                   <div>
                     <h3 id="checkout-modal-title">Upgrade to {getCanonicalPlanName(selectedPlanForCheckout)}</h3>
                     <p className="modal-subtitle">Instant multi-tenant activation with simulated billing</p>
@@ -1471,7 +1498,7 @@ export default function SubscriptionPlans() {
                   onClick={() => setSelectedPlanForCheckout(null)}
                   aria-label="Close checkout"
                 >
-                  ✕
+                  <X size={16} strokeWidth={1.5} />
                 </button>
               </div>
 
@@ -1539,10 +1566,12 @@ export default function SubscriptionPlans() {
                     Select Simulated Payment Method
                   </label>
                   {[
-                    { id: "Simulated Credit Card", label: "💳 Simulated Credit / Debit Card (Instant 3DS)" },
-                    { id: "Simulated UPI", label: "📱 Simulated UPI (Instant VPA Authorization)" },
-                    { id: "Corporate Wire Transfer", label: "🏛️ Corporate Wire / NetBanking" },
-                  ].map((m) => (
+                    { id: "Simulated Credit Card", icon: CreditCard, label: "Simulated Credit / Debit Card (Instant 3DS)" },
+                    { id: "Simulated UPI", icon: Smartphone, label: "Simulated UPI (Instant VPA Authorization)" },
+                    { id: "Corporate Wire Transfer", icon: Landmark, label: "Corporate Wire / NetBanking" },
+                  ].map((m) => {
+                    const MethodIcon = m.icon;
+                    return (
                     <div
                       key={m.id}
                       className={`payment-method-option ${paymentMethod === m.id ? "selected" : ""}`}
@@ -1555,15 +1584,17 @@ export default function SubscriptionPlans() {
                         checked={paymentMethod === m.id}
                         onChange={() => setPaymentMethod(m.id)}
                       />
-                      <label htmlFor={`pay-${m.id}`} style={{ cursor: "pointer", flex: 1, margin: 0 }}>
-                        {m.label}
+                      <label htmlFor={`pay-${m.id}`} style={{ cursor: "pointer", flex: 1, margin: 0, display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                        <MethodIcon size={16} strokeWidth={1.5} /> {m.label}
                       </label>
                     </div>
-                  ))}
+                    );
+                  })}
                 </div>
 
-                <div className="simulated-note">
-                  ℹ️ <strong>100% Simulated Gateway:</strong> No real payment credentials required. A formal tax receipt and subscription state will be activated instantly.
+                <div className="simulated-note" style={{ display: "flex", alignItems: "flex-start", gap: "8px" }}>
+                  <Info size={16} strokeWidth={1.5} style={{ marginTop: "2px" }} />
+                  <span><strong>100% Simulated Gateway:</strong> No real payment credentials required. A formal tax receipt and subscription state will be activated instantly.</span>
                 </div>
               </div>
 
@@ -1610,7 +1641,7 @@ export default function SubscriptionPlans() {
             <div className="saas-modal-dialog receipt-dialog" onClick={(e) => e.stopPropagation()}>
               <div className="modal-header">
                 <div className="modal-title-wrap">
-                  <span className="modal-badge-icon">📜</span>
+                  <span className="modal-badge-icon"><ScrollText size={20} strokeWidth={1.5} /></span>
                   <div>
                     <h3 id="receipt-modal-title">Official Tax Invoice & Receipt</h3>
                     <p className="modal-subtitle">GSTIN Compliant Architectural Cloud Services</p>
@@ -1622,7 +1653,7 @@ export default function SubscriptionPlans() {
                   onClick={() => setActiveReceipt(null)}
                   aria-label="Close receipt"
                 >
-                  ✕
+                  <X size={16} strokeWidth={1.5} />
                 </button>
               </div>
 
@@ -1671,15 +1702,15 @@ export default function SubscriptionPlans() {
               </div>
 
               <div className="modal-footer">
-                <button
-                  type="button"
-                  className="card-cta-btn btn-modal-confirm"
-                  style={{ width: "auto" }}
-                  id="btn-print-receipt"
-                  onClick={() => window.print()}
-                >
-                  🖨️ Print / Download Receipt
-                </button>
+                  <button
+                    type="button"
+                    className="card-cta-btn btn-modal-confirm"
+                    style={{ width: "auto", display: "inline-flex", alignItems: "center", gap: "6px" }}
+                    id="btn-print-receipt"
+                    onClick={() => window.print()}
+                  >
+                    <Printer size={15} strokeWidth={1.5} /> Print / Download Receipt
+                  </button>
                 <button
                   type="button"
                   className="card-cta-btn btn-modal-cancel"

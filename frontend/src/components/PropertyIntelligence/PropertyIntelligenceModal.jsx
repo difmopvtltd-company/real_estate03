@@ -1,4 +1,31 @@
 import { useEffect, useState, useCallback } from "react";
+import {
+  MapPin,
+  BedDouble,
+  Bath,
+  Ruler,
+  X,
+  Tag,
+  Target,
+  Star,
+  Sparkles,
+  BarChart3,
+  Building2,
+  TrendingUp,
+  Bot,
+  Info,
+  Home,
+  CheckCircle2,
+  AlertTriangle,
+  Banknote,
+  Zap,
+  RefreshCw,
+  Check,
+  ClipboardCopy,
+  FileText,
+  Type,
+  Clock,
+} from "lucide-react";
 import api from "../../api/axios";
 import {
   formatCurrency,
@@ -172,21 +199,23 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                 {property.listing_type || "Sale"}
               </span>
               {property.city && (
-                <span className="intel-badge-pill">📍 {property.city}</span>
+                <span className="intel-badge-pill" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                  <MapPin size={12} strokeWidth={1.5} /> {property.city}
+                </span>
               )}
             </div>
 
             <h2 className="intel-header-title">{property.title || "Untitled Property"}</h2>
 
             <p className="intel-header-sub">
-              <span>
-                🛏️ {property.bedrooms || 0} BHK
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                <BedDouble size={14} strokeWidth={1.5} /> {property.bedrooms || 0} BHK
               </span>
-              <span>
-                🚿 {property.bathrooms || 0} Bath
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                <Bath size={14} strokeWidth={1.5} /> {property.bathrooms || 0} Bath
               </span>
-              <span>
-                📐 {formatSqFt(property.area)}
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                <Ruler size={14} strokeWidth={1.5} /> {formatSqFt(property.area)}
               </span>
             </p>
           </div>
@@ -205,7 +234,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
               onClick={onClose}
               aria-label="Close"
             >
-              ✕
+              <X size={16} strokeWidth={1.5} />
             </button>
           </div>
         </div>
@@ -220,7 +249,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                 className="error-close"
                 onClick={() => setError("")}
               >
-                ×
+                <X size={15} strokeWidth={1.5} />
               </button>
             </div>
           )}
@@ -235,11 +264,10 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
             <>
               {/* Quick Key Metrics Bar */}
               <div className="intel-quick-bar">
-                {/* 1. Valuation Highlight (Property Asset Valuation) */}
                 <div className="intel-quick-card">
                   <div className="intel-quick-card-top">
                     <span className="intel-quick-label">Automated Valuation</span>
-                    <span className="intel-quick-icon">🏷️</span>
+                    <span className="intel-quick-icon"><Tag size={15} strokeWidth={1.5} /></span>
                   </div>
                   <div className="intel-quick-val">
                     {formatCurrency(
@@ -256,7 +284,6 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                   </span>
                 </div>
 
-                {/* 2. Price Estimate Highlight (Rent Recommendation for Rent, Price for Sale) */}
                 <div className="intel-quick-card">
                   <div className="intel-quick-card-top">
                     <span className="intel-quick-label">
@@ -264,7 +291,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                         ? "Rent Recommendation"
                         : "Price Recommendation"}
                     </span>
-                    <span className="intel-quick-icon">🎯</span>
+                    <span className="intel-quick-icon"><Target size={15} strokeWidth={1.5} /></span>
                   </div>
                   <div className="intel-quick-val">
                     {formatCurrency(
@@ -277,7 +304,6 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                   </span>
                 </div>
 
-                {/* 3. Price per Sq.Ft Highlight */}
                 <div className="intel-quick-card">
                   <div className="intel-quick-card-top">
                     <span className="intel-quick-label">
@@ -285,7 +311,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                         ? "Asset Value / Sq.Ft"
                         : "Price per Sq.Ft"}
                     </span>
-                    <span className="intel-quick-icon">📐</span>
+                    <span className="intel-quick-icon"><Ruler size={15} strokeWidth={1.5} /></span>
                   </div>
                   <div className="intel-quick-val">
                     {intelData.pricePerSqFtAnalytics?.formattedPricePerSqFt || "N/A"}
@@ -299,11 +325,10 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                   </span>
                 </div>
 
-                {/* 4. Investment Score Highlight */}
                 <div className="intel-quick-card">
                   <div className="intel-quick-card-top">
                     <span className="intel-quick-label">Investment Score</span>
-                    <span className="intel-quick-icon">⭐</span>
+                    <span className="intel-quick-icon"><Star size={15} strokeWidth={1.5} /></span>
                   </div>
                   <div className="intel-quick-val">
                     {intelData.investmentScore?.score ?? 0}
@@ -318,11 +343,10 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                   </span>
                 </div>
 
-                {/* 5. Quality Score Highlight */}
                 <div className="intel-quick-card">
                   <div className="intel-quick-card-top">
                     <span className="intel-quick-label">Quality Score</span>
-                    <span className="intel-quick-icon">✨</span>
+                    <span className="intel-quick-icon"><Sparkles size={15} strokeWidth={1.5} /></span>
                   </div>
                   <div className="intel-quick-val">
                     {intelData.qualityScore?.score ?? 0}
@@ -345,35 +369,35 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                   className={`intel-tab-btn ${activeTab === "valuation" ? "active" : ""}`}
                   onClick={() => setActiveTab("valuation")}
                 >
-                  <span>📊</span> Valuation & Pricing
+                  <span className="inline-icon"><BarChart3 size={15} strokeWidth={1.5} /></span> Valuation & Pricing
                 </button>
                 <button
                   type="button"
                   className={`intel-tab-btn ${activeTab === "comparables" ? "active" : ""}`}
                   onClick={() => setActiveTab("comparables")}
                 >
-                  <span>🏘️</span> Market Comparables
+                  <span className="inline-icon"><Building2 size={15} strokeWidth={1.5} /></span> Market Comparables
                 </button>
                 <button
                   type="button"
                   className={`intel-tab-btn ${activeTab === "investment" ? "active" : ""}`}
                   onClick={() => setActiveTab("investment")}
                 >
-                  <span>📈</span> Investment & Financials
+                  <span className="inline-icon"><TrendingUp size={15} strokeWidth={1.5} /></span> Investment & Financials
                 </button>
                 <button
                   type="button"
                   className={`intel-tab-btn ${activeTab === "quality" ? "active" : ""}`}
                   onClick={() => setActiveTab("quality")}
                 >
-                  <span>⭐</span> Quality Score
+                  <span className="inline-icon"><Star size={15} strokeWidth={1.5} /></span> Quality Score
                 </button>
                 <button
                   type="button"
                   className={`intel-tab-btn ${activeTab === "description" ? "active" : ""}`}
                   onClick={() => setActiveTab("description")}
                 >
-                  <span>🤖</span> AI Description
+                  <span className="inline-icon"><Bot size={15} strokeWidth={1.5} /></span> AI Description
                 </button>
               </div>
 
@@ -386,7 +410,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                   <div className="intel-feature-card">
                     <div className="intel-card-header">
                       <div className="intel-card-title-wrap">
-                        <div className="intel-card-icon">🏷️</div>
+                        <div className="intel-card-icon"><Tag size={18} strokeWidth={1.5} /></div>
                         <div>
                           <h3 className="intel-card-title">Automated Property Valuation</h3>
                           <p className="intel-card-subtitle">
@@ -513,7 +537,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                     )}
 
                     <div className="intel-disclaimer-box">
-                      <span>ℹ️</span>
+                      <span className="inline-icon"><Info size={15} strokeWidth={1.5} /></span>
                       <span>
                         <strong>Valuation Transparency:</strong>{" "}
                         {intelData.valuation?.disclaimer}
@@ -525,7 +549,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                   <div className="intel-feature-card">
                     <div className="intel-card-header">
                       <div className="intel-card-title-wrap">
-                        <div className="intel-card-icon">🎯</div>
+                        <div className="intel-card-icon"><Target size={18} strokeWidth={1.5} /></div>
                         <div>
                           <h3 className="intel-card-title">Automated Price Estimate</h3>
                           <p className="intel-card-subtitle">
@@ -584,7 +608,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                   <div className="intel-feature-card">
                     <div className="intel-card-header">
                       <div className="intel-card-title-wrap">
-                        <div className="intel-card-icon">📐</div>
+                        <div className="intel-card-icon"><Ruler size={18} strokeWidth={1.5} /></div>
                         <div>
                           <h3 className="intel-card-title">Price per Sq.Ft Analytics</h3>
                           <p className="intel-card-subtitle">
@@ -710,7 +734,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                       )
                     ) : (
                       <div className="intel-empty-state">
-                        <div className="intel-empty-icon">📏</div>
+                        <div className="intel-empty-icon"><Ruler size={30} strokeWidth={1.5} /></div>
                         <h4 className="intel-empty-title">Property Area Not Specified</h4>
                         <p className="intel-empty-desc">
                           This property does not have a recorded square footage in the system. Edit the property to add its area for full Price per Sq.Ft analytics.
@@ -729,7 +753,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                   <div className="intel-feature-card">
                     <div className="intel-card-header">
                       <div className="intel-card-title-wrap">
-                        <div className="intel-card-icon">🏘️</div>
+                        <div className="intel-card-icon"><Building2 size={18} strokeWidth={1.5} /></div>
                         <div>
                           <h3 className="intel-card-title">Comparable Property Analysis</h3>
                           <p className="intel-card-subtitle">
@@ -828,7 +852,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                                           className="intel-comp-thumb"
                                         />
                                       ) : (
-                                        <div className="intel-comp-thumb-ph">🏠</div>
+                                        <div className="intel-comp-thumb-ph"><Home size={18} strokeWidth={1.5} /></div>
                                       )}
                                       <div>
                                         <div style={{ fontWeight: 700, color: "#0f172a" }}>
@@ -887,7 +911,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                       </>
                     ) : (
                       <div className="intel-empty-state">
-                        <div className="intel-empty-icon">🏘️</div>
+                        <div className="intel-empty-icon"><Building2 size={30} strokeWidth={1.5} /></div>
                         <h4 className="intel-empty-title">Insufficient Comparable Data</h4>
                         <p className="intel-empty-desc">
                           {intelData.comparableAnalysis?.reason ||
@@ -908,7 +932,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                   <div className="intel-feature-card">
                     <div className="intel-card-header">
                       <div className="intel-card-title-wrap">
-                        <div className="intel-card-icon">⭐</div>
+                        <div className="intel-card-icon"><Star size={18} strokeWidth={1.5} /></div>
                         <div>
                           <h3 className="intel-card-title">Property Investment Score</h3>
                           <p className="intel-card-subtitle">
@@ -994,7 +1018,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                     <div className="intel-drivers-row">
                       <div className="intel-driver-card positive">
                         <div className="intel-driver-title">
-                          <span>✅</span> Key Positive Factors
+                          <span className="inline-icon"><CheckCircle2 size={15} strokeWidth={1.5} /></span> Key Positive Factors
                         </div>
                         <ul>
                           {intelData.investmentScore?.positiveFactors?.map((f, i) => (
@@ -1005,7 +1029,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
 
                       <div className="intel-driver-card negative">
                         <div className="intel-driver-title">
-                          <span>⚠️</span> Factors to Monitor & Considerations
+                          <span className="inline-icon"><AlertTriangle size={15} strokeWidth={1.5} /></span> Factors to Monitor & Considerations
                         </div>
                         <ul>
                           {intelData.investmentScore?.negativeFactors?.map((f, i) => (
@@ -1016,7 +1040,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                     </div>
 
                     <div className="intel-disclaimer-box">
-                      <span>ℹ️</span>
+                      <span className="inline-icon"><Info size={15} strokeWidth={1.5} /></span>
                       <span>
                         <strong>Investment Disclaimer:</strong>{" "}
                         {intelData.investmentScore?.disclaimer}
@@ -1028,7 +1052,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                   <div className="intel-feature-card">
                     <div className="intel-card-header">
                       <div className="intel-card-title-wrap">
-                        <div className="intel-card-icon">💵</div>
+                        <div className="intel-card-icon"><Banknote size={18} strokeWidth={1.5} /></div>
                         <div>
                           <h3 className="intel-card-title">Rental Yield Calculator</h3>
                           <p className="intel-card-subtitle">
@@ -1075,12 +1099,12 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
 
                       <div style={{ fontSize: "12px", color: "#64748b", flex: 2 }}>
                         {intelData.rentalYield?.isRentListing ? (
-                          <span>
-                            ℹ️ Pre-filled from property listed monthly rental price.
+                          <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                            <Info size={13} strokeWidth={1.5} /> Pre-filled from property listed monthly rental price.
                           </span>
                         ) : intelData.rentalYield?.isRentEstimated ? (
-                          <span>
-                            ℹ️ Benchmarked from comparable city rental data. You can customize the rent above to test scenarios.
+                          <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                            <Info size={13} strokeWidth={1.5} /> Benchmarked from comparable city rental data. You can customize the rent above to test scenarios.
                           </span>
                         ) : (
                           <span>
@@ -1131,7 +1155,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                   <div className="intel-feature-card">
                     <div className="intel-card-header">
                       <div className="intel-card-title-wrap">
-                        <div className="intel-card-icon">📊</div>
+                        <div className="intel-card-icon"><BarChart3 size={18} strokeWidth={1.5} /></div>
                         <div>
                           <h3 className="intel-card-title">ROI Calculator (Return on Investment)</h3>
                           <p className="intel-card-subtitle">
@@ -1223,7 +1247,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                     </div>
 
                     <div className="intel-disclaimer-box">
-                      <span>ℹ️</span>
+                      <span className="inline-icon"><Info size={15} strokeWidth={1.5} /></span>
                       <span>
                         <strong>Distinction & Disclosure:</strong>{" "}
                         {intelData.roiCalculator?.distinction}{" "}
@@ -1236,7 +1260,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                   <div className="intel-feature-card">
                     <div className="intel-card-header">
                       <div className="intel-card-title-wrap">
-                        <div className="intel-card-icon">📈</div>
+                        <div className="intel-card-icon"><TrendingUp size={18} strokeWidth={1.5} /></div>
                         <div>
                           <h3 className="intel-card-title">Property Appreciation Forecast</h3>
                           <p className="intel-card-subtitle">
@@ -1268,7 +1292,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                     </div>
 
                     <div className="intel-disclaimer-box">
-                      <span>ℹ️</span>
+                      <span className="inline-icon"><Info size={15} strokeWidth={1.5} /></span>
                       <span>
                         <strong>Model Methodology:</strong>{" "}
                         {intelData.appreciationForecast?.methodology}
@@ -1286,7 +1310,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                   <div className="intel-feature-card">
                     <div className="intel-card-header">
                       <div className="intel-card-title-wrap">
-                        <div className="intel-card-icon">⭐</div>
+                        <div className="intel-card-icon"><Star size={18} strokeWidth={1.5} /></div>
                         <div>
                           <h3 className="intel-card-title">Property Quality Score</h3>
                           <p className="intel-card-subtitle">
@@ -1359,7 +1383,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
 
                     {/* Calculation Explanation */}
                     <div className="intel-disclaimer-box">
-                      <span>ℹ️</span>
+                      <span className="inline-icon"><Info size={15} strokeWidth={1.5} /></span>
                       <span>
                         <strong>Scoring Methodology:</strong>{" "}
                         {intelData.qualityScore?.methodology}
@@ -1377,7 +1401,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                   <div className="intel-feature-card">
                     <div className="intel-card-header">
                       <div className="intel-card-title-wrap">
-                        <div className="intel-card-icon">🤖</div>
+                        <div className="intel-card-icon"><Bot size={18} strokeWidth={1.5} /></div>
                         <div>
                           <h3 className="intel-card-title">AI Property Description Generator</h3>
                           <p className="intel-card-subtitle">
@@ -1386,8 +1410,8 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                         </div>
                       </div>
 
-                      <span className="intel-quick-badge pos-badge-average">
-                        ⚡ Provider-Ready Generator
+                      <span className="intel-quick-badge pos-badge-average" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                        <Zap size={13} strokeWidth={1.5} /> Provider-Ready Generator
                       </span>
                     </div>
 
@@ -1407,10 +1431,10 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                             handleGenerateDescription(newTone);
                           }}
                         >
-                          <option value="luxury">👑 Executive / Luxury Appeal</option>
-                          <option value="family">🏡 Family & Neighborhood Comfort</option>
-                          <option value="investment">📈 High-Yield Investor Focus</option>
-                          <option value="concise">⚡ Concise / Punchy Summary</option>
+                          <option value="luxury">Executive / Luxury Appeal</option>
+                          <option value="family">Family & Neighborhood Comfort</option>
+                          <option value="investment">High-Yield Investor Focus</option>
+                          <option value="concise">Concise / Punchy Summary</option>
                         </select>
                       </div>
 
@@ -1420,8 +1444,17 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                           className="intel-desc-btn-gen"
                           onClick={() => handleGenerateDescription(descriptionTone)}
                           disabled={isGenerating}
+                          style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
                         >
-                          {isGenerating ? "⏳ Generating..." : "🔄 Regenerate"}
+                          {isGenerating ? (
+                            <>
+                              <Clock size={14} strokeWidth={1.5} /> Generating...
+                            </>
+                          ) : (
+                            <>
+                              <RefreshCw size={14} strokeWidth={1.5} /> Regenerate
+                            </>
+                          )}
                         </button>
 
                         <button
@@ -1429,8 +1462,17 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                           className={`intel-desc-btn-copy ${copied ? "copied" : ""}`}
                           onClick={handleCopyDescription}
                           disabled={!displayDesc?.fullDescription}
+                          style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
                         >
-                          {copied ? "✓ Copied to Clipboard!" : "📋 Copy Description"}
+                          {copied ? (
+                            <>
+                              <Check size={14} strokeWidth={1.5} /> Copied to Clipboard!
+                            </>
+                          ) : (
+                            <>
+                              <ClipboardCopy size={14} strokeWidth={1.5} /> Copy Description
+                            </>
+                          )}
                         </button>
                       </div>
                     </div>
@@ -1442,11 +1484,11 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
                           {displayDesc?.headline || property.title}
                         </div>
                         <div className="intel-desc-meta-tags">
-                          <span className="intel-desc-tag">
-                            📝 {displayDesc?.wordCount || 0} Words
+                          <span className="intel-desc-tag" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                            <FileText size={12} strokeWidth={1.5} /> {displayDesc?.wordCount || 0} Words
                           </span>
-                          <span className="intel-desc-tag">
-                            🔤 {displayDesc?.characterCount || 0} Chars
+                          <span className="intel-desc-tag" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                            <Type size={12} strokeWidth={1.5} /> {displayDesc?.characterCount || 0} Chars
                           </span>
                           <span className="intel-desc-tag tone-tag">
                             Tone: {descriptionTone}
@@ -1487,7 +1529,7 @@ function PropertyIntelligenceModal({ isOpen, property, onClose }) {
 
                     {/* Architecture & Provider Status Note */}
                     <div className="intel-disclaimer-box">
-                      <span>ℹ️</span>
+                      <span className="inline-icon"><Info size={15} strokeWidth={1.5} /></span>
                       <span>
                         <strong>AI Provider Architecture:</strong> Built using our modular real-estate copywriting engine with verified property metadata. Pre-configured for direct connection with OpenAI, Gemini, or Claude providers when API keys are configured.
                       </span>

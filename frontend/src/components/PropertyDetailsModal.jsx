@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { MapPin, Heart, X, Building2, Camera, BarChart3, Folder, Settings, Phone, Mail } from "lucide-react";
 import Property3DViewer from "./3D/Property3DViewer";
 
 /**
@@ -135,8 +136,8 @@ export default function PropertyDetailsModal({
             <h2 style={{ margin: 0, fontSize: "22px", color: "#071A33", fontWeight: 700 }}>
               {property.title}
             </h2>
-            <p style={{ margin: "4px 0 0", color: "#64748B", fontSize: "13px" }}>
-              📍 {property.address ? `${property.address}, ` : ""}{property.city}, {property.state || "India"}
+            <p style={{ margin: "4px 0 0", color: "#64748B", fontSize: "13px", display: "inline-flex", alignItems: "center", gap: "5px" }}>
+              <MapPin size={14} strokeWidth={1.5} /> {property.address ? `${property.address}, ` : ""}{property.city}, {property.state || "India"}
             </p>
           </div>
 
@@ -159,7 +160,11 @@ export default function PropertyDetailsModal({
                   cursor: "pointer",
                 }}
               >
-                {isSaved ? "❤️" : "🤍"}
+                {isSaved ? (
+                  <Heart size={18} strokeWidth={1.5} fill="#EF4444" color="#EF4444" />
+                ) : (
+                  <Heart size={18} strokeWidth={1.5} color="#64748B" />
+                )}
               </button>
             )}
             <button
@@ -179,7 +184,7 @@ export default function PropertyDetailsModal({
                 color: "#475569",
               }}
             >
-              ✕
+              <X size={18} strokeWidth={1.5} />
             </button>
           </div>
         </div>
@@ -203,7 +208,7 @@ export default function PropertyDetailsModal({
               cursor: "pointer",
             }}
           >
-            <span>🏢</span> Interactive 3D Architectural Studio
+            <span className="inline-icon"><Building2 size={15} strokeWidth={1.5} /></span> Interactive 3D Architectural Studio
           </button>
           <button
             type="button"
@@ -222,7 +227,7 @@ export default function PropertyDetailsModal({
               cursor: "pointer",
             }}
           >
-            <span>📷</span> Photography Gallery ({images.length})
+            <span className="inline-icon"><Camera size={15} strokeWidth={1.5} /></span> Photography Gallery ({images.length})
           </button>
         </div>
 
@@ -344,6 +349,9 @@ export default function PropertyDetailsModal({
                   type="button"
                   onClick={() => onOpenIntel(property)}
                   style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "6px",
                     padding: "9px 16px",
                     background: "#F0F9FF",
                     border: "1px solid #BAE6FD",
@@ -354,7 +362,7 @@ export default function PropertyDetailsModal({
                     cursor: "pointer",
                   }}
                 >
-                  📊 Property Intelligence
+                  <BarChart3 size={15} strokeWidth={1.5} /> Property Intelligence
                 </button>
               )}
               {canAccessVault && canAccessVault(property) && onOpenVault && (
@@ -362,6 +370,9 @@ export default function PropertyDetailsModal({
                   type="button"
                   onClick={() => onOpenVault(property)}
                   style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "6px",
                     padding: "9px 16px",
                     background: "#F8FAFC",
                     border: "1px solid #CBD5E1",
@@ -372,7 +383,7 @@ export default function PropertyDetailsModal({
                     cursor: "pointer",
                   }}
                 >
-                  📁 Document Vault
+                  <Folder size={15} strokeWidth={1.5} /> Document Vault
                 </button>
               )}
               {canAccessVault && canAccessVault(property) && onOpenOps && (
@@ -380,6 +391,9 @@ export default function PropertyDetailsModal({
                   type="button"
                   onClick={() => onOpenOps(property)}
                   style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "6px",
                     padding: "9px 16px",
                     background: "#F8FAFC",
                     border: "1px solid #CBD5E1",
@@ -390,7 +404,7 @@ export default function PropertyDetailsModal({
                     cursor: "pointer",
                   }}
                 >
-                  ⚙️ Operations Hub
+                  <Settings size={15} strokeWidth={1.5} /> Operations Hub
                 </button>
               )}
             </div>
@@ -434,13 +448,13 @@ export default function PropertyDetailsModal({
             </div>
 
             {property.agent_phone && (
-              <p style={{ margin: "6px 0", fontSize: "13px", color: "#334155" }}>
-                📞 {property.agent_phone}
+              <p style={{ margin: "6px 0", fontSize: "13px", color: "#334155", display: "flex", alignItems: "center", gap: "6px" }}>
+                <Phone size={14} strokeWidth={1.5} /> {property.agent_phone}
               </p>
             )}
             {property.agent_email && (
-              <p style={{ margin: "6px 0", fontSize: "13px", color: "#334155" }}>
-                ✉️ {property.agent_email}
+              <p style={{ margin: "6px 0", fontSize: "13px", color: "#334155", display: "flex", alignItems: "center", gap: "6px" }}>
+                <Mail size={14} strokeWidth={1.5} /> {property.agent_email}
               </p>
             )}
 

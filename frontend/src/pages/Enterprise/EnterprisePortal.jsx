@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
+import { Building2 } from "lucide-react";
 import CRMModule from "./components/CRMModule";
 import BrokerModule from "./components/BrokerModule";
 import DealsModule from "./components/DealsModule";
@@ -44,7 +45,9 @@ export default function EnterprisePortal() {
         {/* Top Enterprise Header Bar */}
         <header className="enterprise-header">
           <div className="ent-brand-section">
-            <div className="ent-logo-icon">🏢</div>
+            <div className="ent-logo-icon">
+              <Building2 size={22} strokeWidth={1.5} />
+            </div>
             <div>
               <div className="ent-brand-title">
                 <h1>EstateElite Enterprise</h1>

@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
+import { Megaphone, Rocket, Globe, Bot, X } from "lucide-react";
 import api from "../../../api/axios";
 
 export default function MarketingModule() {
@@ -191,7 +192,9 @@ export default function MarketingModule() {
     <div className="enterprise-module-container">
       <div className="module-header-row">
         <div>
-          <h2>📢 Marketing Automation & Dynamic Showcase</h2>
+          <h2 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+            <Megaphone size={22} strokeWidth={1.5} /> Marketing Automation & Dynamic Showcase
+          </h2>
           <p className="subtitle">Omni-channel marketing campaigns, cost-per-lead tracking, ROI analytics & dynamic single-property landing page generator.</p>
         </div>
         <div className="module-header-actions">
@@ -216,21 +219,21 @@ export default function MarketingModule() {
           className={`ent-subtab ${marketingTab === "campaigns" ? "active" : ""}`}
           onClick={() => handleTabChange("campaigns")}
         >
-          🚀 Active Campaigns ({campaigns.length})
+          <span className="inline-icon" style={{ marginRight: "6px" }}><Rocket size={15} strokeWidth={1.5} /></span> Active Campaigns ({campaigns.length})
         </button>
         <button
           type="button"
           className={`ent-subtab ${marketingTab === "landing_pages" ? "active" : ""}`}
           onClick={() => handleTabChange("landing_pages")}
         >
-          🌐 Dynamic Landing Pages ({landingPages.length})
+          <span className="inline-icon" style={{ marginRight: "6px" }}><Globe size={15} strokeWidth={1.5} /></span> Dynamic Landing Pages ({landingPages.length})
         </button>
         <button
           type="button"
           className={`ent-subtab ${marketingTab === "automations" ? "active" : ""}`}
           onClick={() => handleTabChange("automations")}
         >
-          🤖 Lead Nurturing Automations ({automations.length})
+          <span className="inline-icon" style={{ marginRight: "6px" }}><Bot size={15} strokeWidth={1.5} /></span> Lead Nurturing Automations ({automations.length})
         </button>
       </div>
 
@@ -399,8 +402,10 @@ export default function MarketingModule() {
         <div className="ent-modal-backdrop" onClick={() => setShowCampModal(false)}>
           <div className="ent-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h3>🚀 Launch Marketing Campaign</h3>
-              <button type="button" className="drawer-close" onClick={() => setShowCampModal(false)}>✕</button>
+              <h3 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                <Rocket size={18} strokeWidth={1.5} /> Launch Marketing Campaign
+              </h3>
+              <button type="button" className="drawer-close" onClick={() => setShowCampModal(false)}><X size={16} strokeWidth={1.5} /></button>
             </div>
             <form onSubmit={handleCreateCampaign} className="modal-body-form">
               <div>
@@ -451,8 +456,10 @@ export default function MarketingModule() {
         <div className="ent-modal-backdrop" onClick={() => setShowLpModal(false)}>
           <div className="ent-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h3>🌐 Publish Dynamic Property Landing Page</h3>
-              <button type="button" className="drawer-close" onClick={() => setShowLpModal(false)}>✕</button>
+              <h3 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                <Globe size={18} strokeWidth={1.5} /> Publish Dynamic Property Landing Page
+              </h3>
+              <button type="button" className="drawer-close" onClick={() => setShowLpModal(false)}><X size={16} strokeWidth={1.5} /></button>
             </div>
             <form onSubmit={handleCreateLandingPage} className="modal-body-form">
               <div>
@@ -512,8 +519,10 @@ export default function MarketingModule() {
         <div className="ent-modal-backdrop" onClick={() => setShowAutoModal(false)}>
           <div className="ent-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h3>🤖 Create Lead Nurturing Automation</h3>
-              <button type="button" className="drawer-close" onClick={() => setShowAutoModal(false)}>✕</button>
+              <h3 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                <Bot size={18} strokeWidth={1.5} /> Create Lead Nurturing Automation
+              </h3>
+              <button type="button" className="drawer-close" onClick={() => setShowAutoModal(false)}><X size={16} strokeWidth={1.5} /></button>
             </div>
             <form onSubmit={handleCreateAutomation} className="modal-body-form">
               <div>

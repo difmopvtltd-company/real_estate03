@@ -1,5 +1,26 @@
 import { useState, useEffect, useCallback } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import {
+  Heart,
+  Folder,
+  Search,
+  AlertTriangle,
+  CheckCircle2,
+  HeartOff,
+  X,
+  MapPin,
+  BedDouble,
+  Bath,
+  Ruler,
+  FileText,
+  FolderOpen,
+  Home,
+  Building2,
+  Camera,
+  User,
+  Phone,
+  Mail,
+} from "lucide-react";
 import api from "../api/axios";
 import Property3DViewer from "../components/3D/Property3DViewer";
 import "./SavedProperties.css";
@@ -255,7 +276,7 @@ function SavedProperties() {
             setSelectedCol(null);
           }}
         >
-          ❤️ Saved Properties
+          <span className="inline-icon"><Heart size={15} strokeWidth={1.5} fill="#EF4444" color="#EF4444" /></span> Saved Properties
           <span className="saved-badge-count">{savedList.length}</span>
         </button>
 
@@ -264,7 +285,7 @@ function SavedProperties() {
           className={`saved-tab-button ${activeTab === "collections" ? "active" : ""}`}
           onClick={() => setActiveTab("collections")}
         >
-          📁 Collections
+          <span className="inline-icon"><Folder size={15} strokeWidth={1.5} /></span> Collections
           <span className="saved-badge-count">{collections.length}</span>
         </button>
 
@@ -276,13 +297,13 @@ function SavedProperties() {
             setSelectedCol(null);
           }}
         >
-          🔎 Saved Searches
+          <span className="inline-icon"><Search size={15} strokeWidth={1.5} /></span> Saved Searches
           <span className="saved-badge-count">{savedSearches.length}</span>
         </button>
       </div>
 
-      {error && <div className="ops-alert ops-alert-error" style={{ marginBottom: "20px" }}>⚠️ {error}</div>}
-      {successMsg && <div className="ops-alert ops-alert-success" style={{ marginBottom: "20px" }}>✅ {successMsg}</div>}
+      {error && <div className="ops-alert ops-alert-error" style={{ marginBottom: "20px", display: "flex", alignItems: "center", gap: "8px" }}><AlertTriangle size={16} strokeWidth={1.5} /> {error}</div>}
+      {successMsg && <div className="ops-alert ops-alert-success" style={{ marginBottom: "20px", display: "flex", alignItems: "center", gap: "8px" }}><CheckCircle2 size={16} strokeWidth={1.5} /> {successMsg}</div>}
 
       {/* TAB 1: SAVED PROPERTIES */}
       {activeTab === "saved" && (
@@ -291,7 +312,7 @@ function SavedProperties() {
             <div style={{ textAlign: "center", padding: "48px" }}>Loading saved properties...</div>
           ) : savedList.length === 0 ? (
             <div className="saved-empty-state">
-              <div className="saved-empty-icon">💔</div>
+              <div className="saved-empty-icon"><HeartOff size={34} strokeWidth={1.5} /></div>
               <h3 className="saved-empty-title">No Saved Properties Yet</h3>
               <p className="saved-empty-desc">
                 Browse our real estate catalogue and click the save button on any property to bookmark it here for fast access.
@@ -325,7 +346,7 @@ function SavedProperties() {
                         onClick={() => handleRemoveSaved(p.id)}
                         title="Remove from saved"
                       >
-                        ✕
+                        <X size={15} strokeWidth={1.5} />
                       </button>
                     </div>
 
@@ -335,18 +356,22 @@ function SavedProperties() {
                         {p.listing_type === "Rent" && <span style={{ fontSize: "13px", fontWeight: 400, color: "#64748b" }}>/mo</span>}
                       </div>
                       <h3 className="saved-card-title">{p.title}</h3>
-                      <div className="saved-card-loc">📍 {p.city || "Prime Area"}, {p.state || "India"}</div>
+                      <div className="saved-card-loc" style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+                        <MapPin size={13} strokeWidth={1.5} /> {p.city || "Prime Area"}, {p.state || "India"}
+                      </div>
 
                       <div className="saved-card-specs">
-                        <span>🛏️ {p.bedrooms} Beds</span>
-                        <span>🚿 {p.bathrooms} Baths</span>
-                        <span>📐 {p.area_sqft} sq.ft</span>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><BedDouble size={14} strokeWidth={1.5} /> {p.bedrooms} Beds</span>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><Bath size={14} strokeWidth={1.5} /> {p.bathrooms} Baths</span>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><Ruler size={14} strokeWidth={1.5} /> {p.area_sqft} sq.ft</span>
                       </div>
 
                       {/* Personal Notes & Tags */}
                       <div className="saved-notes-box">
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                          <span className="saved-notes-label">📝 My Notes & Tags</span>
+                          <span className="saved-notes-label" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                            <FileText size={13} strokeWidth={1.5} /> My Notes & Tags
+                          </span>
                           {!isEditing ? (
                             <button
                               type="button"
@@ -469,7 +494,7 @@ function SavedProperties() {
 
               {selectedCol.items?.length === 0 ? (
                 <div className="saved-empty-state">
-                  <div className="saved-empty-icon">📂</div>
+                  <div className="saved-empty-icon"><FolderOpen size={34} strokeWidth={1.5} /></div>
                   <h3 className="saved-empty-title">This Collection is Empty</h3>
                   <p className="saved-empty-desc">
                     Add properties to this collection from your Saved Properties tab!
@@ -494,7 +519,9 @@ function SavedProperties() {
                       <div className="saved-card-body">
                         <div className="saved-card-price">₹{Number(it.property.price).toLocaleString("en-IN")}</div>
                         <h3 className="saved-card-title">{it.property.title}</h3>
-                        <div className="saved-card-loc">📍 {it.property.city}</div>
+                        <div className="saved-card-loc" style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+                          <MapPin size={13} strokeWidth={1.5} /> {it.property.city}
+                        </div>
                         <div className="saved-card-actions">
                           <button
                             type="button"
@@ -568,7 +595,7 @@ function SavedProperties() {
 
               {collections.length === 0 ? (
                 <div className="saved-empty-state">
-                  <div className="saved-empty-icon">📁</div>
+                  <div className="saved-empty-icon"><Folder size={34} strokeWidth={1.5} /></div>
                   <h3 className="saved-empty-title">No Collections Created</h3>
                   <p className="saved-empty-desc">
                     Organize your favorite listings into custom client or investment folders (e.g. "Weekend Getaways", "Commercial Investments").
@@ -586,7 +613,9 @@ function SavedProperties() {
                       <h4 className="collection-card-title">{col.name}</h4>
                       <p className="collection-card-desc">{col.description || "Curated collection"}</p>
                       <div className="collection-card-footer">
-                        <span>📁 {col.itemCount} properties</span>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                          <Folder size={14} strokeWidth={1.5} /> {col.itemCount} properties
+                        </span>
                         <span style={{ color: "#2563EB", fontWeight: 700 }}>Open →</span>
                       </div>
                     </div>
@@ -610,7 +639,7 @@ function SavedProperties() {
 
           {savedSearches.length === 0 ? (
             <div className="saved-empty-state">
-              <div className="saved-empty-icon">🔎</div>
+              <div className="saved-empty-icon"><Search size={34} strokeWidth={1.5} /></div>
               <h3 className="saved-empty-title">No Saved Searches Yet</h3>
               <p className="saved-empty-desc">
                 When searching in the Properties directory, click "Save Search" to bookmark your search filters here!
@@ -624,7 +653,9 @@ function SavedProperties() {
               {savedSearches.map((s) => (
                 <div key={s.id} className="search-item-card">
                   <div>
-                    <h4 className="search-item-title">🔍 {s.searchName}</h4>
+                    <h4 className="search-item-title" style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                      <Search size={15} strokeWidth={1.5} /> {s.searchName}
+                    </h4>
                     <div className="search-filters-chips">
                       {Object.entries(s.filters || {}).map(([k, v]) => (
                         <span key={k} className="search-chip">
@@ -648,7 +679,7 @@ function SavedProperties() {
                       onClick={() => handleDeleteSearch(s.id)}
                       title="Delete search"
                     >
-                      ✕
+                      <X size={15} strokeWidth={1.5} />
                     </button>
                   </div>
                 </div>
@@ -664,7 +695,7 @@ function SavedProperties() {
           <div className="ops-modal-card" style={{ maxWidth: "420px" }} onClick={(e) => e.stopPropagation()}>
             <div className="ops-modal-header">
               <h3 style={{ margin: 0, fontSize: "16px", fontWeight: 700 }}>Add to Collection</h3>
-              <button type="button" className="ops-close-btn" onClick={() => setAddPropToColModal(null)}>×</button>
+              <button type="button" className="ops-close-btn" onClick={() => setAddPropToColModal(null)}><X size={16} strokeWidth={1.5} /></button>
             </div>
             <div className="ops-modal-body">
               {collections.length === 0 ? (
@@ -719,7 +750,7 @@ function SavedProperties() {
           >
             <div className="ops-modal-header">
               <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                <span style={{ fontSize: "18px" }}>🏠</span>
+                <span className="inline-icon"><Home size={18} strokeWidth={1.5} /></span>
                 <h3 style={{ margin: 0, fontSize: "17px", fontWeight: 700 }}>
                   Property Overview
                 </h3>
@@ -730,7 +761,7 @@ function SavedProperties() {
                 onClick={() => setDetailModalProperty(null)}
                 title="Close"
               >
-                ×
+                <X size={16} strokeWidth={1.5} />
               </button>
             </div>
 
@@ -741,6 +772,9 @@ function SavedProperties() {
                   type="button"
                   onClick={() => setModalShow3D(true)}
                   style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "6px",
                     padding: "7px 14px",
                     borderRadius: "8px",
                     border: modalShow3D ? "1px solid #2563EB" : "1px solid #CBD5E1",
@@ -751,12 +785,15 @@ function SavedProperties() {
                     cursor: "pointer",
                   }}
                 >
-                  🏢 3D Architectural Model
+                  <Building2 size={14} strokeWidth={1.5} /> 3D Architectural Model
                 </button>
                 <button
                   type="button"
                   onClick={() => setModalShow3D(false)}
                   style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: "6px",
                     padding: "7px 14px",
                     borderRadius: "8px",
                     border: !modalShow3D ? "1px solid #2563EB" : "1px solid #CBD5E1",
@@ -767,7 +804,7 @@ function SavedProperties() {
                     cursor: "pointer",
                   }}
                 >
-                  📷 Photography
+                  <Camera size={14} strokeWidth={1.5} /> Photography
                 </button>
               </div>
 
@@ -832,8 +869,8 @@ function SavedProperties() {
                   )}
                 </div>
                 <h2 className="saved-detail-title">{detailModalProperty.title}</h2>
-                <div className="saved-detail-loc">
-                  📍 {detailModalProperty.address ? `${detailModalProperty.address}, ` : ""}
+                <div className="saved-detail-loc" style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+                  <MapPin size={14} strokeWidth={1.5} /> {detailModalProperty.address ? `${detailModalProperty.address}, ` : ""}
                   {detailModalProperty.city || "Prime Area"}
                   {detailModalProperty.state ? `, ${detailModalProperty.state}` : ""}
                   {detailModalProperty.country ? `, ${detailModalProperty.country}` : ""}
@@ -843,21 +880,21 @@ function SavedProperties() {
               {/* Key Specs */}
               <div className="saved-detail-specs-grid">
                 <div className="saved-detail-spec-item">
-                  <span className="saved-detail-spec-icon">🛏️</span>
+                  <span className="saved-detail-spec-icon"><BedDouble size={18} strokeWidth={1.5} /></span>
                   <div>
                     <span className="saved-detail-spec-label">Bedrooms</span>
                     <span className="saved-detail-spec-val">{detailModalProperty.bedrooms ?? "-"}</span>
                   </div>
                 </div>
                 <div className="saved-detail-spec-item">
-                  <span className="saved-detail-spec-icon">🚿</span>
+                  <span className="saved-detail-spec-icon"><Bath size={18} strokeWidth={1.5} /></span>
                   <div>
                     <span className="saved-detail-spec-label">Bathrooms</span>
                     <span className="saved-detail-spec-val">{detailModalProperty.bathrooms ?? "-"}</span>
                   </div>
                 </div>
                 <div className="saved-detail-spec-item">
-                  <span className="saved-detail-spec-icon">📐</span>
+                  <span className="saved-detail-spec-icon"><Ruler size={18} strokeWidth={1.5} /></span>
                   <div>
                     <span className="saved-detail-spec-label">Area</span>
                     <span className="saved-detail-spec-val">
@@ -868,7 +905,7 @@ function SavedProperties() {
                   </div>
                 </div>
                 <div className="saved-detail-spec-item">
-                  <span className="saved-detail-spec-icon">🏢</span>
+                  <span className="saved-detail-spec-icon"><Building2 size={18} strokeWidth={1.5} /></span>
                   <div>
                     <span className="saved-detail-spec-label">Type</span>
                     <span className="saved-detail-spec-val">{detailModalProperty.property_type || "-"}</span>
@@ -889,15 +926,15 @@ function SavedProperties() {
                 <div className="saved-detail-section">
                   <h4 className="saved-detail-section-title">Listing Agent</h4>
                   <div className="saved-detail-agent-card">
-                    <div className="saved-detail-agent-avatar">👤</div>
+                    <div className="saved-detail-agent-avatar"><User size={20} strokeWidth={1.5} /></div>
                     <div className="saved-detail-agent-info">
                       <div className="saved-detail-agent-name">{detailModalProperty.agent_name}</div>
                       {detailModalProperty.agency_name && (
                         <div className="saved-detail-agency-name">{detailModalProperty.agency_name}</div>
                       )}
                       <div className="saved-detail-agent-contacts">
-                        {detailModalProperty.agent_phone && <span>📞 {detailModalProperty.agent_phone}</span>}
-                        {detailModalProperty.agent_email && <span>✉️ {detailModalProperty.agent_email}</span>}
+                        {detailModalProperty.agent_phone && <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><Phone size={13} strokeWidth={1.5} /> {detailModalProperty.agent_phone}</span>}
+                        {detailModalProperty.agent_email && <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><Mail size={13} strokeWidth={1.5} /> {detailModalProperty.agent_email}</span>}
                       </div>
                     </div>
                   </div>
@@ -908,7 +945,9 @@ function SavedProperties() {
               {(detailModalProperty.personalNotes ||
                 (detailModalProperty.tags && detailModalProperty.tags.length > 0)) && (
                 <div className="saved-detail-section">
-                  <h4 className="saved-detail-section-title">📝 My Saved Workspace Notes</h4>
+                  <h4 className="saved-detail-section-title" style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                    <FileText size={15} strokeWidth={1.5} /> My Saved Workspace Notes
+                  </h4>
                   {detailModalProperty.personalNotes && (
                     <p className="saved-detail-notes-text">{detailModalProperty.personalNotes}</p>
                   )}

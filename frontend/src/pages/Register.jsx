@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { Building2, ArrowRight } from "lucide-react";
 import api from "../api/axios";
 import "./Login.css";
 
@@ -87,7 +88,9 @@ function Register() {
 
       <div className="login-card">
         <div className="login-brand-header">
-          <div className="login-logo-badge">🏢</div>
+          <div className="login-logo-badge">
+            <Building2 size={22} strokeWidth={1.5} />
+          </div>
           <div>
             <h1>RealEstate</h1>
             <span className="login-brand-subtitle">Architectural SaaS Platform</span>
@@ -158,7 +161,9 @@ function Register() {
               Already have an account? <Link to="/">Sign in</Link>
             </p>
             <p className="browse-link-wrap">
-              <Link to="/properties">Browse properties as guest →</Link>
+              <Link to="/properties" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                Browse properties as guest <ArrowRight size={15} strokeWidth={1.5} />
+              </Link>
             </p>
           </div>
         </form>

@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
+import { Scale, ScrollText, KeyRound, Landmark, Check, PenLine, Plug, X } from "lucide-react";
 import api from "../../../api/axios";
 
 export default function LegalGovernanceModule() {
@@ -144,7 +145,9 @@ export default function LegalGovernanceModule() {
     <div className="enterprise-module-container">
       <div className="module-header-row">
         <div>
-          <h2>⚖️ Legal Contracts, Developer APIs & Platform Governance</h2>
+          <h2 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+            <Scale size={22} strokeWidth={1.5} /> Legal Contracts, Developer APIs & Platform Governance
+          </h2>
           <p className="subtitle">Automated sale agreement generation, multi-party cryptographic e-signatures, developer API tokens & organization settings.</p>
         </div>
         <div className="module-header-actions">
@@ -166,21 +169,21 @@ export default function LegalGovernanceModule() {
           className={`ent-subtab ${activeTab === "agreements" ? "active" : ""}`}
           onClick={() => handleTabChange("agreements")}
         >
-          📜 Legal Contracts & E-Signs ({agreements.length})
+          <span className="inline-icon" style={{ marginRight: "6px" }}><ScrollText size={15} strokeWidth={1.5} /></span> Legal Contracts & E-Signs ({agreements.length})
         </button>
         <button
           type="button"
           className={`ent-subtab ${activeTab === "apikeys" ? "active" : ""}`}
           onClick={() => handleTabChange("apikeys")}
         >
-          🔑 Developer APIs & Webhooks ({apiKeys.length})
+          <span className="inline-icon" style={{ marginRight: "6px" }}><KeyRound size={15} strokeWidth={1.5} /></span> Developer APIs & Webhooks ({apiKeys.length})
         </button>
         <button
           type="button"
           className={`ent-subtab ${activeTab === "organization" ? "active" : ""}`}
           onClick={() => handleTabChange("organization")}
         >
-          🏢 Organization Profile
+          <span className="inline-icon" style={{ marginRight: "6px" }}><Landmark size={15} strokeWidth={1.5} /></span> Organization Profile
         </button>
       </div>
 
@@ -215,31 +218,33 @@ export default function LegalGovernanceModule() {
                         <td>Deal #{agr.deal_id}</td>
                         <td>
                           {agr.buyer_signed_at ? (
-                            <span className="badge-pill" style={{ background: "#d1fae5", color: "#065f46" }}>
-                              ✔ Signed {new Date(agr.buyer_signed_at).toLocaleDateString("en-IN")}
+                            <span className="badge-pill" style={{ background: "#d1fae5", color: "#065f46", display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                              <Check size={12} strokeWidth={1.5} /> Signed {new Date(agr.buyer_signed_at).toLocaleDateString("en-IN")}
                             </span>
                           ) : (
                             <button
                               type="button"
                               className="btn-sm btn-outline-primary"
                               onClick={() => handleSignAgreement(agr.id, "Buyer")}
+                              style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}
                             >
-                              ✍️ Sign as Buyer
+                              <PenLine size={13} strokeWidth={1.5} /> Sign as Buyer
                             </button>
                           )}
                         </td>
                         <td>
                           {agr.seller_signed_at ? (
-                            <span className="badge-pill" style={{ background: "#d1fae5", color: "#065f46" }}>
-                              ✔ Signed {new Date(agr.seller_signed_at).toLocaleDateString("en-IN")}
+                            <span className="badge-pill" style={{ background: "#d1fae5", color: "#065f46", display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                              <Check size={12} strokeWidth={1.5} /> Signed {new Date(agr.seller_signed_at).toLocaleDateString("en-IN")}
                             </span>
                           ) : (
                             <button
                               type="button"
                               className="btn-sm btn-outline-primary"
                               onClick={() => handleSignAgreement(agr.id, "Seller")}
+                              style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}
                             >
-                              ✍️ Sign as Seller
+                              <PenLine size={13} strokeWidth={1.5} /> Sign as Seller
                             </button>
                           )}
                         </td>
@@ -249,7 +254,9 @@ export default function LegalGovernanceModule() {
                           </span>
                         </td>
                         <td>
-                          <span className="text-muted">Encrypted PDF ✔</span>
+                          <span className="text-muted" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                            Encrypted PDF <Check size={13} strokeWidth={1.5} />
+                          </span>
                         </td>
                       </tr>
                     ))}
@@ -268,7 +275,9 @@ export default function LegalGovernanceModule() {
           {activeTab === "apikeys" && (
             <div className="tab-content-area">
               <div className="ent-card">
-                <h3>🔌 Enterprise Developer API Gateway</h3>
+                <h3 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                  <Plug size={18} strokeWidth={1.5} /> Enterprise Developer API Gateway
+                </h3>
                 <p className="sub-text">Secure Bearer API Keys for external integrations (CRM sync, PropTech aggregators, banking escrow webhooks).</p>
                 <div className="ent-table-container" style={{ marginTop: "1rem" }}>
                   <table className="ent-table">
@@ -308,7 +317,7 @@ export default function LegalGovernanceModule() {
             <div className="tab-content-area">
               <div className="ent-card org-profile-card">
                 <div className="org-profile-header">
-                  <span className="org-profile-icon">🏢</span>
+                  <span className="org-profile-icon"><Landmark size={24} strokeWidth={1.5} /></span>
                   <div>
                     <h3>Enterprise Legal Entity Profile</h3>
                     <p className="org-profile-subtitle">Official corporate registry details, compliance identity & platform governance credentials</p>
@@ -389,8 +398,10 @@ export default function LegalGovernanceModule() {
         <div className="ent-modal-backdrop" onClick={() => setShowAgreementModal(false)}>
           <div className="ent-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h3>📜 Generate Automated Legal Agreement</h3>
-              <button type="button" className="drawer-close" onClick={() => setShowAgreementModal(false)}>✕</button>
+              <h3 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                <ScrollText size={18} strokeWidth={1.5} /> Generate Automated Legal Agreement
+              </h3>
+              <button type="button" className="drawer-close" onClick={() => setShowAgreementModal(false)}><X size={16} strokeWidth={1.5} /></button>
             </div>
             <form onSubmit={handleGenerateAgreement} className="modal-body-form">
               <div>
@@ -455,8 +466,10 @@ export default function LegalGovernanceModule() {
         <div className="ent-modal-backdrop" onClick={() => { setShowKeyModal(false); setGeneratedKey(null); }}>
           <div className="ent-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h3>🔑 Generate Enterprise API Key</h3>
-              <button type="button" className="drawer-close" onClick={() => { setShowKeyModal(false); setGeneratedKey(null); }}>✕</button>
+              <h3 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                <KeyRound size={18} strokeWidth={1.5} /> Generate Enterprise API Key
+              </h3>
+              <button type="button" className="drawer-close" onClick={() => { setShowKeyModal(false); setGeneratedKey(null); }}><X size={16} strokeWidth={1.5} /></button>
             </div>
 
             {generatedKey ? (

@@ -317,13 +317,13 @@ export const generateClientPropertyDescription = (property, tone = "luxury") => 
   const fullDescription = `${headline}\n\n${lead}\n\n${body}\n\n${conclusion}`;
 
   const highlights = [
-    `📐 Total Footprint: ${formattedArea}`,
+    `Total Footprint: ${formattedArea}`,
     isOffice
-      ? `🏢 Workspace Layout: Professional layout with ${bathLong}`
-      : `🛏️ Living Spaces: ${bedrooms > 0 ? `${bedrooms} Bedroom${bedrooms > 1 ? "s" : ""}` : "Open Plan"}${bathrooms > 0 ? `, ${bathrooms} Bathroom${bathrooms > 1 ? "s" : ""}` : ""}`,
-    `📍 Prime Location: ${city}${state}`,
-    `🏷️ Listed For: ${listingType} at ${formattedPrice}${rentSuffix}`,
-    `⚡ Listing Status: ${status} ${featured ? "(⭐ Featured Listing)" : ""}`.trim(),
+      ? `Workspace Layout: Professional layout with ${bathLong}`
+      : `Living Spaces: ${bedrooms > 0 ? `${bedrooms} Bedroom${bedrooms > 1 ? "s" : ""}` : "Open Plan"}${bathrooms > 0 ? `, ${bathrooms} Bathroom${bathrooms > 1 ? "s" : ""}` : ""}`,
+    `Prime Location: ${city}${state}`,
+    `Listed For: ${listingType} at ${formattedPrice}${rentSuffix}`,
+    `Listing Status: ${status}${featured ? " (Featured Listing)" : ""}`,
   ];
 
   return {

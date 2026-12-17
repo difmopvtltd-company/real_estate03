@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { Plus, RefreshCw, Check, AlertTriangle, X } from "lucide-react";
 import api from "../api/axios";
 import DashboardBackLink from "../components/DashboardBackLink";
 import "./Agents.css";
@@ -174,8 +175,9 @@ function Agents() {
             className="agents-add-btn"
             id="btn-add-agent"
             onClick={openModal}
+            style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
           >
-            + Add Agent
+            <Plus size={15} strokeWidth={1.5} /> Add Agent
           </button>
           <button
             type="button"
@@ -183,15 +185,18 @@ function Agents() {
             id="btn-refresh-agents"
             onClick={fetchAgents}
             disabled={loading}
+            style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}
           >
-            {loading ? "↻ Loading..." : "↻ Refresh"}
+            <RefreshCw size={15} strokeWidth={1.5} /> {loading ? "Loading..." : "Refresh"}
           </button>
         </div>
       </div>
 
       {feedbackSuccess && (
         <div className="success-banner" role="status" id="agent-success-banner">
-          <span className="success-icon">✓</span>
+          <span className="success-icon">
+            <Check size={16} strokeWidth={1.5} />
+          </span>
           <span>{feedbackSuccess}</span>
           <button
             type="button"
@@ -199,7 +204,7 @@ function Agents() {
             onClick={() => setFeedbackSuccess("")}
             aria-label="Dismiss alert"
           >
-            ×
+            <X size={15} strokeWidth={1.5} />
           </button>
         </div>
       )}
@@ -268,7 +273,9 @@ function Agents() {
           >
             <div className="agent-modal-header">
               <div>
-                <h3 id="modal-add-agent-title">+ Add New Agent</h3>
+                <h3 id="modal-add-agent-title" style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                  <Plus size={18} strokeWidth={1.5} /> Add New Agent
+                </h3>
                 <p>Register a licensed agent account with direct portal access.</p>
               </div>
               <button
@@ -278,13 +285,15 @@ function Agents() {
                 disabled={submitting}
                 aria-label="Close dialog"
               >
-                ×
+                <X size={16} strokeWidth={1.5} />
               </button>
             </div>
 
             {modalError && (
               <div className="modal-error-box" role="alert" id="agent-modal-error">
-                <span className="error-icon">⚠️</span>
+                <span className="error-icon">
+                  <AlertTriangle size={16} strokeWidth={1.5} />
+                </span>
                 <span>{modalError}</span>
               </div>
             )}

@@ -1,5 +1,20 @@
 import { useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
+import {
+  BriefcaseBusiness,
+  BarChart3,
+  Wallet,
+  CreditCard,
+  Target,
+  Trophy,
+  Map,
+  TrendingUp,
+  Star,
+  Check,
+  Award,
+  MapPin,
+  X,
+} from "lucide-react";
 import api from "../../../api/axios";
 
 export default function BrokerModule() {
@@ -175,7 +190,9 @@ export default function BrokerModule() {
     <div className="enterprise-module-container">
       <div className="module-header-row">
         <div>
-          <h2>👔 Broker & Agent Performance Hub</h2>
+          <h2 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+            <BriefcaseBusiness size={22} strokeWidth={1.5} /> Broker & Agent Performance Hub
+          </h2>
           <p className="subtitle">Individual KPIs, multi-agent leaderboard, commission splits, quota fulfillment & territory assignments.</p>
         </div>
         <div className="module-header-actions">
@@ -206,42 +223,42 @@ export default function BrokerModule() {
           className={`ent-subtab ${brokerTab === "overview" ? "active" : ""}`}
           onClick={() => handleTabChange("overview")}
         >
-          📊 KPIs & Performance
+          <span className="inline-icon" style={{ marginRight: "6px" }}><BarChart3 size={15} strokeWidth={1.5} /></span> KPIs & Performance
         </button>
         <button
           type="button"
           className={`ent-subtab ${brokerTab === "commissions" ? "active" : ""}`}
           onClick={() => handleTabChange("commissions")}
         >
-          💰 Commission Ledger ({commissions.length})
+          <span className="inline-icon" style={{ marginRight: "6px" }}><Wallet size={15} strokeWidth={1.5} /></span> Commission Ledger ({commissions.length})
         </button>
         <button
           type="button"
           className={`ent-subtab ${brokerTab === "payouts" ? "active" : ""}`}
           onClick={() => handleTabChange("payouts")}
         >
-          💳 Agent Payouts ({payouts.length})
+          <span className="inline-icon" style={{ marginRight: "6px" }}><CreditCard size={15} strokeWidth={1.5} /></span> Agent Payouts ({payouts.length})
         </button>
         <button
           type="button"
           className={`ent-subtab ${brokerTab === "quotas" ? "active" : ""}`}
           onClick={() => handleTabChange("quotas")}
         >
-          🎯 Sales Quotas
+          <span className="inline-icon" style={{ marginRight: "6px" }}><Target size={15} strokeWidth={1.5} /></span> Sales Quotas
         </button>
         <button
           type="button"
           className={`ent-subtab ${brokerTab === "leaderboard" ? "active" : ""}`}
           onClick={() => handleTabChange("leaderboard")}
         >
-          🏆 Live Leaderboard
+          <span className="inline-icon" style={{ marginRight: "6px" }}><Trophy size={15} strokeWidth={1.5} /></span> Live Leaderboard
         </button>
         <button
           type="button"
           className={`ent-subtab ${brokerTab === "territories" ? "active" : ""}`}
           onClick={() => handleTabChange("territories")}
         >
-          🗺️ Territories ({territories.length})
+          <span className="inline-icon" style={{ marginRight: "6px" }}><Map size={15} strokeWidth={1.5} /></span> Territories ({territories.length})
         </button>
       </div>
 
@@ -276,7 +293,9 @@ export default function BrokerModule() {
               </div>
 
               <div className="ent-card" style={{ marginTop: "1.5rem" }}>
-                <h3>📈 Closure Velocity & Lead Metrics</h3>
+                <h3 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                  <TrendingUp size={18} strokeWidth={1.5} /> Closure Velocity & Lead Metrics
+                </h3>
                 <div className="velocity-grid">
                   <div className="velocity-metric">
                     <strong>{performance?.assignedLeads || 0}</strong>
@@ -291,7 +310,9 @@ export default function BrokerModule() {
                     <span>Lead-to-Close Conversion</span>
                   </div>
                   <div className="velocity-metric">
-                    <strong>4.9 / 5.0 ⭐</strong>
+                    <strong style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                      4.9 / 5.0 <Star size={15} strokeWidth={1.5} fill="#F59E0B" color="#F59E0B" />
+                    </strong>
                     <span>Client Satisfaction Score</span>
                   </div>
                 </div>
@@ -354,7 +375,11 @@ export default function BrokerModule() {
                               </button>
                             </div>
                           )}
-                          {comm.status === "Paid" && <span className="text-muted">Settled ✔</span>}
+                          {comm.status === "Paid" && (
+                            <span className="text-muted" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                              Settled <Check size={14} strokeWidth={1.5} />
+                            </span>
+                          )}
                         </td>
                       </tr>
                     ))}
@@ -398,7 +423,15 @@ export default function BrokerModule() {
                       </div>
                       <div className="quota-footer">
                         <span>{pct}% Fulfilled</span>
-                        <span>{pct >= 100 ? "🎉 Target Exceeded!" : `₹${(target - achieved).toLocaleString("en-IN")} remaining`}</span>
+                        <span>
+                          {pct >= 100 ? (
+                            <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                              <Trophy size={13} strokeWidth={1.5} /> Target Exceeded!
+                            </span>
+                          ) : (
+                            `₹${(target - achieved).toLocaleString("en-IN")} remaining`
+                          )}
+                        </span>
                       </div>
                     </div>
                   );
@@ -415,7 +448,15 @@ export default function BrokerModule() {
                 {leaderboard.map((item, idx) => (
                   <div key={item.agent_id || idx} className={`leaderboard-item rank-${idx + 1}`}>
                     <div className="rank-badge">
-                      {idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`}
+                      {idx === 0 ? (
+                        <Award size={18} strokeWidth={1.5} color="#D97706" />
+                      ) : idx === 1 ? (
+                        <Award size={18} strokeWidth={1.5} color="#64748B" />
+                      ) : idx === 2 ? (
+                        <Award size={18} strokeWidth={1.5} color="#B45309" />
+                      ) : (
+                        `#${idx + 1}`
+                      )}
                     </div>
                     <div className="agent-details">
                       <strong>{item.agent_name}</strong>
@@ -441,7 +482,9 @@ export default function BrokerModule() {
               <div className="territory-grid">
                 {territories.map((terr) => (
                   <div key={terr.id} className="territory-card">
-                    <h4>📍 {terr.zone_name || terr.territory_name || "Regional Zone"}</h4>
+                    <h4 style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                      <MapPin size={15} strokeWidth={1.5} /> {terr.zone_name || terr.territory_name || "Regional Zone"}
+                    </h4>
                     <p className="sub-text">{terr.city} • {terr.is_exclusive ? "Exclusive Zone" : "Shared Market"}</p>
                     <div className="assigned-agent-info">
                       <span>Assigned Agent:</span>
@@ -517,8 +560,10 @@ export default function BrokerModule() {
         <div className="ent-modal-backdrop" onClick={() => setShowPayoutModal(false)}>
           <div className="ent-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h3>💳 Disburse Agent Commission Payout</h3>
-              <button type="button" className="drawer-close" onClick={() => setShowPayoutModal(false)}>✕</button>
+              <h3 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                <CreditCard size={18} strokeWidth={1.5} /> Disburse Agent Commission Payout
+              </h3>
+              <button type="button" className="drawer-close" onClick={() => setShowPayoutModal(false)}><X size={16} strokeWidth={1.5} /></button>
             </div>
             <form onSubmit={handleRecordPayout} className="modal-body-form">
               <div className="form-grid-2">

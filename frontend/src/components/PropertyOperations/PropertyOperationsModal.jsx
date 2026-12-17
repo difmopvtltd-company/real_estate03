@@ -1,4 +1,16 @@
 import { useState, useEffect, useCallback } from "react";
+import {
+  Settings,
+  MapPin,
+  X,
+  ShieldCheck,
+  CheckCircle2,
+  Search,
+  Wrench,
+  RefreshCw,
+  ScrollText,
+  AlertTriangle,
+} from "lucide-react";
 import api from "../../api/axios";
 import "./PropertyOperations.css";
 
@@ -309,15 +321,17 @@ function PropertyOperationsModal({ isOpen, property, onClose, onPropertyUpdated 
           <div>
             <div className="ops-header-tags">
               <span className="ops-id-tag">Property #{property.id}</span>
-              <span className="ops-badge-secure">⚙️ Operations Hub</span>
+              <span className="ops-badge-secure" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                <Settings size={13} strokeWidth={1.5} /> Operations Hub
+              </span>
             </div>
             <h2 className="ops-modal-title">{property.title}</h2>
-            <p className="ops-modal-subtitle">
-              {property.city ? `📍 ${property.city}` : ""} • Operational Management & Compliance
+            <p className="ops-modal-subtitle" style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+              {property.city ? <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><MapPin size={13} strokeWidth={1.5} /> {property.city}</span> : null} • Operational Management & Compliance
             </p>
           </div>
           <button type="button" className="ops-close-btn" onClick={onClose} aria-label="Close">
-            ×
+            <X size={16} strokeWidth={1.5} />
           </button>
         </div>
 
@@ -328,42 +342,42 @@ function PropertyOperationsModal({ isOpen, property, onClose, onPropertyUpdated 
             className={`ops-tab-btn ${activeTab === "verification" ? "active" : ""}`}
             onClick={() => handleTabChange("verification")}
           >
-            🛡️ Verification
+            <span className="inline-icon" style={{ marginRight: "6px" }}><ShieldCheck size={15} strokeWidth={1.5} /></span> Verification
           </button>
           <button
             type="button"
             className={`ops-tab-btn ${activeTab === "checklist" ? "active" : ""}`}
             onClick={() => handleTabChange("checklist")}
           >
-            ✅ Checklist
+            <span className="inline-icon" style={{ marginRight: "6px" }}><CheckCircle2 size={15} strokeWidth={1.5} /></span> Checklist
           </button>
           <button
             type="button"
             className={`ops-tab-btn ${activeTab === "inspections" ? "active" : ""}`}
             onClick={() => handleTabChange("inspections")}
           >
-            🔍 Inspections
+            <span className="inline-icon" style={{ marginRight: "6px" }}><Search size={15} strokeWidth={1.5} /></span> Inspections
           </button>
           <button
             type="button"
             className={`ops-tab-btn ${activeTab === "maintenance" ? "active" : ""}`}
             onClick={() => handleTabChange("maintenance")}
           >
-            🔧 Maintenance
+            <span className="inline-icon" style={{ marginRight: "6px" }}><Wrench size={15} strokeWidth={1.5} /></span> Maintenance
           </button>
           <button
             type="button"
             className={`ops-tab-btn ${activeTab === "lifecycle" ? "active" : ""}`}
             onClick={() => handleTabChange("lifecycle")}
           >
-            🔄 Lifecycle
+            <span className="inline-icon" style={{ marginRight: "6px" }}><RefreshCw size={15} strokeWidth={1.5} /></span> Lifecycle
           </button>
           <button
             type="button"
             className={`ops-tab-btn ${activeTab === "audit" ? "active" : ""}`}
             onClick={() => handleTabChange("audit")}
           >
-            📜 Audit Trail
+            <span className="inline-icon" style={{ marginRight: "6px" }}><ScrollText size={15} strokeWidth={1.5} /></span> Audit Trail
           </button>
         </div>
 
@@ -371,27 +385,27 @@ function PropertyOperationsModal({ isOpen, property, onClose, onPropertyUpdated 
         <div className="ops-modal-body">
           {error && (
             <div className="ops-alert ops-alert-error">
-              <span>⚠️ {error}</span>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "7px" }}><AlertTriangle size={15} strokeWidth={1.5} /> {error}</span>
               <button
                 type="button"
                 className="ops-alert-dismiss"
                 onClick={() => setError("")}
                 aria-label="Dismiss error"
               >
-                ×
+                <X size={14} strokeWidth={1.5} />
               </button>
             </div>
           )}
           {successMsg && (
             <div className="ops-alert ops-alert-success">
-              <span>✅ {successMsg}</span>
+              <span style={{ display: "inline-flex", alignItems: "center", gap: "7px" }}><CheckCircle2 size={15} strokeWidth={1.5} /> {successMsg}</span>
               <button
                 type="button"
                 className="ops-alert-dismiss"
                 onClick={() => setSuccessMsg("")}
                 aria-label="Dismiss message"
               >
-                ×
+                <X size={14} strokeWidth={1.5} />
               </button>
             </div>
           )}

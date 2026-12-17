@@ -1,23 +1,44 @@
 import { useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
+import {
+  RefreshCw,
+  Phone,
+  Mail,
+  Handshake,
+  CheckCircle2,
+  FileText,
+  ClipboardList,
+  BarChart3,
+  LayoutGrid,
+  Search,
+  Zap,
+  Home,
+  Wallet,
+  Calendar,
+  X,
+  Plus,
+  ScrollText,
+  Clock,
+  Bell,
+} from "lucide-react";
 import api from "../../../api/axios";
 
 const getActivityIcon = (type) => {
   switch (type) {
     case "Status_Change":
-      return "🔄";
+      return <RefreshCw size={14} strokeWidth={1.5} />;
     case "Call":
-      return "📞";
+      return <Phone size={14} strokeWidth={1.5} />;
     case "Email":
-      return "✉️";
+      return <Mail size={14} strokeWidth={1.5} />;
     case "Meeting":
-      return "🤝";
+      return <Handshake size={14} strokeWidth={1.5} />;
     case "Task":
-      return "✅";
+      return <CheckCircle2 size={14} strokeWidth={1.5} />;
     case "Note":
-      return "📝";
+      return <FileText size={14} strokeWidth={1.5} />;
     default:
-      return "📋";
+      return <ClipboardList size={14} strokeWidth={1.5} />;
   }
 };
 
@@ -216,12 +237,18 @@ export default function CRMModule() {
       {/* Module Header & Analytics Bar */}
       <div className="module-header-row">
         <div>
-          <h2>📋 CRM & Enterprise Lead Management</h2>
+          <h2 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+            <ClipboardList size={22} strokeWidth={1.5} /> CRM & Enterprise Lead Management
+          </h2>
           <p className="subtitle">AI-assisted lead scoring, visual kanban pipeline, omni-channel activity logs & automated follow-ups.</p>
         </div>
         <div className="module-header-actions">
-          <button type="button" className="btn-secondary" onClick={() => setViewMode(viewMode === "kanban" ? "table" : "kanban")}>
-            {viewMode === "kanban" ? "📊 Table View" : "🗂️ Kanban View"}
+          <button type="button" className="btn-secondary" onClick={() => setViewMode(viewMode === "kanban" ? "table" : "kanban")} style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+            {viewMode === "kanban" ? (
+              <><BarChart3 size={15} strokeWidth={1.5} /> Table View</>
+            ) : (
+              <><LayoutGrid size={15} strokeWidth={1.5} /> Kanban View</>
+            )}
           </button>
           <button type="button" className="btn-primary" onClick={() => setShowCreateModal(true)}>
             + Capture New Lead
@@ -261,7 +288,7 @@ export default function CRMModule() {
       {/* Filter Toolbar */}
       <div className="ent-toolbar">
         <div className="ent-search-box">
-          <span>🔍</span>
+          <span className="inline-icon"><Search size={15} strokeWidth={1.5} /></span>
           <input
             type="text"
             placeholder="Search leads by name, email, phone or city..."
@@ -278,7 +305,7 @@ export default function CRMModule() {
             ))}
           </select>
         </div>
-        <button type="button" className="btn-refresh" onClick={fetchLeads}>↻</button>
+        <button type="button" className="btn-refresh" onClick={fetchLeads} aria-label="Refresh leads"><RefreshCw size={15} strokeWidth={1.5} /></button>
       </div>
 
       {/* Main View: Kanban or Table */}
@@ -299,18 +326,24 @@ export default function CRMModule() {
                     <div key={lead.id} className="ent-lead-card" onClick={() => openLeadDrawer(lead)}>
                       <div className="card-top">
                         <strong>{lead.name}</strong>
-                        <span className={`badge-score ${lead.lead_score >= 70 ? 'score-high' : lead.lead_score >= 40 ? 'score-med' : 'score-low'}`}>
-                          ⚡ {lead.lead_score || 50}
+                        <span className={`badge-score ${lead.lead_score >= 70 ? 'score-high' : lead.lead_score >= 40 ? 'score-med' : 'score-low'}`} style={{ display: "inline-flex", alignItems: "center", gap: "3px" }}>
+                          <Zap size={12} strokeWidth={1.5} /> {lead.lead_score || 50}
                         </span>
                       </div>
                       <div className="card-info">
-                        <span className="lead-pref">🏠 {lead.preferred_type || "Any"} • {lead.preferred_city || "All"}</span>
+                        <span className="lead-pref" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                          <Home size={13} strokeWidth={1.5} /> {lead.preferred_type || "Any"} • {lead.preferred_city || "All"}
+                        </span>
                         {lead.budget_max && (
-                          <span className="lead-budget">💰 ₹{Number(lead.budget_max).toLocaleString("en-IN")}</span>
+                          <span className="lead-budget" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                            <Wallet size={13} strokeWidth={1.5} /> ₹{Number(lead.budget_max).toLocaleString("en-IN")}
+                          </span>
                         )}
                       </div>
                       <div className="card-footer">
-                        <span className="lead-time">📅 {lead.timeline || "Flexible"}</span>
+                        <span className="lead-time" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                          <Calendar size={12} strokeWidth={1.5} /> {lead.timeline || "Flexible"}
+                        </span>
                         <select
                           className="stage-select-mini"
                           value={lead.pipeline_stage || "New"}
@@ -400,7 +433,7 @@ export default function CRMModule() {
                 <h3>{selectedLead.name}</h3>
                 <p className="drawer-sub">#{selectedLead.id} • {selectedLead.email} • {selectedLead.phone}</p>
               </div>
-              <button type="button" className="drawer-close" onClick={() => setSelectedLead(null)}>✕</button>
+              <button type="button" className="drawer-close" onClick={() => setSelectedLead(null)}><X size={16} strokeWidth={1.5} /></button>
             </div>
 
             <div className="drawer-body">
@@ -414,18 +447,20 @@ export default function CRMModule() {
 
               {/* Log Activity Form */}
               <div className="drawer-section">
-                <h4>➕ Log Interaction / Activity</h4>
+                <h4 style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                  <Plus size={15} strokeWidth={1.5} /> Log Interaction / Activity
+                </h4>
                 <form onSubmit={handleAddActivity} className="drawer-form">
                   <div className="form-row">
                     <select
                       value={newActivity.activity_type}
                       onChange={(e) => setNewActivity({ ...newActivity, activity_type: e.target.value })}
                     >
-                      <option value="Call">📞 Call</option>
-                      <option value="Email">✉️ Email</option>
-                      <option value="Meeting">🤝 Meeting</option>
-                      <option value="Site_Visit">🏠 Site Visit</option>
-                      <option value="Note">📝 Note</option>
+                      <option value="Call">Call</option>
+                      <option value="Email">Email</option>
+                      <option value="Meeting">Meeting</option>
+                      <option value="Site_Visit">Site Visit</option>
+                      <option value="Note">Note</option>
                     </select>
                     <input
                       type="text"
@@ -447,7 +482,9 @@ export default function CRMModule() {
 
               {/* Activities Timeline */}
               <div className="drawer-section">
-                <h4>📜 Activity Timeline</h4>
+                <h4 style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                  <ScrollText size={15} strokeWidth={1.5} /> Activity Timeline
+                </h4>
                 <div className="timeline-list">
                   {activities.map((act) => (
                     <div key={act.id} className="timeline-item">
@@ -470,7 +507,9 @@ export default function CRMModule() {
 
               {/* Follow-up Reminders */}
               <div className="drawer-section">
-                <h4>⏰ Schedule Follow-up Reminder</h4>
+                <h4 style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                  <Clock size={15} strokeWidth={1.5} /> Schedule Follow-up Reminder
+                </h4>
                 <form onSubmit={handleAddFollowUp} className="drawer-form">
                   <div className="form-row">
                     <input
@@ -501,7 +540,9 @@ export default function CRMModule() {
                 <div className="followup-list">
                   {followUps.map((fup) => (
                     <div key={fup.id} className="followup-item">
-                      <span>🔔 {fup.reminder_type}: {fup.agenda}</span>
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                        <Bell size={14} strokeWidth={1.5} /> {fup.reminder_type}: {fup.agenda}
+                      </span>
                       <span className="fup-time">{new Date(fup.scheduled_at).toLocaleString("en-IN")}</span>
                     </div>
                   ))}
@@ -517,8 +558,10 @@ export default function CRMModule() {
         <div className="ent-modal-backdrop" onClick={() => setShowCreateModal(false)}>
           <div className="ent-modal" onClick={(e) => e.stopPropagation()}>
             <div className="modal-header">
-              <h3>📋 Capture Enterprise Lead</h3>
-              <button type="button" className="drawer-close" onClick={() => setShowCreateModal(false)}>✕</button>
+              <h3 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                <ClipboardList size={18} strokeWidth={1.5} /> Capture Enterprise Lead
+              </h3>
+              <button type="button" className="drawer-close" onClick={() => setShowCreateModal(false)}><X size={16} strokeWidth={1.5} /></button>
             </div>
             <form onSubmit={handleCreateLead} className="modal-body-form">
               <div className="form-grid-2">

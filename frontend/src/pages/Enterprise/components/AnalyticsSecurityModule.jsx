@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { useSearchParams } from "react-router-dom";
+import { BarChart3, TrendingUp, ShieldCheck, Lock, Building2, MapPin, Landmark, Check } from "lucide-react";
 import api from "../../../api/axios";
 
 export default function AnalyticsSecurityModule() {
@@ -64,7 +65,9 @@ export default function AnalyticsSecurityModule() {
     <div className="enterprise-module-container">
       <div className="module-header-row">
         <div>
-          <h2>📊 Executive BI & Enterprise Security Governance</h2>
+          <h2 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+            <BarChart3 size={22} strokeWidth={1.5} /> Executive BI & Enterprise Security Governance
+          </h2>
           <p className="subtitle">C-Suite portfolio metrics, quarterly projections, granular Role-Based Access Control & immutable security audit trail.</p>
         </div>
       </div>
@@ -77,21 +80,21 @@ export default function AnalyticsSecurityModule() {
           className={`ent-subtab ${activeTab === "bi" ? "active" : ""}`}
           onClick={() => handleTabChange("bi")}
         >
-          📈 C-Suite Executive BI Dashboard
+          <span className="inline-icon" style={{ marginRight: "6px" }}><TrendingUp size={15} strokeWidth={1.5} /></span> C-Suite Executive BI Dashboard
         </button>
         <button
           type="button"
           className={`ent-subtab ${activeTab === "rbac" ? "active" : ""}`}
           onClick={() => handleTabChange("rbac")}
         >
-          🛡️ Roles, Permissions & Branches ({roles.length})
+          <span className="inline-icon" style={{ marginRight: "6px" }}><ShieldCheck size={15} strokeWidth={1.5} /></span> Roles, Permissions & Branches ({roles.length})
         </button>
         <button
           type="button"
           className={`ent-subtab ${activeTab === "audit" ? "active" : ""}`}
           onClick={() => handleTabChange("audit")}
         >
-          🔒 Security Audit Trail ({auditLogs.length})
+          <span className="inline-icon" style={{ marginRight: "6px" }}><Lock size={15} strokeWidth={1.5} /></span> Security Audit Trail ({auditLogs.length})
         </button>
       </div>
 
@@ -133,11 +136,15 @@ export default function AnalyticsSecurityModule() {
 
               {/* City Breakdown Grid */}
               <div className="ent-card" style={{ marginTop: "1.5rem" }}>
-                <h3>🏙️ Geographic Asset & Capital Distribution</h3>
+                <h3 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                  <Building2 size={18} strokeWidth={1.5} /> Geographic Asset & Capital Distribution
+                </h3>
                 <div className="city-dist-grid" style={{ marginTop: "1rem" }}>
                   {(executiveBI.cityBreakdown || []).map((c) => (
                     <div key={c.city} className="city-dist-card">
-                      <div className="city-name">📍 {c.city}</div>
+                      <div className="city-name" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                        <MapPin size={14} strokeWidth={1.5} /> {c.city}
+                      </div>
                       <div className="city-val">₹{Number(c.totalValue).toLocaleString("en-IN")}</div>
                       <span className="sub-text">{c.propertyCount} Properties listed</span>
                     </div>
@@ -154,7 +161,9 @@ export default function AnalyticsSecurityModule() {
           {activeTab === "rbac" && (
             <div className="tab-content-area">
               <div className="ent-card">
-                <h3>🏢 Enterprise Multi-Branch Hierarchy</h3>
+                <h3 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                  <Landmark size={18} strokeWidth={1.5} /> Enterprise Multi-Branch Hierarchy
+                </h3>
                 <div className="branch-grid" style={{ marginTop: "1rem" }}>
                   {branches.map((b) => (
                     <div key={b.id} className="branch-card">
@@ -167,7 +176,9 @@ export default function AnalyticsSecurityModule() {
               </div>
 
               <div className="ent-card" style={{ marginTop: "1.5rem" }}>
-                <h3>🛡️ Enterprise Role & Privilege Matrix</h3>
+                <h3 style={{ display: "inline-flex", alignItems: "center", gap: "8px" }}>
+                  <ShieldCheck size={18} strokeWidth={1.5} /> Enterprise Role & Privilege Matrix
+                </h3>
                 <div className="ent-table-container" style={{ marginTop: "1rem" }}>
                   <table className="ent-table">
                     <thead>
@@ -185,7 +196,9 @@ export default function AnalyticsSecurityModule() {
                           <td>
                             <div className="permissions-tags">
                               {(r.permissions || ["view_properties", "manage_deals"]).map((p) => (
-                                <span key={p} className="perm-tag">✓ {p}</span>
+                                <span key={p} className="perm-tag" style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                                  <Check size={12} strokeWidth={1.5} /> {p}
+                                </span>
                               ))}
                             </div>
                           </td>

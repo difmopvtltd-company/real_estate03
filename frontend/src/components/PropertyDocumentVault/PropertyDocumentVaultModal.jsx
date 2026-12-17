@@ -1,4 +1,24 @@
 import { useCallback, useEffect, useState } from "react";
+import {
+  FileText,
+  Image as ImageIcon,
+  Folder,
+  Lock,
+  MapPin,
+  X,
+  AlertTriangle,
+  CheckCircle2,
+  CloudUpload,
+  Upload,
+  Info,
+  Search,
+  Clock,
+  CircleCheck,
+  CircleAlert,
+  CircleDot,
+  Download,
+  Trash2,
+} from "lucide-react";
 import api from "../../api/axios";
 import "./PropertyDocumentVault.css";
 
@@ -63,7 +83,9 @@ function getCategoryBadgeClass(category) {
 
 function getFileIcon(filename, mimeType) {
   const name = (filename || "").toLowerCase();
-  if (name.endsWith(".pdf") || mimeType === "application/pdf") return "📄";
+  if (name.endsWith(".pdf") || mimeType === "application/pdf") {
+    return <FileText size={18} strokeWidth={1.5} />;
+  }
   if (
     name.endsWith(".jpg") ||
     name.endsWith(".jpeg") ||
@@ -71,9 +93,9 @@ function getFileIcon(filename, mimeType) {
     name.endsWith(".webp") ||
     (mimeType && mimeType.startsWith("image/"))
   ) {
-    return "🖼️";
+    return <ImageIcon size={18} strokeWidth={1.5} />;
   }
-  return "📁";
+  return <Folder size={18} strokeWidth={1.5} />;
 }
 
 function PropertyDocumentVaultModal({ isOpen, property, onClose }) {
@@ -410,18 +432,20 @@ function PropertyDocumentVaultModal({ isOpen, property, onClose }) {
         {/* Modal Header */}
         <div className="vault-modal-header">
           <div className="vault-modal-title-wrap">
-            <div className="vault-header-icon">📁</div>
+            <div className="vault-header-icon"><Folder size={22} strokeWidth={1.5} /></div>
             <div>
               <div className="vault-header-tags">
                 <span className="vault-id-tag">Property #{property.id}</span>
                 <span className="vault-type-tag">{property.property_type}</span>
-                <span className="vault-badge-secure">🔒 Encrypted Vault</span>
+                <span className="vault-badge-secure" style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
+                  <Lock size={12} strokeWidth={1.5} /> Encrypted Vault
+                </span>
               </div>
               <h2 id="vault-modal-title" className="vault-modal-title">
                 {property.title}
               </h2>
-              <p className="vault-modal-subtitle">
-                {property.city ? `📍 ${property.city}` : "Prime Location"} • Document Storage & Compliance Verification
+              <p className="vault-modal-subtitle" style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+                <MapPin size={13} strokeWidth={1.5} /> {property.city || "Prime Location"} • Document Storage & Compliance Verification
               </p>
             </div>
           </div>
@@ -432,33 +456,33 @@ function PropertyDocumentVaultModal({ isOpen, property, onClose }) {
             onClick={onClose}
             aria-label="Close Document Vault"
           >
-            ×
+            <X size={16} strokeWidth={1.5} />
           </button>
         </div>
 
         {/* Global Notifications */}
         {error && (
           <div className="vault-alert vault-alert-error">
-            <span>⚠️ {error}</span>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "7px" }}><AlertTriangle size={15} strokeWidth={1.5} /> {error}</span>
             <button
               type="button"
               className="vault-alert-dismiss"
               onClick={() => setError("")}
             >
-              ×
+              <X size={14} strokeWidth={1.5} />
             </button>
           </div>
         )}
 
         {successMsg && (
           <div className="vault-alert vault-alert-success">
-            <span>✅ {successMsg}</span>
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "7px" }}><CheckCircle2 size={15} strokeWidth={1.5} /> {successMsg}</span>
             <button
               type="button"
               className="vault-alert-dismiss"
               onClick={() => setSuccessMsg("")}
             >
-              ×
+              <X size={14} strokeWidth={1.5} />
             </button>
           </div>
         )}
@@ -611,12 +635,12 @@ function PropertyDocumentVaultModal({ isOpen, property, onClose }) {
                         disabled={isUploading}
                         title="Remove selected file"
                       >
-                        ✕
+                        <X size={14} strokeWidth={1.5} />
                       </button>
                     </div>
                   ) : (
                     <label htmlFor="doc-file-input" className="vault-dropzone-label">
-                      <span className="vault-dropzone-icon">☁️</span>
+                      <span className="vault-dropzone-icon"><CloudUpload size={28} strokeWidth={1.5} /></span>
                       <span className="vault-dropzone-title">
                         Choose a file or drag & drop here
                       </span>
@@ -642,7 +666,7 @@ function PropertyDocumentVaultModal({ isOpen, property, onClose }) {
                       </>
                     ) : (
                       <>
-                        <span>📤</span> Upload to Document Vault
+                        <span className="inline-icon"><Upload size={15} strokeWidth={1.5} /></span> Upload to Document Vault
                       </>
                     )}
                   </button>
@@ -651,7 +675,7 @@ function PropertyDocumentVaultModal({ isOpen, property, onClose }) {
             </div>
           ) : (
             <div className="vault-notice-card">
-              <span>ℹ️</span>
+              <span className="inline-icon"><Info size={16} strokeWidth={1.5} /></span>
               <p>
                 You are viewing this Document Vault in read-only mode. Only the listing agent assigned to this property or system administrators can upload and manage documents.
               </p>
@@ -667,7 +691,7 @@ function PropertyDocumentVaultModal({ isOpen, property, onClose }) {
 
               <div className="vault-filters-wrap">
                 <div className="vault-search-box">
-                  <span className="vault-search-icon">🔍</span>
+                  <span className="vault-search-icon"><Search size={15} strokeWidth={1.5} /></span>
                   <input
                     type="text"
                     className="vault-search-input"
@@ -681,7 +705,7 @@ function PropertyDocumentVaultModal({ isOpen, property, onClose }) {
                       className="vault-search-clear"
                       onClick={() => setSearchQuery("")}
                     >
-                      ×
+                      <X size={14} strokeWidth={1.5} />
                     </button>
                   )}
                 </div>
@@ -714,7 +738,7 @@ function PropertyDocumentVaultModal({ isOpen, property, onClose }) {
             {/* Feature #2: Expiry Alert Banner */}
             {(summary.expired > 0 || summary.expiringSoon > 0) && (
               <div className={`vault-expiry-alert-banner ${summary.expired > 0 ? "has-expired" : ""}`}>
-                <span>{summary.expired > 0 ? "⚠️" : "⏳"}</span>
+                <span className="inline-icon">{summary.expired > 0 ? <AlertTriangle size={16} strokeWidth={1.5} /> : <Clock size={16} strokeWidth={1.5} />}</span>
                 <span>
                   {summary.expired > 0 && <strong>{summary.expired} document(s) expired. </strong>}
                   {summary.expiringSoon > 0 && <span>{summary.expiringSoon} document(s) expiring within 30 days. </span>}
@@ -737,29 +761,33 @@ function PropertyDocumentVaultModal({ isOpen, property, onClose }) {
                 type="button"
                 className={`vault-expiry-pill ${expiryFilter === "Active" ? "active-pill" : "none-pill"}`}
                 onClick={() => setExpiryFilter("Active")}
+                style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}
               >
-                🟢 Active ({summary.active})
+                <CircleCheck size={13} strokeWidth={1.5} color="#16A34A" /> Active ({summary.active})
               </button>
               <button
                 type="button"
                 className={`vault-expiry-pill ${expiryFilter === "Expiring Soon" ? "expiring-pill" : "none-pill"}`}
                 onClick={() => setExpiryFilter("Expiring Soon")}
+                style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}
               >
-                ⏳ Expiring Soon ({summary.expiringSoon})
+                <Clock size={13} strokeWidth={1.5} color="#D97706" /> Expiring Soon ({summary.expiringSoon})
               </button>
               <button
                 type="button"
                 className={`vault-expiry-pill ${expiryFilter === "Expired" ? "expired-pill" : "none-pill"}`}
                 onClick={() => setExpiryFilter("Expired")}
+                style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}
               >
-                🔴 Expired ({summary.expired})
+                <CircleAlert size={13} strokeWidth={1.5} color="#DC2626" /> Expired ({summary.expired})
               </button>
               <button
                 type="button"
                 className={`vault-expiry-pill ${expiryFilter === "No Expiry" ? "active-pill" : "none-pill"}`}
                 onClick={() => setExpiryFilter("No Expiry")}
+                style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}
               >
-                ⚪ No Expiry ({summary.noExpiry})
+                <CircleDot size={13} strokeWidth={1.5} color="#64748B" /> No Expiry ({summary.noExpiry})
               </button>
             </div>
 
@@ -770,7 +798,7 @@ function PropertyDocumentVaultModal({ isOpen, property, onClose }) {
               </div>
             ) : filteredDocs.length === 0 ? (
               <div className="vault-empty-state">
-                <div className="vault-empty-icon">📁</div>
+                <div className="vault-empty-icon"><Folder size={34} strokeWidth={1.5} /></div>
                 <h4 className="vault-empty-title">
                   {documents.length === 0
                     ? "Document Vault is Empty"
@@ -850,10 +878,10 @@ function PropertyDocumentVaultModal({ isOpen, property, onClose }) {
                                 .toLowerCase()
                                 .replace(/\s+/g, "-")}`}
                             >
-                              {doc.expiryStatus === "Expired" && `🔴 Expired (${Math.abs(doc.daysUntilExpiry)}d ago)`}
-                              {doc.expiryStatus === "Expiring Soon" && `⏳ Expiring in ${doc.daysUntilExpiry}d`}
-                              {doc.expiryStatus === "Active" && `🟢 Active (${doc.daysUntilExpiry}d left)`}
-                              {doc.expiryStatus === "No Expiry" && `⚪ No Expiry`}
+                              {doc.expiryStatus === "Expired" && <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><CircleAlert size={12} strokeWidth={1.5} /> Expired ({Math.abs(doc.daysUntilExpiry)}d ago)</span>}
+                              {doc.expiryStatus === "Expiring Soon" && <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><Clock size={12} strokeWidth={1.5} /> Expiring in {doc.daysUntilExpiry}d</span>}
+                              {doc.expiryStatus === "Active" && <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><CircleCheck size={12} strokeWidth={1.5} /> Active ({doc.daysUntilExpiry}d left)</span>}
+                              {doc.expiryStatus === "No Expiry" && <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}><CircleDot size={12} strokeWidth={1.5} /> No Expiry</span>}
                             </span>
                             {doc.expiryDate && (
                               <span className="vault-cell-subdate">
@@ -902,7 +930,7 @@ function PropertyDocumentVaultModal({ isOpen, property, onClose }) {
                                 </>
                               ) : (
                                 <>
-                                  <span>📥</span> Download
+                                  <span className="inline-icon"><Download size={14} strokeWidth={1.5} /></span> Download
                                 </>
                               )}
                             </button>
@@ -914,7 +942,7 @@ function PropertyDocumentVaultModal({ isOpen, property, onClose }) {
                                 onClick={() => setDeleteConfirmDoc(doc)}
                                 title="Delete document from vault"
                               >
-                                <span>🗑️</span>
+                                <span className="inline-icon"><Trash2 size={14} strokeWidth={1.5} /></span>
                               </button>
                             )}
                           </div>
@@ -938,7 +966,7 @@ function PropertyDocumentVaultModal({ isOpen, property, onClose }) {
               className="vault-confirm-card"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="vault-confirm-icon">⚠️</div>
+              <div className="vault-confirm-icon"><AlertTriangle size={28} strokeWidth={1.5} /></div>
               <h4 className="vault-confirm-title">Confirm Document Removal</h4>
               <p className="vault-confirm-desc">
                 Are you sure you want to permanently delete{" "}

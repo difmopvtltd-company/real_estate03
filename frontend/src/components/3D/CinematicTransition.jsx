@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Building2, ArrowRight } from "lucide-react";
 import * as THREE from "three";
 
 /**
@@ -293,11 +294,11 @@ export default function CinematicTransition({ onComplete }) {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              fontSize: "44px",
+              color: "#38BDF8",
               animation: "pulse 1.2s infinite ease-in-out",
             }}
           >
-            🏢
+            <Building2 size={44} strokeWidth={1.5} />
           </div>
         </div>
       )}
@@ -364,12 +365,15 @@ export default function CinematicTransition({ onComplete }) {
           fontWeight: 500,
           cursor: "pointer",
           zIndex: 20,
+          display: "inline-flex",
+          alignItems: "center",
+          gap: "6px",
           transition: "all 0.2s ease",
         }}
         onMouseEnter={(e) => (e.target.style.background = "rgba(255, 255, 255, 0.16)")}
         onMouseLeave={(e) => (e.target.style.background = "rgba(255, 255, 255, 0.08)")}
       >
-        Skip ➔
+        Skip <ArrowRight size={13} strokeWidth={1.5} />
       </button>
     </div>
   );

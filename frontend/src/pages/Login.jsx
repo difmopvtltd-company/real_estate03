@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import { Building2, ShieldCheck, AlertCircle, Mail, Lock, Eye, EyeOff, ArrowRight, X } from "lucide-react";
 import api from "../api/axios";
-import CinematicTransition from "../components/3D/CinematicTransition";
 import "./Login.css";
 
 function Login() {
@@ -13,7 +13,6 @@ function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [showCinematic, setShowCinematic] = useState(false);
   const [showForgotModal, setShowForgotModal] = useState(false);
 
   useEffect(() => {
@@ -68,8 +67,7 @@ function Login() {
       localStorage.setItem("token", token);
       localStorage.setItem("user", JSON.stringify(user));
 
-      // Trigger Cinematic 3D Architectural Transition
-      setShowCinematic(true);
+      navigate("/dashboard", { replace: true });
     } catch (err) {
       if (err.response) {
         setError(
@@ -88,12 +86,6 @@ function Login() {
 
   return (
     <div className="estate-login-wrapper">
-      {showCinematic && (
-        <CinematicTransition
-          onComplete={() => navigate("/dashboard", { replace: true })}
-        />
-      )}
-
       {/* Cinematic Luxury Real Estate Background & Overlays */}
       <div className="estate-bg-image" aria-hidden="true" />
       <div className="estate-bg-overlay" aria-hidden="true" />
@@ -105,14 +97,7 @@ function Login() {
         <section className="estate-hero-section">
           <div className="estate-brand-badge-row">
             <div className="estate-brand-logo-icon">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 21h18"/>
-                <path d="M5 21V7l8-4v18"/>
-                <path d="M19 21V11l-6-4"/>
-                <path d="M9 9h1"/>
-                <path d="M9 13h1"/>
-                <path d="M9 17h1"/>
-              </svg>
+              <Building2 size={22} strokeWidth={1.5} />
             </div>
             <div className="estate-brand-text-block">
               <span className="estate-brand-name">RealEstate</span>
@@ -153,10 +138,7 @@ function Login() {
             {/* Enterprise Trust Pill */}
             <div className="estate-trust-footer">
               <div className="estate-trust-icon">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                  <path d="m9 12 2 2 4-4"/>
-                </svg>
+                <ShieldCheck size={18} strokeWidth={1.5} />
               </div>
               <div className="estate-trust-info">
                 <strong>Bank-Grade Encryption</strong>
@@ -172,7 +154,9 @@ function Login() {
             {/* Top Card Header */}
             <div className="estate-card-top">
               <div className="estate-card-brand-mini">
-                <div className="estate-mini-badge">🏢</div>
+                <div className="estate-mini-badge">
+                  <Building2 size={20} strokeWidth={1.5} />
+                </div>
                 <div>
                   <h2 className="estate-card-title">Welcome Back</h2>
                   <p className="estate-card-subtitle">Enter your credentials to access your workspace</p>
@@ -206,11 +190,7 @@ function Login() {
             {/* Error Notification */}
             {error && (
               <div className="estate-error-alert" role="alert">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="estate-alert-icon">
-                  <circle cx="12" cy="12" r="10"/>
-                  <line x1="12" y1="8" x2="12" y2="12"/>
-                  <line x1="12" y1="16" x2="12.01" y2="16"/>
-                </svg>
+                <AlertCircle size={18} strokeWidth={1.5} className="estate-alert-icon" />
                 <span>{error}</span>
               </div>
             )}
@@ -224,10 +204,7 @@ function Login() {
                 </label>
                 <div className="estate-input-wrapper">
                   <span className="estate-input-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <rect width="20" height="16" x="2" y="4" rx="2"/>
-                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
-                    </svg>
+                    <Mail size={18} strokeWidth={1.5} />
                   </span>
                   <input
                     id="login-email"
@@ -252,10 +229,7 @@ function Login() {
                 </div>
                 <div className="estate-input-wrapper">
                   <span className="estate-input-icon" aria-hidden="true">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
-                      <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                    </svg>
+                    <Lock size={18} strokeWidth={1.5} />
                   </span>
                   <input
                     id="login-password"
@@ -275,17 +249,9 @@ function Login() {
                     title={showPassword ? "Hide password" : "Show password"}
                   >
                     {showPassword ? (
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24"/>
-                        <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/>
-                        <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/>
-                        <line x1="2" y1="2" x2="22" y2="22"/>
-                      </svg>
+                      <EyeOff size={18} strokeWidth={1.5} />
                     ) : (
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
-                        <circle cx="12" cy="12" r="3"/>
-                      </svg>
+                      <Eye size={18} strokeWidth={1.5} />
                     )}
                   </button>
                 </div>
@@ -329,10 +295,7 @@ function Login() {
                 ) : (
                   <span className="estate-btn-content">
                     <span>Sign In to Workspace</span>
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M5 12h14"/>
-                      <path d="m12 5 7 7-7 7"/>
-                    </svg>
+                    <ArrowRight size={18} strokeWidth={1.5} />
                   </span>
                 )}
               </button>
@@ -353,8 +316,8 @@ function Login() {
                 </div>
 
                 <p className="estate-footer-guest">
-                  <Link to="/properties" className="estate-link-guest" id="guest-browse-link">
-                    Browse properties as guest →
+                  <Link to="/properties" className="estate-link-guest" id="guest-browse-link" style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>
+                    Browse properties as guest <ArrowRight size={15} strokeWidth={1.5} />
                   </Link>
                 </p>
               </div>
@@ -369,10 +332,7 @@ function Login() {
           <div className="estate-modal-card">
             <div className="estate-modal-header">
               <div className="estate-modal-icon-wrap">
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <rect width="18" height="11" x="3" y="11" rx="2" ry="2"/>
-                  <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                </svg>
+                <Lock size={22} strokeWidth={1.5} />
               </div>
               <div>
                 <h3 id="forgot-modal-title" className="estate-modal-title">Password Assistance</h3>
@@ -384,7 +344,7 @@ function Login() {
                 onClick={() => setShowForgotModal(false)}
                 aria-label="Close dialog"
               >
-                ✕
+                <X size={16} strokeWidth={1.5} />
               </button>
             </div>
 
