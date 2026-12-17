@@ -29,13 +29,14 @@ async function setupPostgres() {
 
     await client.query("BEGIN");
 
-    // 1. Seed users (idempotent)
+    // 1. Seed users (idempotent, password = Demo@123)
     await client.query(`
       INSERT INTO users (id, name, email, password, phone, role)
       VALUES
-        (1, 'Admin User', 'admin@realestate.com', '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '+91 9000000001', 'admin'),
-        (2, 'John Agent', 'john@realestate.com', '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '+91 9000000002', 'agent'),
-        (3, 'Demo User', 'user@realestate.com', '$2b$10$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy', '+91 9000000003', 'user')
+        (1, 'Admin User', 'admin@realestate.com', '$2b$10$Xb97lG0KOhLN2ShmjWUUreAO3pGIzy9LbiRegIlzZDJylwIDbHc8m', '+91 9000000001', 'admin'),
+        (2, 'John Agent', 'john@realestate.com', '$2b$10$Xb97lG0KOhLN2ShmjWUUreAO3pGIzy9LbiRegIlzZDJylwIDbHc8m', '+91 9000000002', 'agent'),
+        (3, 'Demo User', 'user@realestate.com', '$2b$10$Xb97lG0KOhLN2ShmjWUUreAO3pGIzy9LbiRegIlzZDJylwIDbHc8m', '+91 9000000003', 'user'),
+        (4, 'Demo Workspace Admin', 'demo@realestate.com', '$2b$10$Xb97lG0KOhLN2ShmjWUUreAO3pGIzy9LbiRegIlzZDJylwIDbHc8m', '+91 9000000004', 'admin')
       ON CONFLICT (email) DO NOTHING;
     `);
 
